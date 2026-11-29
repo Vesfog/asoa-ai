@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -793,6 +793,29 @@ body.dark .skin-loader{background:#161616;color:#eee}
 .sl-bar i{display:block;height:100%;width:1%;background:currentColor}
 .sl-pct{font:700 15px system-ui,sans-serif;margin-top:10px}
 .skin-loader,.skin-loader *{border-radius:0!important;box-shadow:none!important}
+
+/* ====== КОНТРОЛЬ ИИ / ЯЗЫК ====== */
+.perm-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.side-panel .perm-wrap .perm-chip{width:auto;flex:0 0 auto;display:inline-block}
+.perm-chip{padding:7px 11px;font-size:12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-light);cursor:pointer;text-align:left}
+.perm-chip::before{content:"\2715  ";opacity:.7}
+.perm-chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+.perm-chip.on::before{content:"\2713  ";opacity:1}
+.ctl-cap{font-size:10.5px;color:var(--text-light);margin-bottom:8px;line-height:1.4}
+.ctl-sum{font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:9px;background:var(--accent-soft);color:var(--text)}
+.ctl-grid{display:grid;grid-template-columns:1fr;gap:4px}
+.ctl-grid label{font-size:11px;color:var(--text-light);margin-top:6px}
+.inst-mark{width:16px;text-align:center;font-size:12px;flex:0 0 auto}
+.inst-lib-row.is-white .inst-mark::before{content:"\2713";color:#2e9b57}
+.inst-lib-row.is-black .inst-mark::before{content:"\2715";color:#d9534f}
+.inst-lib-row.is-black .inst-lib-name{text-decoration:line-through;opacity:.55}
+.inst-lib-row.is-white{background:rgba(46,155,87,.12)}
+#instModeBtns{display:flex;gap:6px;margin-bottom:8px}
+#instModeBtns .inst-mode{flex:1;padding:7px 4px;font-size:12px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+#instModeBtns .inst-mode.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#langGrid{display:flex;gap:6px}
+#langGrid .lang-btn{flex:1}
+#langGrid .lang-btn.active{background:var(--accent);color:var(--on-accent)}
 </style>
 </head>
 <body>
@@ -807,6 +830,7 @@ body.dark .skin-loader{background:#161616;color:#eee}
       <button class="dock-btn" data-panel="panel-instruments" title="Выбор звука"><span class="ic "></span>Инструменты</button>
       <button class="dock-btn" data-panel="panel-effects" title="Эхо, реверб, громкость, тембр"><span class="ic dia"></span>Звуковые эффекты</button>
       <button class="dock-btn" data-panel="panel-mood" title="Настроение музыки"><span class="ic hex"></span>Стиль</button>
+      <button class="dock-btn" data-panel="panel-control" title="Какие действия разрешены ИИ и как он сочиняет"><span class="ic hex"></span>Контроль ИИ</button>
       <button class="dock-btn" data-panel="panel-settings" title="Скорость и размер композиции"><span class="ic bar"></span>Темп и длина</button>
       <button class="dock-btn" data-panel="panel-editor" title="Дополнить и изменить музыку"><span class="ic tri"></span>Помощник ИИ</button>
       <button class="dock-btn" data-panel="panel-projects" title="Сохранённые треки"><span class="ic "></span>Проекты</button>
@@ -882,6 +906,10 @@ body.dark .skin-loader{background:#161616;color:#eee}
 <aside class="side-panel" id="panel-look">
     <div class="panel-header"><h2>Настройки</h2><button class="panel-close">Закрыть</button></div>
     <div class="panel-section">
+        <div class="section-title">Язык интерфейса</div>
+        <div id="langGrid"></div>
+    </div>
+    <div class="panel-section">
         <div class="section-title">Оформление сайта</div>
         <div class="skin-grid" id="skinGrid"></div>
         <div class="hint">Меняет форму, шрифты и расположение всего сайта под ваше устройство. При смене появится экран загрузки; цвета сайта сбросятся к цветам выбранного оформления.</div>
@@ -906,6 +934,15 @@ body.dark .skin-loader{background:#161616;color:#eee}
     <div class="hint">Функция для физической клавиатуры компьютера. На телефоне и планшете играйте касаниями. Клавиши [ и ] меняют октаву.</div>
 </aside>
 
+<!-- ПАНЕЛЬ: КОНТРОЛЬ ИИ -->
+<aside class="side-panel" id="panel-control">
+    <div class="panel-header">
+        <h2>Контроль ИИ</h2>
+        <button class="panel-close">Закрыть</button>
+    </div>
+    <div id="ctlBody"></div>
+</aside>
+
 <!-- ПАНЕЛЬ: ИНСТРУМЕНТЫ -->
 <aside class="side-panel" id="panel-instruments">
     <div class="panel-header">
@@ -925,9 +962,19 @@ body.dark .skin-loader{background:#161616;color:#eee}
     </div>
     <div class="panel-section">
         <div class="section-title">Библиотека инструментов (120+)</div>
+        <div id="instModeBtns"><button class="inst-mode active" data-mode="pick">Выбрать</button><button class="inst-mode" data-mode="allow">Разрешить</button><button class="inst-mode" data-mode="ban">Запретить</button></div>
+        <div class="ctl-cap">Выбрать — играть и использовать с клавиш. Разрешить — ИИ использует только отмеченные (зелёные). Запретить — ИИ никогда не использует отмеченные (красные).</div>
         <input type="text" id="instSearchInput" class="text-input" placeholder="Поиск: рояль, орган, синт, барабан..." style="width:100%;margin-bottom:8px;">
         <div class="inst-cat-chips" id="instCatChips"></div>
         <div class="inst-library-list" id="instLibraryList"></div>
+    </div>
+    <div class="panel-section">
+        <div class="section-title">Ограничения для ИИ</div>
+        <div class="ctl-cap">Только один инструмент (ИИ не использует другие)</div>
+        <select class="text-input" id="ctlSingle" style="width:100%"></select>
+        <div class="perm-wrap" id="instLimitFlags" style="margin-top:8px"><button class="perm-chip" data-flag="singleDrums">Этот инструмент и в ударных</button><button class="perm-chip" data-flag="useKeyInst">Мой инструмент с клавиш — для ИИ</button></div>
+        <div class="ctl-sum" id="instLimitSummary" style="margin-top:8px"></div>
+        <button class="inst-btn" id="instLimitReset" style="margin-top:8px">Сбросить ограничения</button>
     </div>
     <div class="panel-section">
         <div class="section-title">Выбор инструментов для ИИ</div>
@@ -1289,6 +1336,166 @@ body.dark .skin-loader{background:#161616;color:#eee}
 /* ======================================================
    STATE
 ====================================================== */
+/* ======================================================
+   ЯЗЫК ИНТЕРФЕЙСА: русский / English / 中文
+   Словарь [ru, en, zh]; перевод текстовых узлов и атрибутов, динамический (MutationObserver).
+====================================================== */
+const LANG_KEY = 'asoa_lang';
+let curLang = 'en';
+const I18N = [
+['Авто','Auto','自动'],['Вкл','On','开'],['Выкл','Off','关'],['Закрыть','Close','关闭'],['× Закрыть','× Close','× 关闭'],['Отменить','Undo','撤销'],['Повторить','Redo','重做'],['Сбросить','Reset','重置'],['Применить','Apply','应用'],['Удалить','Delete','删除'],['Копировать','Copy','复制'],['Вставить','Paste','粘贴'],['Ещё','More','更多'],['Стоп','Stop','停止'],['Играть','Play','播放'],['Пауза','Pause','暂停'],['Продолжить','Continue','继续'],['Завершить','Finish','完成'],['Выполнить','Run','执行'],['Преобразовать','Convert','转换'],
+['Создать музыку','Create music','生成音乐'],['Продолжить музыку','Continue music','继续音乐'],['Продолжить мелодию','Continue melody','续写旋律'],['Случайный набросок','Random sketch','随机草稿'],['Очистить всё','Clear all','清空全部'],['Скачать музыку','Download music','下载音乐'],['Сохранить проект','Save project','保存项目'],['Не сохранено','Unsaved','未保存'],['Подготовка...','Preparing...','准备中...'],['Подождите…','Please wait…','请稍候…'],['Создаю аудиофайл','Rendering audio file','正在生成音频文件'],
+['Записать голос','Record voice','录制人声'],['Инструменты','Instruments','乐器'],['Звуковые эффекты','Sound effects','音效'],['Стиль','Style','风格'],['Темп и длина','Tempo & length','速度与长度'],['Помощник ИИ','AI assistant','AI 助手'],['Проекты','Projects','项目'],['Настроить клавиши','Key bindings','设置按键'],['Настройки','Settings','设置'],['Контроль ИИ','AI control','AI 控制'],
+['Напойте мелодию — она станет нотами','Hum a melody — it becomes notes','哼唱旋律，它会变成音符'],['Выбор звука','Choose a sound','选择音色'],['Эхо, реверб, громкость, тембр','Echo, reverb, volume, tone','回声、混响、音量、音色'],['Настроение музыки','Music mood','音乐情绪'],['Скорость и размер композиции','Speed and size of the composition','作品的速度与篇幅'],['Дополнить и изменить музыку','Extend and edit the music','补充和修改音乐'],['Сохранённые треки','Saved tracks','已保存的曲目'],['Какие действия разрешены ИИ и как он сочиняет','What the AI may do and how it composes','设置 AI 的权限与作曲方式'],
+['Закрыть меню','Close menu','关闭菜单'],['Название трека','Track title','曲目名称'],['Октава выше','Octave up','高八度'],['Октава ниже','Octave down','低八度'],['Клавиши левее','Keys to the left','向左移动琴键'],['Клавиши правее','Keys to the right','向右移动琴键'],['Сменить инструмент','Change instrument','更换乐器'],['Стиль сайта и цвета меню','Site style and menu colors','网站风格与菜单颜色'],['Записывать ноты, которые вы играете','Record the notes you play','录制你弹奏的音符'],['Двигайте и правьте ноты на сетке','Move and edit notes on the grid','在网格上移动和编辑音符'],['Назначить клавиши компьютера нотам','Assign computer keys to notes','为音符分配电脑按键'],
+['ИИ сочиняет музыку или дополняет вашу мелодию','AI composes music or extends your melody','AI 作曲或续写你的旋律'],['Создать новую композицию или дополнить вашу мелодию','Create a new piece or extend your melody','创作新作品或续写你的旋律'],['Играйте — ИИ ответит своей фразой в вашей тональности','Play — the AI answers with its own phrase in your key','弹奏吧，AI 会用你的调式回应一句'],['Продолжить трек в том же стиле','Continue the track in the same style','以相同风格继续曲目'],['Аккорды под вашу мелодию','Chords for your melody','为你的旋律配和弦'],['Басовая линия под мелодию','Bass line for your melody','为旋律配低音线'],['Ритм под мелодию','Rhythm for your melody','为旋律配节奏'],['Напойте мелодию — она станет нотами','Hum a melody — it becomes notes','哼唱旋律，它会变成音符'],['Например: усиль бас на 20%, сделай барабаны мягче, не меняй мелодию','For example: boost the bass by 20%, make the drums softer, keep the melody','例如：低音增强 20%，鼓更柔和，不要改动旋律'],['Поиск: рояль, орган, синт, барабан...','Search: piano, organ, synth, drums...','搜索：钢琴、管风琴、合成器、鼓...'],['Проверить доступ и найти причину, если запись не работает','Check access and find the cause if recording fails','检查权限，排查无法录音的原因'],
+['Быстрый выбор','Quick pick','快速选择'],['Библиотека инструментов (120+)','Instrument library (120+)','乐器库（120+）'],['Выбор инструментов для ИИ','Instruments for the AI','AI 使用的乐器'],['"Авто" — ИИ решает сам (по стилю или по уже звучащему тембру). Явный выбор ИИ никогда не изменит.','"Auto" — the AI decides (by style or by the timbre already playing). An explicit choice is never changed by the AI.','“自动”由 AI 决定（按风格或已有音色）。你明确选择的乐器 AI 不会更改。'],['Сбросить все на «Авто»','Reset all to "Auto"','全部重置为“自动”'],['Какие инструменты использовать','Which instruments to use','使用哪些乐器'],['Категории инструментов, которые ИИ может использовать при генерации. Если ни один инструмент не подходит, будут использованы стандартные.','Instrument categories the AI may use when generating. If none fit, standard ones are used.','AI 生成时可使用的乐器类别。若没有合适的，将使用标准乐器。'],
+['Бас','Bass','低音'],['Гармония','Harmony','和声'],['Мелодия','Melody','旋律'],['Украшения','Decorations','装饰'],['Барабаны','Drums','鼓'],['Аккорды','Chords','和弦'],['Эффекты','Effects','效果'],['Атмосфера','Atmosphere','氛围'],['Вступление','Intro','前奏'],['Припев','Chorus','副歌'],['Концовка','Ending','结尾'],['Куплет','Verse','主歌'],['Предприпев','Pre-chorus','导歌'],['Бридж','Bridge','桥段'],['Брейк','Breakdown','间奏'],['Кульминация','Climax','高潮'],['Проигрыш','Interlude','过门'],
+['Настроение','Mood','情绪'],['Стиль музыки','Music style','音乐风格'],['Можно выбрать сразу несколько — ИИ смешает их характеры в одном треке','You can pick several — the AI blends their characters in one track','可多选，AI 会将它们的特点融合在一首曲子里'],['Веселая','Cheerful','欢快'],['Грустная','Sad','忧伤'],['Джаз','Jazz','爵士'],['Драйв','Drive','劲爆'],['Драйв-Эпик','Epic drive','史诗劲爆'],['Колыбельная','Lullaby','摇篮曲'],['Народная','Folk','民谣'],['Ностальгия','Nostalgia','怀旧'],['Романтик','Romantic','浪漫'],['Спокойная','Calm','平静'],['Страшный','Scary','恐怖'],['Сумасшедшая','Crazy','疯狂'],['Таинственная','Mysterious','神秘'],['Эпичная','Epic','史诗'],
+['Темп (BPM)','Tempo (BPM)','速度（BPM）'],['Длина композиции','Composition length','作品长度'],['Короткая','Short','短'],['Средняя','Medium','中'],['Длинная','Long','长'],['Эпическая','Epic','超长'],['Энергия','Energy','能量'],['Драматичность / эпичность','Drama / epicness','戏剧性 / 史诗感'],['Импровизация / случайность','Improvisation / randomness','即兴 / 随机性'],['Интенсивность инструментов','Instrument intensity','乐器强度'],['Громкость','Volume','音量'],['Кривая энергии','Energy curve','能量曲线'],['Перетаскивайте точки для управления энергией трека','Drag the points to shape the track energy','拖动控制点调整曲目能量'],
+['Тёмная тема','Dark theme','深色主题'],['Оформление сайта','Site appearance','网站外观'],['Цвета сайта','Site colors','网站颜色'],['Меню: стиль и цвет','Menus: style and color','菜单：风格与颜色'],['Внешний вид','Appearance','外观'],['Язык интерфейса','Interface language','界面语言'],['Меняет только цвета и подходит к любому оформлению. Светлая и тёмная тема переключаются кнопкой в шапке.','Changes colors only and works with any appearance. Light and dark themes are switched with the button in the header.','只改变颜色，适用于任何外观。浅色/深色主题通过顶部按钮切换。'],['Меняет форму, шрифты и расположение всего сайта под ваше устройство. При смене появится экран загрузки; цвета сайта сбросятся к цветам выбранного оформления.','Changes the shape, fonts and layout of the whole site for your device. A loading screen appears; site colors reset to the chosen appearance.','根据你的设备改变整个网站的形状、字体和布局。切换时会出现加载画面；网站颜色将恢复为所选外观的颜色。'],['Выберите стиль и цвет для каждого меню отдельно или сразу для всех в первой строке.','Choose a style and color for each menu, or for all of them in the first row.','可为每个菜单单独选择风格和颜色，或在第一行统一设置。'],['Тема переключается кнопкой в шапке. Asoa AI · автор Vesfog.','Theme is switched with the header button. Asoa AI · by Vesfog.','主题通过顶部按钮切换。Asoa AI · 作者 Vesfog。'],
+['Обычный','Normal','标准'],['Минимализм','Minimalism','极简'],['Мягкий','Soft','柔和'],['Стекло','Glass','玻璃'],['Брутализм','Brutalism','粗野主义'],['Геометрический: прямые линии, чёткие углы','Geometric: straight lines, sharp corners','几何风：直线、棱角分明'],['Тонкие линии, много воздуха, ничего лишнего','Thin lines, lots of air, nothing extra','细线条、留白多、没有多余元素'],['Скруглённые формы, тёплые пастельные цвета','Rounded shapes, warm pastel colors','圆润造型、温暖的粉彩色'],['Прозрачные панели и плавный градиент','Translucent panels and a smooth gradient','半透明面板与柔和渐变'],['Толстые контуры, жёсткие тени, смелые цвета','Thick outlines, hard shadows, bold colors','粗轮廓、硬阴影、大胆配色'],
+['Октава','Octave','八度'],['Окт. 0','Oct. 0','八度 0'],['+1 окт','+1 oct','+1 八度'],['+2 окт','+2 oct','+2 八度'],['-1 окт','-1 oct','-1 八度'],['Длительность ноты','Note length','音符时值'],['Режим эхо','Echo mode','回声模式'],['Реверб','Reverb','混响'],['Стерео-ширина','Stereo width','立体声宽度'],['Теплота (низкие частоты)','Warmth (low frequencies)','温暖度（低频）'],['Яркость (высокие частоты)','Brightness (high frequencies)','明亮度（高频）'],['Компрессия (плотность звука)','Compression (sound density)','压缩（声音密度）'],['Инструмент','Instrument','乐器'],
+['Запись нот','Note recording','音符录制'],['Начать запись','Start recording','开始录音'],['Стоп записи','Stop recording','停止录音'],['Удалить запись','Delete recording','删除录音'],['Проверить микрофон','Test microphone','检测麦克风'],['Микрофон по умолчанию','Default microphone','默认麦克风'],['Нажмите «Начать запись» и напойте мелодию.','Press "Start recording" and hum a melody.','点击“开始录音”并哼唱旋律。'],['Пойте по одному звуку. Повторное нажатие заменяет прошлый результат.','Sing one note at a time. Pressing again replaces the previous result.','请逐个音符歌唱。再次点击将替换上一次结果。'],
+['Анализ композиции','Composition analysis','作品分析'],['Ход мыслей ИИ','AI thought process','AI 思路'],['Подсказка ИИ','AI hint','AI 提示'],['Нажмите клавишу, запишите голос или нажмите «Создать музыку».','Press a key, record your voice or press "Create music".','按下琴键、录制人声或点击“生成音乐”。'],['Добавить бас','Add bass','添加低音'],['Добавить гармонию','Add harmony','添加和声'],['Добавить ударные','Add drums','添加鼓'],['Ваши ноты ИИ не меняет. Повторное нажатие заменяет прошлую добавку, а не дублирует её.','The AI never changes your notes. Pressing again replaces the previous addition instead of duplicating it.','AI 不会改动你的音符。再次点击会替换上一次添加的内容，而不是重复添加。'],['Что сделать с музыкой','What to do with the music','对音乐做什么'],['Текстовая инструкция','Text instruction','文字指令'],['Предложить 3 варианта','Suggest 3 options','提供 3 个方案'],['Варианты A / B / C','Options A / B / C','方案 A / B / C'],['Пока нет вариантов.','No options yet.','暂无方案。'],['Сравнение','Comparison','对比'],['Видеть до правки ИИ','Hear before AI edit','听修改前'],['Видеть другие дорожки','Show other tracks','显示其他轨道'],['Улучшить выбранное','Improve selected','优化所选内容'],['Исправить в редакторе нот','Fix in note editor','在音符编辑器中修正'],['Интенсивность правки','Edit intensity','修改强度'],['Заблокировано — ИИ не тронет','Locked — the AI will not touch it','已锁定，AI 不会改动'],['Восстановить версию до последней загрузки','Restore the version from before the last load','恢复到上次加载前的版本'],
+['Редактор нот','Note editor','音符编辑器'],['Паттерн пуст.','The pattern is empty.','音符序列为空。'],['Сетка','Grid','网格'],['Привязка: вкл','Snap: on','吸附：开'],['Повтор: выкл','Repeat: off','循环：关'],['Повтор = выделение','Repeat = selection','循环 = 选区'],['Слушать: до','Listen: before','试听：修改前'],['ИИ-партнёр: выкл','AI partner: off','AI 搭档：关'],['+ Метка','+ Marker','+ 标记'],['Центр','Center','居中'],['Малое','Small','小'],['Среднее','Medium','中'],['Большое','Large','大'],['Убрать все','Remove all','全部移除'],['Клик по пустому — новая нота · Клик по ноте — выделить (Shift — добавить) · Alt+перетаскивание — дублировать · Перетаскивание — время/высота · Правый край — длительность · Правый клик / долгое нажатие — меню · Ctrl+колесо — zoom · Полоса снизу — velocity','Click empty space — new note · Click a note — select (Shift — add) · Alt+drag — duplicate · Drag — time/pitch · Right edge — length · Right click / long press — menu · Ctrl+wheel — zoom · Bottom strip — velocity','点击空白处新建音符 · 点击音符选中（Shift 追加）· Alt+拖动复制 · 拖动调整时间/音高 · 右边缘调整时长 · 右键/长按打开菜单 · Ctrl+滚轮缩放 · 底部条调整力度'],
+['Нажмите на клавишу рядом с нотой, затем нажмите нужную клавишу на клавиатуре.','Click the key next to a note, then press the desired key on the keyboard.','点击音符旁的按键，然后按下想要的键盘按键。'],['Стандартная раскладка','Default layout','默认布局'],['Функция для физической клавиатуры компьютера. На телефоне и планшете играйте касаниями. Клавиши [ и ] меняют октаву.','For a physical computer keyboard. On phones and tablets, play by touch. The [ and ] keys change the octave.','适用于电脑实体键盘。手机和平板请直接触摸演奏。按 [ 和 ] 键切换八度。'],['Треки сохраняются прямо в браузере на этом устройстве (localStorage) и остаются после закрытия вкладки. У каждого трека — отдельная кнопка «Скачать», которая рендерит полноценный аудиофайл.','Tracks are saved in the browser on this device (localStorage) and stay after the tab is closed. Each track has its own "Download" button that renders a full audio file.','曲目保存在此设备的浏览器中（localStorage），关闭标签页后仍会保留。每首曲目都有“下载”按钮，可生成完整音频文件。'],
+/* панель «Контроль ИИ» */
+['Что ИИ может делать. Выключено — ИИ этого не создаст.','What the AI may do. Off means the AI will not create it.','设置 AI 可以做什么。关闭后 AI 不会生成。'],['Разрешения ИИ','AI permissions','AI 权限'],['Структура трека','Track structure','曲目结构'],['Музыка','Music','音乐'],['Ритм и фактура','Rhythm & texture','节奏与织体'],['Повторяемый результат (сид)','Repeatable result (seed)','可重现结果（种子）'],['Одинаковый сид + настроение + настройки = один и тот же трек. Пусто — каждый раз новый.','Same seed + mood + settings = the same track. Empty — a new one every time.','相同的种子 + 情绪 + 设置 = 相同的曲目。留空则每次都不同。'],['Например: мой трек 1','For example: my track 1','例如：我的曲目 1'],['Случайный','Random','随机'],
+['Мелодия','Melody','旋律'],['Ударные (бит)','Drums (beat)','鼓（节拍）'],['Эффекты (нарастания, удары)','Effects (risers, hits)','效果（上升、冲击）'],['Барабанные переходы','Drum fills','鼓过门'],['Свинг','Swing','摇摆'],['Авто-выбор настроения','Auto-pick mood','自动选择情绪'],['Вступление','Intro','前奏'],['Кульминация (дроп)','Climax (drop)','高潮（Drop）'],['Концовка','Ending','结尾'],['Смена тональности','Key change','转调'],
+['Тональность','Key','调'],['Лад','Mode','调式'],['Мажор','Major','大调'],['Минор','Minor','小调'],['Дорийский','Dorian','多利亚'],['Миксолидийский','Mixolydian','混合利底亚'],['Лидийский','Lydian','利底亚'],['Фригийский','Phrygian','弗里几亚'],['Гармонический минор','Harmonic minor','和声小调'],['Темп — по ползунку «Темп»','Tempo — from the "Tempo" slider','速度：使用“速度”滑块'],['Точная длина, сек (0 — по ползунку)','Exact length, sec (0 — use slider)','精确时长（秒，0 为使用滑块）'],
+['Рисунок ударных','Drum pattern','鼓点型'],['Рисунок баса','Bass pattern','低音型'],['Рисунок гармонии','Harmony pattern','和声型'],['Концовка трека','Track ending','曲目结尾'],['Четыре четверти','Four on the floor','四四拍'],['Рок-бит','Rock beat','摇滚节拍'],['Половинный бит','Half-time beat','半拍节奏'],['Ломаный ритм','Broken beat','破碎节奏'],['Свинг на райде','Swing on ride','叮叮镲摇摆'],['Лёгкий ритм','Light rhythm','轻节奏'],['Педаль (долгие ноты)','Pedal (long notes)','持续音（长音）'],['Четверти','Quarter notes','四分音符'],['Восьмые','Eighth notes','八分音符'],['Синкопы','Syncopation','切分'],['Ходящий бас','Walking bass','行走低音'],['Офф-бит','Off-beat','反拍'],['Тоника-квинта','Root–fifth','根音-五度'],['Пад (долгие аккорды)','Pad (long chords)','铺底（长和弦）'],['Блоки','Block chords','柱式和弦'],['Стаккато','Staccato','断奏'],['Арпеджио вверх','Arpeggio up','上行琶音'],['Арпеджио вниз','Arpeggio down','下行琶音'],['Альберти','Alberti bass','阿尔贝蒂低音'],['Быстрое арпеджио','Fast arpeggio','快速琶音'],['Замедление','Slow-down','渐慢'],['Резкая точка','Abrupt stop','急停'],
+['Инструменты','Instruments','乐器'],['Один инструмент для всех слоёв, белый и чёрный списки и выбор по слоям — на вкладке «Инструменты».','A single instrument for all layers, allow and ban lists and per-layer choice are on the "Instruments" tab.','单一乐器、白名单/黑名单及分层选择都在“乐器”页中。'],['Открыть «Инструменты»','Open "Instruments"','打开“乐器”'],['Сбросить все ограничения ИИ','Reset all AI limits','重置所有 AI 限制'],['Сбросить','Reset','重置'],
+['Как работает клик по списку','What a click on the list does','点击列表的作用'],['Выбрать','Pick','选择'],['Разрешить','Allow','允许'],['Запретить','Ban','禁止'],['Выбрать — играть и использовать с клавиш. Разрешить — ИИ использует только отмеченные (зелёные). Запретить — ИИ никогда не использует отмеченные (красные).','Pick — play and use from the keyboard. Allow — the AI uses only the marked (green) ones. Ban — the AI never uses the marked (red) ones.','选择：试听并用于键盘。允许：AI 仅使用标记（绿色）的乐器。禁止：AI 绝不使用标记（红色）的乐器。'],['Ограничения для ИИ','Limits for the AI','AI 限制'],['Только один инструмент (ИИ не использует другие)','Only one instrument (the AI uses no others)','仅用一种乐器（AI 不使用其他乐器）'],['Нет — ИИ выбирает сам','None — the AI decides','无，由 AI 决定'],['Этот инструмент и в ударных','Also use it for drums','鼓部分也使用该乐器'],['Мой инструмент с клавиш — для ИИ','My keyboard instrument — for the AI','把键盘当前乐器用于 AI'],['Ограничений нет — ИИ выбирает инструменты сам.','No limits — the AI chooses instruments itself.','无限制，AI 自行选择乐器。'],['Сбросить ограничения','Reset limits','重置限制'],
+['Пианино и клавишные','Piano & keys','钢琴与键盘'],['Органы','Organs','管风琴'],['Синтезаторы','Synthesizers','合成器'],['Гитары','Guitars','吉他'],['Струнные и оркестр','Strings & orchestra','弦乐与管弦乐'],['Духовые','Wind & brass','管乐'],['Электронные','Electronic','电子'],['Барабаны и перкуссия','Drums & percussion','鼓与打击乐'],['Эмбиент и пэды','Ambient & pads','氛围与铺底'],['Хоры и вокал','Choirs & vocals','合唱与人声'],['Этнические инструменты','Ethnic instruments','民族乐器'],['Классические','Classic','经典'],
+['Часть A','Part A','A 段'],['Часть B','Part B','B 段'],['Часть C','Part C','C 段'],['Часть D','Part D','D 段'],
+['Буфер обмена пуст — сначала скопируй ноты.','Clipboard is empty — copy some notes first.','剪贴板为空，请先复制音符。'],['Сначала сыграйте или запишите мелодию.','Play or record a melody first.','请先弹奏或录制旋律。'],['Выбор инструментов по слоям сброшен на «Авто».','Per-layer instrument choice reset to "Auto".','分层乐器选择已重置为“自动”。'],['ИИ думает: придумываю концепцию…','AI is thinking: coming up with a concept…','AI 思考中：正在构思…'],['Паттерн пуст — сначала сыграй или сгенерируй что-нибудь.','The pattern is empty — play or generate something first.','音符序列为空，请先弹奏或生成内容。'],['Ничего не выделено.','Nothing selected.','未选择任何内容。'],['Эта дорожка заблокирована в помощнике ИИ.','This track is locked in the AI assistant.','此轨道在 AI 助手中已锁定。'],['Пока пусто. Сыграйте на пианино, запишите голос или нажмите «Создать музыку».','Nothing here yet. Play the piano, record your voice or press \'Create music\'.','暂无内容。请弹钢琴、录制人声或点击“生成音乐”。'],['Ограничения ИИ сброшены.','AI limits reset.','AI 限制已重置。'],['Ограничения инструментов сброшены.','Instrument limits reset.','乐器限制已重置。'],
+];
+const I18N_X = [["Asoa AI — Музыкальная студия", "Asoa AI — Music Studio", "Asoa AI — 音乐工作室"], ["Светлая тема", "Light theme", "浅色主题"], ["Сбросить все настройки", "Reset all settings", "重置所有设置"], ["Структура", "Structure", "结构"], ["Мелодика", "Melodic", "旋律类"], ["Ритм-секция", "Rhythm section", "节奏组"], ["гитару", "guitar", "吉他"], ["настоящее пианино", "real piano", "真钢琴"], ["колокольчик", "bell", "铃铛"], ["трубу", "trumpet", "小号"], ["скрипку", "violin", "小提琴"], ["барабан", "drum", "鼓"], ["звук", "sound", "声音"], ["Гитару", "Guitar", "吉他"], ["Настоящее пианино", "Real piano", "真钢琴"], ["Колокольчик", "Bell", "铃铛"], ["Трубу", "Trumpet", "小号"], ["Скрипку", "Violin", "小提琴"], ["Барабан", "Drum", "鼓"], ["Звук", "Sound", "声音"], ["Гитара", "Guitar", "吉他"], ["Пианино", "Piano", "钢琴"], ["Труба", "Trumpet", "小号"], ["Скрипка", "Violin", "小提琴"], ["пианино", "piano", "钢琴"], ["Как тебе текущее звучание — хочешь, что-то поменяю?", "How do you like the current sound — want me to change something?", "你觉得现在的音色怎么样？要我改点什么吗？"], ["Слушай, а не попробовать ли другой инструмент? Решать тебе.", "Hey, how about trying another instrument? Your call.", "要不要试试别的乐器？由你决定。"], ["Я тут просто жду команды. Что играем дальше?", "I am just waiting for your command. What do we play next?", "我在等你的指令。接下来演奏什么？"], ["Если хочешь чего-то более энергичного — переключи настроение, я подхвачу.", "If you want something more energetic — switch the mood and I will pick it up.", "想要更有活力的？切换一下情绪，我来接着演奏。"], ["Готов сгенерировать что-то новое в любой момент, только скажи.", "I am ready to create something new any time — just say the word.", "随时可以生成新的内容，说一声就行。"], ["Так, обдумываю гармонию... сейчас соберу что-то интересное.", "Okay, thinking about the harmony... I will put together something interesting.", "嗯，我在思考和声……马上拼出点有意思的东西。"], ["Анализирую настроение и подбираю аккорды — секунду.", "Analyzing the mood and choosing chords — one second.", "正在分析情绪并挑选和弦——稍等。"], ["Прикидываю мелодическую линию под текущий стиль...", "Sketching a melodic line for the current style...", "正在为当前风格构思旋律线……"], ["Запускаю воспроизведение. Слушаем вместе?", "Starting playback. Shall we listen together?", "开始播放。一起听吧？"], ["Включаю трек — скажи потом, как впечатления.", "Playing the track — tell me what you think afterwards.", "开始播放曲目——听完告诉我感受。"], ["Играю то, что получилось. Интересно, что скажешь.", "Playing what we got. I wonder what you will say.", "播放现在的成果。好奇你的看法。"], ["Слышишь, как тут всё перекликается?", "Do you hear how everything echoes here?", "你听到这里一切是如何呼应的吗？"], ["Эта часть мне особенно нравится.", "I especially like this part.", "我特别喜欢这一段。"], ["Послушай повнимательнее этот момент.", "Listen to this moment more closely.", "仔细听听这一刻。"], ["Заметил, как меняется громкость к концу фразы?", "Did you notice how the volume changes toward the end of the phrase?", "你注意到乐句末尾音量的变化了吗？"], ["Вот и всё. Ну как, понравилось звучание?", "That is it. So, did you like how it sounds?", "播放完了。怎么样，喜欢这个音色吗？"], ["Доиграл. Что думаешь — оставляем так или что-то меняем?", "Finished playing. What do you think — keep it or change something?", "播放完毕。你怎么看——保持原样还是改一改？"], ["Закончил воспроизведение. Хочешь повторить или попробуем иначе?", "Playback finished. Want to repeat or try something different?", "播放结束。想重播还是换个方式试试？"], ["Остановился. Скажи, когда продолжать.", "Stopped. Tell me when to continue.", "已停止。想继续时告诉我。"], ["Окей, стою и жду команды.", "Okay, standing by and waiting for your command.", "好的，我在待命。"], ["Стоп. Готов запустить заново в любой момент.", "Stop. Ready to start again any time.", "停止。随时可以重新开始。"], ["Записываю всё, что ты играешь. Не торопись.", "Recording everything you play. Take your time.", "正在录制你演奏的一切。不用着急。"], ["Слушаю и записываю каждую ноту.", "Listening and recording every note.", "正在聆听并记录每一个音符。"], ["Включил запись — играй спокойно, я всё сохраню.", "Recording is on — play calmly, I will save everything.", "已开始录制——放心演奏，我会全部保存。"], ["Запись сохранена. Хочешь сразу прослушать?", "Recording saved. Want to listen right away?", "录音已保存。要马上试听吗？"], ["Готово, всё записал. Прогнать с начала?", "Done, I recorded everything. Play it from the start?", "好了，全部录下来了。从头播放吗？"], ["Запись остановлена и сохранена в паттерн.", "Recording stopped and saved to the pattern.", "录制已停止并保存到音符序列。"], ["Очистил паттерн. Начинаем с чистого листа?", "Pattern cleared. Starting with a blank slate?", "已清空音符序列。从头开始吗？"], ["Всё стёрто. Что будем создавать теперь?", "Everything is erased. What shall we create now?", "全部清除了。现在要创作什么？"], ["Паттерн пуст. Жду новых идей.", "The pattern is empty. Waiting for new ideas.", "音符序列为空。期待新的想法。"], ["Набросал черновик в текущем настроении — как тебе направление?", "Sketched a draft in the current mood — how do you like the direction?", "按当前情绪写了一份草稿——你觉得方向如何？"], ["Сделал быстрый набросок. Это похоже на то, что ты хотел?", "Made a quick sketch. Is this close to what you wanted?", "做了一个快速草稿。这像你想要的吗？"], ["Вот черновая идея. Развиваем или переделываем?", "Here is a rough idea. Develop it or redo it?", "这是一个粗略的想法。继续发展还是重做？"], ["Тут пока пусто — добавь ноты или запусти ИИ-генерацию.", "It is empty here for now — add notes or start the AI generation.", "这里还是空的——添加音符或启动 AI 生成。"], ["Паттерн пустой, мне нечего сыграть.", "The pattern is empty, I have nothing to play.", "音符序列为空，我没有可演奏的内容。"], ["Нет ни одной ноты. Нажми клавишу или попроси меня сочинить трек.", "There are no notes. Press a key or ask me to compose a track.", "一个音符都没有。按下琴键，或让我来作曲。"], ["Рендерю аудио в хорошем качестве, подожди немного...", "Rendering audio in good quality, please wait a little...", "正在以高音质渲染音频，请稍等……"], ["Собираю файл — стараюсь сохранить звук максимально честно.", "Building the file — trying to keep the sound as faithful as possible.", "正在生成文件——尽量保持原汁原味的音质。"], ["Кодирую трек, почти готово...", "Encoding the track, almost done...", "正在编码曲目，马上完成……"], ["Быстрый мажор, заводной ритм", "Fast major, upbeat rhythm", "快速大调，动感节奏"], ["Медленный минор, долгие фразы", "Slow minor, long phrases", "缓慢小调，悠长乐句"], ["Хроматический хаос, максимальная скорость", "Chromatic chaos, maximum speed", "半音阶混乱，极限速度"], ["Пентатоника, воздух и пространство", "Pentatonic, air and space", "五声音阶，空灵开阔"], ["Дорийская гамма, нарастающая мощь", "Dorian scale, growing power", "多利亚音阶，不断增强的力量"], ["Лидийская гамма, тёплый джазовый цвет", "Lydian scale, warm jazzy color", "利底亚音阶，温暖的爵士色彩"], ["Фригийская гамма, тень и глубина", "Phrygian scale, shadow and depth", "弗里几亚音阶，阴影与深邃"], ["Мягкий мажор с септимами", "Soft major with sevenths", "带七和弦的柔和大调"], ["Бэкрумс-эмбиент: диссонансы, гул и тревожная пустота", "Backrooms ambient: dissonance, hum and uneasy emptiness", "后室氛围：不协和音、嗡鸣与不安的空旷"], ["Свинг, септаккорды и ленивая импровизация", "Swing, seventh chords and lazy improvisation", "摇摆、七和弦与慵懒的即兴"], ["Тихая и нежная — для спокойного засыпания", "Quiet and gentle — for falling asleep calmly", "安静温柔——助你安然入睡"], ["Чёткий бит и агрессивная энергия", "Tight beat and aggressive energy", "清晰的节拍与强烈的能量"], ["Тёплая мелодия, скрипка ведёт за собой", "Warm melody, the violin leads the way", "温暖的旋律，由小提琴引领"], ["Медленный разгон, мощный драйв, эпический подъём", "Slow build-up, powerful drive, epic rise", "缓慢加速，强劲驱动，史诗般的攀升"], ["Смешиваю характеры этих настроений в одном треке.", "Blending the characters of these moods in one track.", "正在把这些情绪的特点融合到同一首曲子里。"], ["Смешение настроений", "Mood blend", "情绪混合"], ["Только «", "Only “", "仅使用“"], ["и в ударных)", "and in drums)", "也用于鼓）"], ["Разрешено только", "Allowed only", "仅允许"], ["шт", "pcs", "个"], ["Запрещено", "Banned", "已禁止"], ["Без", "Without", "不含"], ["Сид", "Seed", "种子"], ["ИИ делает всё сам — ограничений нет.", "The AI does everything on its own — no restrictions.", "AI 完全自主——没有任何限制。"], ["Ограничений нет — ИИ выбирает инструменты сам.", "No restrictions — the AI picks instruments itself.", "没有限制——AI 自行选择乐器。"], ["Одинаковый сид + настроение + настройки = один и тот же трек. Пусто — каждый раз новый.", "The same seed + mood + settings = the same track. Empty — a new one every time.", "相同的种子 + 情绪 + 设置 = 相同的曲子。留空——每次都是新的。"], ["и", "and", "和"], ["Финальный припев", "Final chorus", "最终副歌"], ["Финал", "Finale", "结尾"], ["Куплет 1", "Verse 1", "主歌 1"], ["Куплет 2", "Verse 2", "主歌 2"], ["Куплет 3", "Verse 3", "主歌 3"], ["Развитие", "Development", "发展段"], ["Продолжение", "Continuation", "续写"], ["Концовка", "Ending", "结尾"], ["Окт", "Oct", "八度"], ["Слушаю твою мелодию... похоже на «", "Listening to your melody... sounds like “", "正在听你的旋律……听起来像“"], ["Добавляю гармонию вокруг твоих нот — не продолжаю, только раскрываю.", "Adding harmony around your notes — not continuing, just bringing them out.", "正在你的音符周围添加和声——不续写，只是烘托。"], ["Ты добавил ещё ноты. Улучшу их и построю переход, чтобы обе части звучали цельно.", "You added more notes. I will improve them and build a transition so both parts sound as one.", "你又添加了音符。我会优化它们并搭建过渡，让两部分浑然一体。"], ["Уловил твой стиль — «", "Got your style — “", "捕捉到你的风格——“"], ["Продолжаю трек в том же духе.", "Continuing the track in the same spirit.", "继续以同样的风格往下写。"], ["гармония в стиле «", "harmony in the “", "风格为“"], ["Улучшил новые ноты", "Improved the new notes", "已优化新音符"], ["и добавил переход между частями", "and added a transition between the parts", "并在两部分之间加入了过渡"], ["Слушаем?", "Shall we listen?", "要听听吗？"], ["Настроение, которое вы выбрали", "The mood you chose", "你选择的情绪"], ["Настроение выбрал сам", "I chose the mood myself", "情绪由我自己选择"], ["длинные ноты", "long notes", "长音"], ["основа и квинта", "root and fifth", "根音与五度"], ["пульс четвертями", "quarter-note pulse", "四分音符脉冲"], ["восьмые с октавой", "eighths with octave", "带八度的八分音符"], ["синкопы", "syncopation", "切分音"], ["ходящий бас", "walking bass", "行走低音"], ["аккомпанемент", "accompaniment", "伴奏"], ["россыпь", "scatter", "散落音型"], ["арпеджио вверх", "arpeggio up", "上行琶音"], ["арпеджио вниз", "arpeggio down", "下行琶音"], ["альбертиевы басы", "Alberti bass", "阿尔贝蒂低音"], ["аккорды", "chords", "和弦"], ["Форма", "Form", "曲式"], ["Готово", "Done", "完成"], ["Готово!", "Done!", "完成！"], ["нот. Нажмите «Играть»", "notes. Press “Play”", "个音符。请点击“播放”"], ["Нажмите «Играть»", "Press “Play”", "请点击“播放”"], ["Нажмите «Играть». Следующий трек будет другим.", "Press “Play”. The next track will be different.", "请点击“播放”。下一首会不一样。"], ["Все", "All", "全部"], ["Выключить все", "Disable all", "全部关闭"], ["Включить все", "Enable all", "全部开启"], ["Ничего не найдено", "Nothing found", "未找到结果"], ["Не удалось сохранить трек в локальное хранилище браузера", "Could not save the track to the browser local storage", "无法将曲目保存到浏览器本地存储"], ["Сохранённых треков пока нет", "No saved tracks yet", "暂无已保存的曲目"], ["Активный проект", "Active project", "当前项目"], ["Воспроизвести", "Play", "播放"], ["Скачать", "Download", "下载"], ["Ошибка рендеринга", "Rendering error", "渲染出错"], ["Дублировать", "Duplicate", "复制一份"], ["Активен", "Active", "已启用"], ["Экипировать", "Equip", "载入"], ["Подготовка", "Preparing", "准备中"], ["Рендеринг... (", "Rendering... (", "渲染中……（"], ["Рендеринг", "Rendering", "渲染中"], ["Кодировщик", "The encoder", "编码器"], ["не загрузился (нет соединения с интернетом). Используйте формат", "failed to load (no internet connection). Use the format", "未能加载（没有网络连接）。请使用格式"], ["Кодирование", "Encoding", "编码中"], ["Упаковка", "Packing", "打包中"], ["Готово!", "Done!", "完成！"], ["Добавьте ноты для экспорта!", "Add some notes to export!", "请先添加音符再导出！"], ["ноты", "notes", "音符"], ["Гармония/аккорды", "Harmony/chords", "和声/和弦"], ["Паттерн пуст — нечего анализировать. Сначала сыграй или сгенерируй трек.", "The pattern is empty — nothing to analyze. Play or generate a track first.", "音符序列为空——没有可分析的内容。请先演奏或生成曲目。"], ["Темп", "Tempo", "速度"], ["Длительность", "Duration", "时长"], ["Энергия / драма", "Energy / drama", "能量 / 戏剧性"], ["Всего нот", "Total notes", "音符总数"], ["Выбери хотя бы один элемент для изменения.", "Choose at least one element to change.", "请至少选择一个要修改的元素。"], ["Отметь хотя бы один элемент — что именно изменить.", "Mark at least one element — what exactly to change.", "请至少勾选一个元素——说明要修改什么。"], ["Готово — изменил выбранные элементы (интенсивность", "Done — changed the selected elements (intensity", "完成——已修改所选元素（强度"], ["Остальное не трогал", "I did not touch the rest", "其余内容未改动"], ["Изменения выбраны, но ничего не тронул — возможно, все выбранные элементы заблокированы.", "Changes are selected, but I changed nothing — maybe all selected elements are locked.", "已选择修改，但没有改动任何内容——可能所选元素都被锁定了。"], ["Напиши инструкцию — например: «усиль бас, не меняй мелодию».", "Write an instruction — for example: “boost the bass, do not change the melody”.", "请输入指令——例如：“加强低音，不要改动旋律”。"], ["Не совсем понял инструкцию — уточни, что именно изменить: бас, барабаны, мелодию, аккорды, инструменты, эффекты, атмосферу, вступление, припев или концовку?", "I did not quite understand — specify what to change: bass, drums, melody, chords, instruments, effects, atmosphere, intro, chorus or outro?", "没太看懂这条指令——请说明要改什么：低音、鼓、旋律、和弦、乐器、效果、氛围、前奏、副歌或结尾？"], ["Понял, что не трогать, но не понял, что именно изменить. Уточни, пожалуйста.", "I understood what not to touch, but not what to change. Please clarify.", "我明白了哪些不要动，但不清楚要改什么。请再说明一下。"], ["Выполнил инструкцию — изменил", "Instruction done — changed", "已执行指令——修改了"], ["бас", "bass", "低音"], ["барабаны", "drums", "鼓"], ["мелодию", "melody", "旋律"], ["инструменты", "instruments", "乐器"], ["эффекты", "effects", "效果"], ["атмосферу", "atmosphere", "氛围"], ["вступление", "intro", "前奏"], ["припев", "chorus", "副歌"], ["концовку", "outro", "结尾"], ["Сначала отметь, что менять, — тогда сделаю 3 варианта.", "First mark what to change — then I will make 3 variants.", "请先勾选要修改的内容——我再生成 3 个版本。"], ["Готовы 3 варианта — прослушай и выбери, какой оставить.", "3 variants are ready — listen and choose which one to keep.", "3 个版本已就绪——试听并选择保留哪一个。"], ["Вариант", "Variant", "版本"], ["Прослушать", "Listen", "试听"], ["Применил вариант", "Applied variant", "已应用版本"], ["Пока нечего сравнивать — сначала примени какую-нибудь правку.", "Nothing to compare yet — apply an edit first.", "暂时没有可比较的内容——请先进行一次修改。"], ["Слушать: после", "Listen: after", "试听：修改后"], ["Играю версию ДО правки.", "Playing the version BEFORE the edit.", "正在播放修改前的版本。"], ["Играю текущую версию (ПОСЛЕ правки).", "Playing the current version (AFTER the edit).", "正在播放当前版本（修改后）。"], ["В текущем паттерне есть несохранённые изменения.", "The current pattern has unsaved changes.", "当前音符序列有未保存的更改。"], ["Сохранить их как отдельный трек перед загрузкой «", "Save them as a separate track before loading “", "在载入之前，是否将其另存为单独的曲目“"], ["Название для текущего несохранённого трека:", "Name for the current unsaved track:", "当前未保存曲目的名称："], ["Трек", "Track", "曲目"], ["Загрузил проект «", "Loaded project “", "已载入项目“"], ["можно продолжать редактировать. Активный проект отмечен в библиотеке.", "you can keep editing. The active project is marked in the library.", "可以继续编辑。当前项目已在列表中标出。"], ["Восстановил паттерн, который был перед загрузкой «", "Restored the pattern that was there before loading “", "已恢复载入之前的音符序列“"], ["копия)", "copy)", "副本)"], ["Удалить трек «", "Delete the track “", "删除曲目“"], ["из библиотеки? Это необратимо.", "from the library? This cannot be undone.", "？此操作无法撤销。"], ["Привязка", "Snap", "吸附"], ["вкл", "on", "开"], ["выкл", "off", "关"], ["Ничего не выделено — сначала выдели ноты в редакторе.", "Nothing selected — select notes in the editor first.", "未选择任何内容——请先在编辑器中选择音符。"], ["Скопировано нот", "Notes copied", "已复制音符"], ["Вставлено нот", "Notes pasted", "已粘贴音符"], ["Вырезать", "Cut", "剪切"], ["Транспонировать +1", "Transpose +1", "移调 +1"], ["Транспонировать −1", "Transpose −1", "移调 −1"], ["Транспонировать +12", "Transpose +12", "移调 +12"], ["Транспонировать", "Transpose", "移调"], ["Квантовать", "Quantize", "量化"], ["Инвертировать", "Invert", "反转"], ["Громче", "Louder", "加强"], ["Тише", "Quieter", "减弱"], ["Растянуть", "Stretch", "拉长"], ["Сжать", "Shrink", "缩短"], ["Выделить всё", "Select all", "全选"], ["Название метки:", "Marker name:", "标记名称："], ["Метка", "Marker", "标记"], ["Выдели ноты, чтобы задать по ним границы лупа.", "Select notes to set the loop boundaries from them.", "请选择音符，以其确定循环范围。"], ["Повтор", "Repeat", "循环"], ["Выдели минимум 2-3 ноты мелодии — ИИ продолжит фразу от них.", "Select at least 2–3 melody notes — the AI will continue the phrase from them.", "请至少选择 2–3 个旋律音符——AI 会从它们继续乐句。"], ["Мелодия заблокирована — сними блокировку, чтобы получить предложения ИИ.", "The melody is locked — unlock it to get AI suggestions.", "旋律已锁定——解锁后才能获得 AI 建议。"], ["Подсказка ИИ — продолжение фразы", "AI hint — phrase continuation", "AI 提示——乐句续写"], ["Добавить", "Add", "添加"], ["Добавил продолжение (вариант", "Added the continuation (variant", "已添加续写（版本"], ["нот", "notes", "个音符"], ["Кривая выключена — базовая энергия 70%", "Curve is off — base energy 70%", "曲线已关闭——基础能量 70%"], ["Запись идёт", "Recording in progress", "录制中"], ["Нечего сохранять — паттерн пуст.", "Nothing to save — the pattern is empty.", "没有可保存的内容——音符序列为空。"], ["ваши ноты", "your notes", "你的音符"], ["из голоса", "from voice", "来自人声"], ["создано ИИ", "made by AI", "AI 生成"], ["целая", "whole", "全音符"], ["доли", "beats", "拍"], ["Паттерн", "Pattern", "音符序列"], ["пауза", "rest", "休止"], ["с", "s", "秒"], ["окт", "oct", "八度"], ["Показать ещё (", "Show more (", "显示更多（"], ["октава", "octave", "八度"], ["эхо", "echo", "回声"], ["нет", "none", "无"], ["Слушать", "Listen", "试听"], ["Выше", "Higher", "升高"], ["Ниже", "Lower", "降低"], ["Короче", "Shorter", "缩短"], ["Длиннее", "Longer", "加长"], ["Нажмите на ноту, чтобы увидеть детали", "Tap a note to see details", "点按音符查看详情"], ["Это запрещено в «Контроль ИИ»: включите разрешение и повторите.", "This is forbidden in “AI control”: enable the permission and try again.", "在“AI 控制”中已禁止此操作：请开启权限后重试。"], ["Не удалось добавить: слой пуст для этого стиля.", "Could not add: the layer is empty for this style.", "无法添加：此风格下该声部为空。"], ["гармония", "harmony", "和声"], ["ударные", "drums", "打击乐"], ["нажмите…", "press…", "请按键…"], ["назначить", "assign", "指定"], ["Убрать клавишу для", "Remove the key for", "移除按键："], ["Нажмите клавишу для ноты", "Press a key for the note", "请为此音符按下一个键："], ["Esc — отмена)", "Esc — cancel)", "Esc — 取消)"], ["отмена)", "cancel)", "取消)"], ["Назначение отменено.", "Assignment cancelled.", "已取消指定。"], ["Клавиша для", "The key for", "按键："], ["убрана.", "was removed.", "已移除。"], ["Стандартная раскладка восстановлена.", "Default layout restored.", "已恢复默认布局。"], ["Все назначения убраны.", "All assignments cleared.", "已清除所有指定。"], ["Клавишу «", "The key “", "无法指定按键“"], ["» назначить нельзя: она занята приложением.", "” cannot be assigned: it is used by the app.", "”：它已被应用占用。"], ["Клавиша", "Key", "按键"], ["уже назначена ноте", "is already assigned to the note", "已指定给音符"], [". Сначала уберите её там.", ". Remove it there first.", "。请先在那里移除。"], ["Нота", "Note", "音符"], ["клавиша", "key", "按键"], ["Браузер не поддерживает обработку звука (Web Audio). Обновите браузер.", "Your browser does not support audio processing (Web Audio). Update your browser.", "你的浏览器不支持音频处理（Web Audio）。请更新浏览器。"], ["Браузер не поддерживает доступ к микрофону. Попробуйте Chrome, Edge, Firefox или Safari 14.5+.", "Your browser does not support microphone access. Try Chrome, Edge, Firefox or Safari 14.5+.", "你的浏览器不支持麦克风访问。请尝试 Chrome、Edge、Firefox 或 Safari 14.5+。"], ["Микрофон работает только на защищённых адресах: https:// или http://localhost. Откройте приложение по такому адресу.", "The microphone works only on secure addresses: https:// or http://localhost. Open the app at such an address.", "麦克风仅在安全地址上可用：https:// 或 http://localhost。请通过此类地址打开应用。"], ["Встроенное окно, в котором открыто приложение, запрещает микрофон. Откройте приложение в отдельной вкладке.", "The embedded window the app is opened in blocks the microphone. Open the app in a separate tab.", "应用所在的嵌入窗口禁止使用麦克风。请在单独的标签页中打开应用。"], ["Приложение открыто как локальный файл — браузер не запоминает разрешение и каждый раз спрашивает заново или блокирует микрофон. Откройте приложение по https:// или http://localhost.", "The app is opened as a local file — the browser does not remember the permission and asks every time or blocks the microphone. Open the app via https:// or http://localhost.", "应用是以本地文件方式打开的——浏览器不会记住权限，每次都会重新询问或直接禁止麦克风。请通过 https:// 或 http://localhost 打开。"], ["Микрофон работает только на https:// или http://localhost. Откройте защищённый адрес.", "The microphone works only on https:// or http://localhost. Open a secure address.", "麦克风仅在 https:// 或 http://localhost 上可用。请打开安全地址。"], ["Доступ к микрофону запрещён в настройках браузера. Нажмите значок замка у адреса → Микрофон → Разрешить, затем «Проверить микрофон».", "Microphone access is blocked in the browser settings. Tap the lock icon by the address → Microphone → Allow, then “Test microphone”.", "浏览器设置中已禁止麦克风访问。点击地址栏旁的锁形图标 → 麦克风 → 允许，然后点击“检查麦克风”。"], ["Приложение открыто во встроенном окне, которому не выдан доступ к микрофону. Откройте его в отдельной вкладке.", "The app is opened in an embedded window that has no microphone access. Open it in a separate tab.", "应用在没有麦克风权限的嵌入窗口中打开。请在单独的标签页中打开。"], ["Запрос на микрофон отклонён. Нажмите «Проверить микрофон» и выберите «Разрешить».", "The microphone request was denied. Tap “Test microphone” and choose “Allow”.", "麦克风请求被拒绝。请点击“检查麦克风”并选择“允许”。"], ["Микрофон не найден. Подключите микрофон или гарнитуру и нажмите «Проверить микрофон».", "No microphone found. Connect a microphone or headset and tap “Test microphone”.", "未找到麦克风。请连接麦克风或耳麦，然后点击“检查麦克风”。"], ["Микрофон занят другим приложением или недоступен. Закройте программы, которые его используют, и повторите.", "The microphone is used by another app or unavailable. Close the programs that use it and try again.", "麦克风被其他应用占用或不可用。请关闭正在使用它的程序后重试。"], ["Выбранный микрофон недоступен. Выберите другой в списке.", "The selected microphone is unavailable. Choose another one from the list.", "所选麦克风不可用。请从列表中选择其他麦克风。"], ["Не удалось запустить запись", "Could not start recording", "无法开始录音"], ["неизвестная ошибка", "unknown error", "未知错误"], ["Микрофон по умолчанию", "Default microphone", "默认麦克风"], ["Микрофон", "Microphone", "麦克风"], ["Микрофон отключился во время записи. Сохранено то, что успело записаться.", "The microphone disconnected during recording. What was recorded has been saved.", "录音期间麦克风断开了。已保存已录下的部分。"], ["Микрофон отключён. Подключите его и нажмите «Проверить микрофон».", "The microphone is disconnected. Connect it and tap “Test microphone”.", "麦克风已断开。请重新连接并点击“检查麦克风”。"], ["Записать заново", "Record again", "重新录制"], ["Микрофон подключён, но звука нет. Проверьте, что он не выключен и выбран правильный.", "The microphone is connected but there is no sound. Check that it is not muted and that the right one is selected.", "麦克风已连接但没有声音。请检查它是否被静音，以及是否选对了麦克风。"], ["Запрашиваю доступ к микрофону…", "Requesting microphone access…", "正在请求麦克风权限……"], ["Микрофон не отдаёт звук. Проверьте подключение.", "The microphone gives no sound. Check the connection.", "麦克风没有输出声音。请检查连接。"], ["Ошибка записи. Нажмите «Завершить» и попробуйте снова.", "Recording error. Tap “Finish” and try again.", "录音出错。请点击“结束”后重试。"], ["Идёт запись. Пойте по одному звуку.", "Recording. Sing one sound at a time.", "录音中。请一次唱一个音。"], ["Идёт запись, но браузер не умеет сохранять звук: ноты распознать можно, прослушать запись нельзя.", "Recording, but the browser cannot save audio: notes can be recognized, but the recording cannot be played back.", "正在录音，但浏览器无法保存音频：可以识别音符，但无法回放录音。"], ["Пауза. Нажмите «Продолжить» или «Завершить».", "Paused. Tap “Continue” or “Finish”.", "已暂停。请点击“继续”或“结束”。"], ["Идёт запись.", "Recording.", "录音中。"], ["Запись слишком короткая. Попробуйте ещё раз.", "The recording is too short. Try again.", "录音太短。请再试一次。"], ["Запись готова (", "Recording ready (", "录音完成（"], ["Найдено звуков", "Sounds found", "检测到的音数"], ["Нажмите «Преобразовать»", "Tap “Convert”", "请点击“转换”"], ["Запись готова, но голос не распознан. Пойте громче и ближе к микрофону.", "Recording ready, but no voice was recognized. Sing louder and closer to the microphone.", "录音完成，但未识别到人声。请更大声、更靠近麦克风地唱。"], ["Хранилище браузера недоступно: запись доступна, пока открыта страница.", "Browser storage is unavailable: the recording is available while the page is open.", "浏览器存储不可用：录音仅在页面打开期间可用。"], ["Последняя запись восстановлена из хранилища браузера.", "The last recording was restored from browser storage.", "已从浏览器存储恢复上一次录音。"], ["да", "yes", "是"], ["Защищённый адрес", "Secure address", "安全地址"], ["локальный файл: разрешение не запоминается", "local file: permission is not remembered", "本地文件：不会记住权限"], ["нет, нужен", "no, needs", "否，需要"], ["Встроенное окно", "Embedded window", "嵌入窗口"], ["да, нужен доступ для окна", "yes, the window needs access", "是，该窗口需要授权"], ["Запись (", "Recording (", "录音（"], ["поддерживается", "supported", "支持"], ["нет, только распознавание", "no, recognition only", "否，仅识别"], ["Разрешение браузера", "Browser permission", "浏览器权限"], ["выдано", "granted", "已授权"], ["запрещено", "denied", "已拒绝"], ["будет запрос", "will ask", "将会询问"], ["не определить", "cannot be determined", "无法确定"], ["доступен", "available", "可用"], ["Устройств", "Devices", "设备数"], ["Доступ получен. Скажите что-нибудь: индикатор уровня должен двигаться.", "Access granted. Say something: the level meter should move.", "已获得权限。请说点什么：音量指示条应会移动。"], ["ошибка", "error", "错误"], ["Сначала запишите голос.", "Record your voice first.", "请先录制人声。"], ["ИИ работает…", "AI is working…", "AI 处理中…"], ["ИИ готовит запись к анализу…", "AI is preparing the recording for analysis…", "AI 正在准备分析录音…"], ["ИИ анализирует запись…", "AI is analyzing the recording…", "AI 正在分析录音…"], ["ИИ ищет ноты и паузы…", "AI is looking for notes and rests…", "AI 正在寻找音符和休止…"], ["Ноты не найдены: в записи нет чёткого голоса. Пойте громче и ближе к микрофону, по одному звуку.", "No notes found: there is no clear voice in the recording. Sing louder and closer to the microphone, one sound at a time.", "未找到音符：录音中没有清晰的人声。请更大声、更靠近麦克风地唱，一次一个音。"], ["ИИ определяет тональность и темп…", "AI is detecting the key and tempo…", "AI 正在判断调性和速度…"], ["ИИ строит ноты и ритм…", "AI is building notes and rhythm…", "AI 正在构建音符和节奏…"], ["ИИ переносит ноты в паттерн…", "AI is moving the notes to the pattern…", "AI 正在把音符放入音符序列…"], ["из", "of", "/"], ["Готово ✓ Нот:", "Done ✓ Notes:", "完成 ✓ 音符数："], ["пауз", "rests", "休止数"], ["исправил неточных нот", "fixed inaccurate notes", "已修正不准的音符"], ["Не удалось преобразовать запись", "Could not convert the recording", "无法转换录音"], ["Запись удалена. Ноты в проекте остались.", "Recording deleted. The notes in the project were kept.", "录音已删除。项目中的音符已保留。"], ["Микрофон выбран. Нажмите «Начать запись».", "Microphone selected. Tap “Start recording”.", "已选择麦克风。请点击“开始录音”。"], ["Лес", "Forest", "森林"], ["Закат", "Sunset", "日落"], ["Сирень", "Lilac", "丁香"], ["Океан", "Ocean", "海洋"], ["Песок", "Sand", "沙漠"], ["Роза", "Rose", "玫瑰"], ["Классика", "Classic", "经典"], ["Как на сайте", "Like the site", "与网站一致"], ["Цвет", "Color", "颜色"], ["Все меню", "All menus", "所有菜单"], ["До#", "C#", "升C"], ["До", "C", "C"], ["Ре#", "D#", "升D"], ["Ре", "D", "D"], ["Ми", "E", "E"], ["Фа#", "F#", "升F"], ["Фа", "F", "F"], ["Соль#", "G#", "升G"], ["Соль", "G", "G"], ["Ля#", "A#", "升A"], ["Ля", "A", "A"], ["Си", "B", "B"], ["минор", "minor", "小调"], ["мажор", "major", "大调"], ["дорийский лад", "Dorian mode", "多利亚调式"], ["миксолидийский лад", "Mixolydian mode", "混合利底亚调式"], ["лидийский лад", "Lydian mode", "利底亚调式"], ["фригийский лад", "Phrygian mode", "弗里几亚调式"], ["гармонический минор", "harmonic minor", "和声小调"], ["Слушаю ваши ноты", "Listening to your notes", "正在聆听你的音符"], ["тональность неочевидна", "key is unclear", "调性不明显"], ["Настроение — ваше: «", "The mood is yours: “", "情绪由你决定：“"], ["Подбираю аккорды по функциям", "Choosing chords by function", "正在按功能挑选和弦"], ["Ваша мелодия не тронута", "Your melody is untouched", "你的旋律保持原样"], ["Слышу", "I hear", "我听到"], ["мотив из", "a motif of", "一个由以下构成的动机："], ["Отвечаю фразой…", "Answering with a phrase…", "正在用乐句回应……"], ["ИИ-партнёр", "AI partner", "AI 搭档"], ["ИИ-партнёр включён: играйте, а когда остановитесь, он ответит своей фразой.", "AI partner is on: play, and when you stop, it will answer with its own phrase.", "AI 搭档已开启：你来演奏，停下后它会用自己的乐句回应。"], ["ИИ-партнёр выключен.", "AI partner is off.", "AI 搭档已关闭。"], ["телефон", "phone", "手机"], ["планшет", "tablet", "平板"], ["компьютер", "computer", "电脑"], ["Готовлю стиль «", "Preparing the style “", "正在准备风格“"], ["Применяю оформление…", "Applying the look…", "正在应用外观……"], ["Подстраиваю под устройство", "Adapting to the device", "正在适配设备"], ["Проверяю размеры экрана…", "Checking screen sizes…", "正在检查屏幕尺寸……"], ["Настроение, которое вы выбрали: «", "The mood you chose: “", "你选择的情绪：“"], ["Настроение трека сохраняю: «", "Keeping the track mood: “", "保持曲目情绪：“"], ["Настроение не выбрано — определил по вашим нотам: «", "No mood chosen — detected from your notes: “", "未选择情绪——已根据你的音符判断为：“"], ["Мотивы придуманы по характеру настроения.", "Motifs were made to fit the mood.", "动机是根据情绪特点创作的。"], ["Придумал мотивов", "Motifs created", "已创作的动机数"], ["Рассмотрел", "Considered", "评估了"], ["вариантов и оставил лучшие по оценке (плавность, диапазон, завершённость). В припеве — кульминация, в бридже — инверсия мотива, добавлена контрмелодия.", "variants and kept the best by score (smoothness, range, completeness). The chorus has a climax, the bridge an inverted motif, and a countermelody was added.", "个方案，并按评分（流畅度、音域、完整性）保留最佳。副歌设有高潮，桥段使用动机倒影，并加入了对位旋律。"], ["ускорение мотива", "motif speed-up", "动机加速"], ["повтор фрагмента", "fragment repeat", "片段重复"], ["мотив задом наперёд", "motif in reverse", "动机逆行"], ["растяжение мотива", "motif stretching", "动机扩大"], ["инверсия мотива", "motif inversion", "动机倒影"], ["мелодия", "melody", "旋律"], ["украшения", "decorations", "装饰"], ["Слушаю, что уже написано", "Listening to what is already written", "正在聆听已有内容"], ["Привёл ноты в порядок: ритм", "Tidied up the notes: rhythm", "已整理音符：节奏"], ["вне лада", "out of key", "调外音"], ["скачки", "leaps", "大跳"], ["на аккорд", "to chord", "贴合和弦"], ["концы фраз", "phrase endings", "乐句结尾"], ["Не понравилось — отмените в редакторе нот.", "Did not like it — undo it in the note editor.", "不满意的话——请在音符编辑器中撤销。"], ["Ноты уже чистые — оставляю как есть.", "The notes are already clean — leaving them as they are.", "音符已经很干净——保持原样。"], ["Стиль трека: звучат слои —", "Track style: the sounding layers are —", "曲目风格：当前声部——"], ["Продолжаю тем же составом и рисунком.", "Continuing with the same layers and pattern.", "沿用相同的声部和音型继续。"], ["Продолжение придумано поиском", "The continuation was found by search", "续写是通过搜索得出的"], ["вариантов с отбором и мутациями (в среднем +", "variants with selection and mutations (on average +", "个方案经过筛选与变异（平均 +"], ["к оценке). Критик следит, чтобы ритм и ход мелодии остались в вашем стиле, а начало не повторяло ваши прошлые треки.", "to the score). The critic makes sure the rhythm and melodic motion stay in your style and the start does not repeat your earlier tracks.", "评分）。评审会确保节奏和旋律走向保持你的风格，且开头不重复你以前的曲目。"], ["Тема из", "A theme of", "由"], ["нот взята как «ДНК»", "notes was taken as the “DNA”", "个音符组成的主题被当作“DNA”"], ["сначала развиваю её", "first I develop it", "先发展它"], ["поднимаю к кульминации", "lift it to a climax", "推向高潮"], ["даю контраст", "give contrast", "给出对比"], ["затем", "then", "然后"], ["возвращаюсь к теме", "return to the theme", "回到主题"], ["иду к кульминации", "head for a climax", "走向高潮"], ["ухожу в новое", "move to something new", "转向新的内容"], ["Явной темы нет — придумываю свою в этом ладу.", "There is no clear theme — I make up my own in this mode.", "没有明确的主题——我在这个调式中创作自己的主题。"], ["Готово: ещё 8 тактов (", "Done: 8 more bars (", "完成：再增加 8 小节（"], ["нот). Нажмите ещё раз — продолжу дальше, каждый раз по-новому.", "notes). Press again — I will continue, differently each time.", "个音符）。再按一次——我会继续写，每次都不一样。"], ["ИИ сочиняет", "AI is composing", "AI 正在创作"], ["нарастание", "riser", "渐强"], ["пауза-обрыв", "break-off pause", "骤停"], ["удар на вступлении припева", "hit at the chorus entry", "副歌进入处的重击"], ["обратное нарастание", "reverse swell", "反向渐强"], ["колокольчики", "bells", "铃音"], ["шорох", "rustle", "沙沙声"], ["т", "bars", "小节"], ["т.", "bars", "小节"], ["тональность выше на", "key higher by", "调性升高"], ["ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».", "The AI played nothing: all layers are banned in “AI control”.", "AI 没有演奏任何内容：所有声部都在“AI 控制”中被禁止了。"], ["мелодия одна", "melody alone", "仅旋律"], ["тихий пад", "quiet pad", "轻柔的铺底音色"], ["бас-рифф", "bass riff", "低音反复乐句"], ["ритм с первого такта", "rhythm from the first bar", "第一小节起就有节奏"], ["сразу припев", "chorus right away", "直接进入副歌"], ["арпеджио", "arpeggio", "琶音"], ["вступление после паузы", "intro after a pause", "停顿后的前奏"], ["Чувства → параметры: энергия", "Feelings → parameters: energy", "情感 → 参数：能量"], ["напряжение", "tension", "紧张度"], ["яркость", "brightness", "明亮度"], ["Придумал", "I came up with", "我设定了"], ["мелодия на пентатонике", "melody on the pentatonic scale", "旋律采用五声音阶"], ["свинг", "swing", "摇摆"], ["Лад выбран по близости к настроению, а не из списка.", "The mode was chosen by closeness to the mood, not from a list.", "调式是按与情绪的接近程度选择的，而不是从列表中选的。"], ["Форма «", "Form “", "曲式“"], ["электронная: нарастание и дроп", "electronic: build-up and drop", "电子式：渐强与 Drop"], ["сквозная", "through-composed", "通谱式"], ["двухчастная", "two-part", "二部曲式"], ["куплет-припев", "verse-chorus", "主歌-副歌"], ["тактов", "bars", "小节"], ["Гармония: перебрал", "Harmony: I tried", "和声：我尝试了"], ["вариантов оборотов, оставил лучшие по функциям, каденциям и новизне (оценка до", "chord progressions and kept the best by function, cadences and novelty (score up to", "种和弦进行，并按功能、终止式和新颖度保留最佳（评分最高"], ["вариантов мелодии прошли отбор и мутации (в среднем +", "melody variants went through selection and mutations (on average +", "个旋律方案经过筛选与变异（平均 +"], ["к оценке). Похожесть начала на ваши прошлые треки", "to the score). Similarity of the opening to your earlier tracks", "评分）。开头与你以前曲目的相似度"], ["Мелодия:", "Melody:", "旋律："], ["Начало", "Opening", "开头"], ["Ударные", "Drums", "鼓"], ["четыре четверти", "four on the floor", "四四拍"], ["рок-бит", "rock beat", "摇滚节拍"], ["половинный бит", "half-time beat", "半拍节奏"], ["ломаный ритм", "broken rhythm", "破碎节奏"], ["свинг на райде", "swing on the ride", "叮叮镲摇摆"], ["лёгкий ритм", "light rhythm", "轻快节奏"], ["бас и аккомпанемент — свои в каждой части", "bass and accompaniment are unique in every part", "低音和伴奏在每个部分都不同"], ["Концовка с замедлением.", "Ending with a slow-down.", "渐慢结尾。"], ["Концовка резкой точкой.", "Ending with an abrupt stop.", "急停结尾。"], ["Нажмите «Играть». Следующий трек будет другим.", "Press “Play”. The next track will be different.", "请点击“播放”。下一首会不一样。"], ["Применяю оформление…", "Applying the look…", "正在应用外观……"], ["Подождите…", "Please wait…", "请稍候…"], ["Гармония", "Harmony", "和声"]];
+I18N_X.forEach(r => I18N.push(r));
+const I18N_MAP = new Map(); I18N.forEach(r => { if (!I18N_MAP.has(r[0])) I18N_MAP.set(r[0], r); });
+const I18N_RULES = [
+    [/^Готово: «(.+)», (\d+) BPM\. Нажмите «Играть»\.$/, ['Done: "$1", $2 BPM. Press "Play".', '完成：“$1”，$2 BPM。请点击“播放”。']],
+    [/^ИИ сочиняет: (.+) \((\d+) из (\d+)\)…$/, ['AI is composing: $1 ($2 of $3)…', 'AI 正在创作：$1（$2/$3）…']],
+    [/^Только «(.+)»( \(и в ударных\))?$/, ['Only "$1"$2', '仅使用“$1”$2']],
+    [/^Разрешено только: (\d+) шт\.$/, ['Allowed only: $1', '仅允许：$1 个']],
+    [/^Запрещено: (\d+) шт\.$/, ['Banned: $1', '已禁止：$1 个']],
+    [/^Сид: (.+)$/, ['Seed: $1', '种子：$1']],
+    [/^Запрещено: (.+)$/, ['Forbidden: $1', '已禁止：$1']],
+    [/^Без: (.+)$/, ['Without: $1', '不含：$1']]
+];
+const I18N_RULES_X = [["^Играю (.+) — слышишь, как звучит\\?$", ["Playing $1 — hear how it sounds?", "正在演奏$1——听到音色了吗？"]], ["^Вот нота на (.+)\\. Норм такое\\?$", ["Here is a note on $1. Sounds okay?", "这是$1的一个音。听起来还行吗？"]], ["^(.+) в деле\\. Нравится тембр\\?$", ["$1 in action. Like the timbre?", "$1上场了。喜欢这个音色吗？"]], ["^Беру (.+) как основной инструмент — теперь во ВСЕХ стилях бас и гармония будут на нём\\.$", ["Using $1 as the main instrument — bass and harmony will now use it in ALL styles.", "将$1作为主乐器——现在所有风格的低音和和声都会使用它。"]], ["^Ставлю (.+) на главную роль\\. В любом стиле, который выберешь, он будет звучать как основа\\.$", ["Putting $1 in the lead role. In any style you pick, it will be the foundation of the sound.", "让$1担任主角。无论你选择什么风格，它都会作为基础音色。"]], ["^Окей, (.+) теперь \"пианино\" этого трека — задействую его в каждом настроении\\.$", ["Okay, $1 is now the \"piano\" of this track — I will use it in every mood.", "好的，$1现在是这首曲子的“钢琴”——我会在每种情绪中使用它。"]], ["^Слушаю, что ты сыграл\\.\\.\\. Похоже на «(.+)» — беру этот стиль и подбираю гармонию под твою мелодию\\.$", ["Listening to what you played... Sounds like \"$1\" — I will take that style and fit harmony to your melody.", "正在听你演奏的内容……听起来像“$1”——我采用这个风格，为你的旋律配上和声。"]], ["^Готово! Добавил бас и гармонию под твою мелодию и продолжил трек в стиле «(.+)» — (\\d+) новых нот, (\\d+) BPM\\. Слушаем\\?$", ["Done! Added bass and harmony under your melody and continued the track in the \"$1\" style — $2 new notes, $3 BPM. Shall we listen?", "完成！已在你的旋律下加入低音和和声，并以“$1”风格续写——新增 $2 个音符，$3 BPM。要听听吗？"]], ["^Готово! Сделал (\\d+) нот в духе «(.+)», темп (\\d+) BPM\\. Как звучит — нравится\\?$", ["Done! Made $1 notes in the \"$2\" spirit, tempo $3 BPM. How does it sound — do you like it?", "完成！以“$2”的风格创作了 $1 个音符，速度 $3 BPM。听起来怎么样——喜欢吗？"]], ["^Сохранил «(.+)» в библиотеку\\. Можешь скачать в любой момент\\.$", ["Saved \"$1\" to the library. You can download it any time.", "已将“$1”保存到曲库。你可以随时下载。"]], ["^Загрузил «(.+)»\\. Запускаем\\?$", ["Loaded \"$1\". Shall we play it?", "已载入“$1”。开始播放吗？"]], ["^Файл «(.+)» сохранён на устройство в (.+)\\. Как тебе результат\\?$", ["File \"$1\" saved to your device as $2. How do you like the result?", "文件“$1”已以 $2 格式保存到设备。你觉得效果如何？"]], ["^Настроение — (.+?)\\. (.+?)\\.? Погружаемся\\?$", ["Mood — $1. $2. Shall we dive in?", "情绪——$1。$2。要沉浸其中吗？"]], ["^Окт\\. ([+-]?\\d+)$", ["Oct. $1", "八度 $1"]], ["^Слушаю твою мелодию\\.\\.\\. похоже на «(.+)»\\. Добавляю гармонию вокруг твоих нот — не продолжаю, только раскрываю\\.$", ["Listening to your melody... sounds like \"$1\". Adding harmony around your notes — not continuing, just bringing them out.", "正在听你的旋律……听起来像“$1”。在你的音符周围添加和声——不续写，只是烘托。"]], ["^Уловил твой стиль — «(.+)»\\. Продолжаю трек в том же духе\\.$", ["Got your style — \"$1\". Continuing the track in the same spirit.", "捕捉到你的风格——“$1”。继续以同样的风格往下写。"]], ["^(.+) ·? ?окт (\\d+)$", ["$1 · oct $2", "$1 · 八度 $2"]], ["^([\\d.]+) с$", ["$1 s", "$1 秒"]], ["^октава (\\d+)$", ["octave $1", "八度 $1"]], ["^эхо: (.+)$", ["echo: $1", "回声：$1"]], ["^Показать ещё \\((\\d+)\\)$", ["Show more ($1)", "显示更多（$1）"]], ["^Вариант ([A-C])$", ["Variant $1", "版本 $1"]], ["^Трек (\\d+)$", ["Track $1", "曲目 $1"]], ["^Метка (\\d+)$", ["Marker $1", "标记 $1"]], ["^Куплет (\\d+)$", ["Verse $1", "主歌 $1"]]];
+I18N_RULES_X.slice().reverse().forEach(r => I18N_RULES.unshift([new RegExp(r[0]), r[1]]));
+const I18N_SUB = ['Мелодия','Гармония','Бас','Ударные (бит)','Украшения','Эффекты (нарастания, удары)','Барабанные переходы','Свинг','Авто-выбор настроения','Вступление','Предприпев','Бридж','Брейк','Кульминация (дроп)','Проигрыш','Концовка','Смена тональности','Припев','Куплет','Часть A','Часть B','Часть C','Часть D'];
+const I18N_SUB_SORTED = I18N_SUB.slice().sort((x, y) => y.length - x.length);
+const CYR = /[А-Яа-яЁё]/;
+const I18N_FR = {};
+function i18nFrag(ix) {
+    if (I18N_FR[ix]) return I18N_FR[ix];
+    const map = new Map();
+    I18N.forEach(r => { if (r[ix] && r[0] !== 'Русский' && !map.has(r[0])) map.set(r[0], r[ix]); });
+    const cyr = '[А-Яа-яЁё]';
+    const parts = [...map.keys()].sort((x, y) => y.length - x.length).map(k => {
+        const e = k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+        return (new RegExp('^' + cyr).test(k) ? '(?<!' + cyr + ')' : '') + e + (new RegExp(cyr + '$').test(k) ? '(?!' + cyr + ')' : '');
+    });
+    return (I18N_FR[ix] = { map, re: new RegExp(parts.join('|'), 'g') });
+}
+function i18nFix(o, ix) {
+    o = o.replace(/«/g, '“').replace(/»/g, '”');
+    if (ix === 2 && /[\u3400-\u9fff]/.test(o)) {
+        o = o.replace(/,\s?/g, '，').replace(/:\s/g, '：').replace(/\s?\(/g, '（').replace(/\)/g, '）')
+             .replace(/\.\.\.(?=\s|$)/g, '……').replace(/\.(?=\s|$)/g, '。').replace(/([，：。（])\s+/g, '$1').replace(/\s+([，：。）])/g, '$1');
+    }
+    return o;
+}
+function ttCore(k, ix) {
+    if (!k || !CYR.test(k)) return k;
+    const hit = I18N_MAP.get(k);
+    if (hit && hit[ix]) return hit[ix];
+    if (k.indexOf(' · ') > -1) return k.split(' · ').map(p => ttCore(p, ix)).join(' · ');
+    for (const [re, tr] of I18N_RULES) {
+        const m = k.match(re);
+        if (m) {
+            const o = tr[ix === 1 ? 0 : 1].replace(/\$(\d)/g, (_, i) => ttCore(m[i] || '', ix));
+            return CYR.test(o) ? ttCore(o, ix) : o;
+        }
+    }
+    const f = i18nFrag(ix);
+    return i18nFix(k.replace(f.re, x => f.map.get(x)), ix);
+}
+function tt(s) {
+    if (curLang === 'ru' || typeof s !== 'string') return s;
+    const k = s.trim(); if (!k || !CYR.test(k)) return s;
+    const out = ttCore(k.replace(/\s+/g, ' '), curLang === 'en' ? 1 : 2);
+    return out === k ? s : s.replace(k, () => out);
+}
+/* alert / confirm / prompt — тоже на выбранном языке */
+['alert', 'confirm', 'prompt'].forEach(n => {
+    const o = window[n].bind(window);
+    window[n] = (m, ...r) => o(tt(String(m)), ...r.map(x => typeof x === 'string' ? tt(x) : x));
+});
+const I18N_ATTRS = ['title', 'placeholder', 'aria-label'];
+function i18nText(node) {
+    if (node._tr !== undefined && node._tr !== node.data) node._ru = undefined;   // приложение само обновило текст
+    if (node._ru === undefined) { if (!/[А-Яа-яЁё]/.test(node.data)) return; node._ru = node.data; }
+    const v = curLang === 'ru' ? node._ru : tt(node._ru);
+    if (node.data !== v) node.data = v;
+    node._tr = node.data;
+}
+function i18nAttrs(el) {
+    for (const a of I18N_ATTRS) {
+        if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+        const key = '_ru_' + a, cur = el.getAttribute(a);
+        if (el[key] === undefined || (el['_tr_' + a] !== cur)) { if (!/[А-Яа-яЁё]/.test(cur)) { if (el[key] === undefined) continue; } else el[key] = cur; }
+        const v = curLang === 'ru' ? el[key] : tt(el[key]);
+        if (v !== cur) el.setAttribute(a, v);
+        el['_tr_' + a] = v;
+    }
+}
+let i18nBusy = false;
+function i18nTree(root) {
+    if (!root) return;
+    i18nBusy = true;
+    try {
+        if (root.nodeType === 3) { i18nText(root); return; }
+        if (root.nodeType !== 1 && root.nodeType !== 9) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null);
+        let n = root.nodeType === 1 ? root : w.nextNode();
+        while (n) {
+            if (n.nodeType === 3) { const p = n.parentNode && n.parentNode.nodeName; if (p !== 'SCRIPT' && p !== 'STYLE') i18nText(n); }
+            else { if (n.nodeName === 'SCRIPT' || n.nodeName === 'STYLE') { n = w.nextSibling() || w.nextNode(); continue; } i18nAttrs(n); }
+            n = w.nextNode();
+        }
+    } finally { i18nBusy = false; }
+}
+function applyLang(l, silent) {
+    if (!['ru', 'en', 'zh'].includes(l)) l = 'en';
+    curLang = l; try { localStorage.setItem(LANG_KEY, l); } catch (_) {}
+    document.documentElement.lang = l;
+    i18nTree(document.body); i18nTree(document.querySelector('head title'));
+    document.querySelectorAll('#langGrid .lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+    try { if (typeof renderEnergyCurve === 'function') renderEnergyCurve(); if (typeof scheduleRender === 'function') scheduleRender(); } catch (_) {}
+}
+function initI18n() {
+    let l = 'en'; try { l = localStorage.getItem(LANG_KEY) || 'en'; } catch (_) {}
+    const g = document.getElementById('langGrid');
+    if (g) {
+        g.innerHTML = [['ru', 'Русский'], ['en', 'English'], ['zh', '中文']].map(([k, n]) => `<button class="inst-btn lang-btn" data-lang="${k}">${n}</button>`).join('');
+        g.addEventListener('click', e => { const b = e.target.closest('.lang-btn'); if (b) applyLang(b.dataset.lang); });
+    }
+    new MutationObserver(ms => {
+        if (i18nBusy) return;
+        for (const m of ms) {
+            if (curLang === 'ru') return;
+            if (m.type === 'attributes') { i18nBusy = true; try { i18nAttrs(m.target); } finally { i18nBusy = false; } }
+            else if (m.type === 'characterData') i18nTree(m.target);
+            else m.addedNodes.forEach(n => i18nTree(n));
+        }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder', 'aria-label'] });
+    applyLang(l, true);
+}
+
 let audioCtx;
 let liveBus = null;
 let activeSources = [];
@@ -2256,19 +2463,254 @@ let allowedInstrumentCategories = new Set(INSTRUMENT_CATEGORIES.map(c => c.key))
    подходит — не меняем) → фильтр по разрешённым категориям →
    запасной вариант на легаси-инструментах.
 ------------------------------------------------------ */
+/* ======================================================
+   КОНТРОЛЬ ИИ — разрешения, ограничения инструментов, структура, тональность, сид.
+   Состояние хранится в ctl и в localStorage (asoa_ctl).
+====================================================== */
+const CTL_KEY = 'asoa_ctl';
+const PERM_DEF = [['melody','Мелодия'],['harmony','Гармония'],['bass','Бас'],['drums','Ударные (бит)'],['deco','Украшения'],['fx','Эффекты (нарастания, удары)'],['fills','Барабанные переходы'],['swing','Свинг'],['autoMood','Авто-выбор настроения']];
+const STRUCT_DEF = [['intro','Вступление'],['prechorus','Предприпев'],['bridge','Бридж'],['breakdown','Брейк'],['drop','Кульминация (дроп)'],['interlude','Проигрыш'],['outro','Концовка'],['keyChange','Смена тональности']];
+const LAYER_CATS = { bass:['synth','guitar','electro','keys','organ','strings'], harmony:['pad','keys','strings','organ','synth','guitar','choir'], melody:['keys','synth','guitar','strings','brass','organ','electro','choir'], decoration:['keys','pad','electro','synth','choir'], drums:['drums'] };
+const STRUCT_KEY = { intro:'intro', prechorus:'prechorus', bridge:'bridge', breakdown:'breakdown', drop:'drop', interlude:'interlude', outro:'outro' };
+function ctlDefault() {
+    const p = {}, s = {}; PERM_DEF.forEach(([k]) => p[k] = true); STRUCT_DEF.forEach(([k]) => s[k] = true);
+    return { perm: p, struct: s, tonic: 'auto', mode: 'auto', tempoManual: false, exactSec: 0, drumStyle: 'auto', bassPat: 'auto', harmPat: 'auto', ending: 'auto', seed: '', single: null, singleDrums: false, useKeyInst: true, white: [], black: [] };
+}
+let ctl = { ...ctlDefault(), white: new Set(), black: new Set() };
+function ctlSnapshot() { return JSON.parse(JSON.stringify({ ...ctl, white: [...ctl.white], black: [...ctl.black] })); }
+function ctlApply(o) {
+    const d = ctlDefault(); o = o && typeof o === 'object' ? o : {};
+    const n = { ...d, ...o, perm: { ...d.perm, ...(o.perm || {}) }, struct: { ...d.struct, ...(o.struct || {}) } };
+    n.white = new Set(Array.isArray(o.white) ? o.white : []); n.black = new Set(Array.isArray(o.black) ? o.black : []);
+    ctl = n;
+}
+function ctlSave() { try { localStorage.setItem(CTL_KEY, JSON.stringify(ctlSnapshot())); } catch (_) {} if (typeof markDirty === 'function') markDirty(); }
+const ctlSeeded = () => String(ctl.seed || '').trim() !== '';
+
+/* ---------- политика инструментов ---------- */
+function allInstIds() { return INSTRUMENT_LIST.map(p => p.id).concat(Object.keys(LEGACY_INSTRUMENT_CATEGORY)); }
+function instAllowed(id) {
+    if (!id || ctl.black.has(id)) return false;
+    if (ctl.white.size) return ctl.white.has(id);
+    return allowedInstrumentCategories.has(instrumentCategory(id));
+}
+function singleInstFor(layer) { if (!ctl.single) return null; if (layer === 'drums' && !ctl.singleDrums) return null; return ctl.single; }
+function pickAllowedFor(style, layer) {
+    const cand = ((INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || []).filter(instAllowed);
+    if (cand.length) return cand[Math.floor(Math.random() * Math.min(cand.length, 4))];
+    const pool = allInstIds().filter(instAllowed);
+    if (!pool.length) return null;
+    const pref = pool.filter(id => (LAYER_CATS[layer] || []).includes(instrumentCategory(id)));
+    const src = pref.length ? pref : pool;
+    return src[Math.floor(Math.random() * Math.min(src.length, 4))];
+}
 function getBestInstrumentForLayer(style, layer, currentInst) {
+    if (currentInst && instAllowed(currentInst) && ((INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || []).includes(currentInst)) return currentInst;
+    const a = pickAllowedFor(style, layer); if (a) return a;
     const candidates = (INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || [];
-    const allowed = candidates.filter(id => allowedInstrumentCategories.has(instrumentCategory(id)));
-    if (currentInst && allowed.includes(currentInst)) return currentInst; // уже подходит — не трогаем
-    if (allowed.length) return allowed[Math.floor(Math.random() * Math.min(allowed.length, 4))];
-    if (candidates.length) return candidates[0]; // фильтр обнулил всё — берём хоть что-то из маппинга
-    const fallback = { bass:'realpiano', harmony:'realpiano', melody:'piano', decoration:'bell', drums:'drum' };
-    return fallback[layer] || 'piano';
+    if (candidates.length) return candidates[0];
+    return ({ bass:'realpiano', harmony:'realpiano', melody:'piano', decoration:'bell', drums:'drum' })[layer] || 'piano';
 }
-/* Псевдоним с сигнатурой из промпта — та же логика, без "текущего" инструмента. */
-function selectInstrumentForLayer(style, layer) {
-    return getBestInstrumentForLayer(style, layer, null);
+function selectInstrumentForLayer(style, layer) { return getBestInstrumentForLayer(style, layer, null); }
+function enforceInst(id, layer) {
+    const o = singleInstFor(layer); if (o) return o;
+    if (userSelectedInstruments[layer]) return userSelectedInstruments[layer];
+    if (id && instAllowed(id)) return id;
+    return pickAllowedFor(currentStyles[0], layer) || id;
 }
+function allowedDrumFor(piece) {
+    const re = { kick: /kick/, snare: /snare|clap|rim/, clap: /clap|snare/, rim: /rim|snare/, hat: /hat|shaker/, ohat: /open|hat/, ride: /ride|hat/, shaker: /shaker|hat/, tomH: /tom/, tomM: /tom/, tomL: /tom/, crash: /crash|cymbal/ }[piece];
+    const pool = allInstIds().filter(id => instAllowed(id) && instrumentCategory(id) === 'drums');
+    const m = pool.find(id => re && re.test(id));
+    if (m) return m;
+    return (piece === 'kick' || piece === 'snare') && pool.length ? pool[0] : null;
+}
+function drumKit(c) {
+    const k = drumKitRaw(c), forced = singleInstFor('drums') || userSelectedInstruments.drums;
+    if (forced) { for (const p in k) k[p] = forced; return k; }
+    for (const p in k) if (!instAllowed(k[p])) k[p] = allowedDrumFor(p);
+    return k;
+}
+function fitN(g, ctx) { const f = fitG(g, ctx), r = currentRandomness - 0.25; return r > 0 ? f + (Math.random() - 0.5) * r * 6 : f; }
+
+/* ---------- сид ---------- */
+function ctlStrHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function ctlRng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let ctlSeedActive = false;
+const ctlTick = () => ctlSeedActive ? Promise.resolve() : tick();
+async function composeSong() {
+    const rm = Math.random, lm = lastMoods;
+    if (ctlSeeded()) { ctlSeedActive = true; Math.random = ctlRng(ctlStrHash(String(ctl.seed).trim() + '|' + currentStyles.join(',') + '|' + currentLength)); lastMoods = []; }
+    try { await composeSongInner(); } finally { Math.random = rm; ctlSeedActive = false; }
+}
+
+/* ---------- форма: длина, структура ---------- */
+function targetSecRange() {
+    if (ctl.exactSec > 0) return [ctl.exactSec * 0.96, ctl.exactSec * 1.04];
+    return ({ short: [40, 65], medium: [75, 140], long: [140, 200], epic: [210, 300] })[currentLength] || [75, 140];
+}
+function extendForm(f, targetBars) {
+    const add = (t, b) => f.secs.splice(Math.max(0, f.secs.length - (f.secs.length && f.secs[f.secs.length - 1].type === 'outro' ? 1 : 0)), 0, { type: t, bars: b });
+    let guard = 0;
+    while (f.secs.reduce((a, s) => a + s.bars, 0) < targetBars * 0.9 && guard++ < 14) {
+        if (f.fam === 'loop') { add('breakdown', 4); add('prechorus', 4); add('drop', 8); }
+        else if (f.fam === 'through') { add('B', 8); add('A', 8); }
+        else if (f.fam === 'twopart') { add('A', 8); add('B', 8); }
+        else { add(chance(0.3) ? 'interlude' : 'verse', 8); add('chorus', 8); if (chance(0.3)) { add('bridge', 8); add('chorus', 8); } }
+    }
+    return f;
+}
+function randomForm(c) {
+    const S = [], add = (t, b) => S.push({ type: t, bars: b }), en = c.v.en, calm = en < 0.3, loopy = c.electro && chance(0.55);
+    const fam = loopy ? 'loop' : chance(calm ? 0.3 : 0.1) ? 'through' : chance(0.12) ? 'twopart' : 'song';
+    if (fam === 'loop') {
+        if (chance(0.8)) add('intro', choice([2, 4, 4]));
+        add('prechorus', 4); add('drop', 8); add('breakdown', 4); add('prechorus', 4); add('drop', 8);
+        if (chance(0.5)) { add('breakdown', 4); add('drop', 8); }
+        add('outro', choice([2, 4]));
+    } else if (fam === 'through') { ['A', 'B', 'A', 'C'].forEach(t => add(t, choice([4, 8, 8]))); if (chance(0.5)) add('D', 4); add('outro', choice([2, 4])); }
+    else if (fam === 'twopart') { ['A', 'B', 'A', 'B'].forEach(t => add(t, 8)); add('outro', 4); }
+    else {
+        if (c.opening === 'hookFirst') add('chorus', 4); else if (chance(0.85)) add('intro', choice([2, 4, 4]));
+        const blocks = RI(calm ? 1 : 2, en > 0.6 ? 3 : 2);
+        for (let i = 0; i < blocks; i++) {
+            add('verse', chance(0.55) ? 8 : 4); if (chance(en * 0.7 + 0.15)) add('prechorus', 4);
+            add('chorus', chance(0.6) ? 8 : 4); if (i < blocks - 1 && chance(0.35)) add('interlude', 4);
+        }
+        if (chance(0.75)) { add(chance(en > 0.55 ? 0.45 : 0.8) ? 'bridge' : 'breakdown', choice([4, 8])); add('chorus', 8); }
+        if (en > 0.6 && chance(0.3)) add('chorus', 4);
+        add('outro', choice([2, 4]));
+    }
+    return { fam, secs: S };
+}
+function planForm(c, H) {
+    const barSec = 240 / c.bpm, rng = targetSecRange(), target = R(rng[0], rng[1]) / barSec;
+    let best = null, bs = -1e9;
+    for (let k = 0; k < 14; k++) {
+        const f = randomForm(c);
+        extendForm(f, target);
+        /* структура, которую пользователь запретил */
+        f.secs = f.secs.map(s => (s.type === 'drop' && !ctl.struct.drop) ? { ...s, type: 'chorus' } : s).filter(s => !(STRUCT_KEY[s.type] && s.type !== 'drop' && !ctl.struct[s.type]));
+        if (f.secs.length < 2) f.secs.push({ type: 'chorus', bars: 8 });
+        const bars = f.secs.reduce((a, s) => a + s.bars, 0), str = f.fam + ':' + f.secs.map(s => s.type[0] + s.bars).join('');
+        let sc = -Math.abs(bars - target) / target * 5 + new Set(f.secs.map(s => s.type)).size * 0.4 + R(0, 1);
+        H.slice(-5).forEach(h => { if (h.form === str) sc -= 8; else if (h.fam === f.fam) sc -= 1.2; });
+        if (sc > bs) { bs = sc; best = f; best.str = str; }
+    }
+    const ENERGY = { intro: .25, verse: .45, prechorus: .62, chorus: .9, drop: .96, bridge: .5, breakdown: .22, interlude: .45, outro: .28, A: .5, B: .75, C: .6, D: .65 };
+    let chorusN = 0; const types = best.secs.map(s => s.type), lastChorus = types.lastIndexOf('chorus'), lastDrop = types.lastIndexOf('drop');
+    best.secs.forEach((s, i) => {
+        const e0 = ENERGY[s.type] * (0.55 + c.v.en * 0.6) + (s.type === 'chorus' || s.type === 'drop' ? (chorusN++) * 0.04 : 0) + R(-0.04, 0.04);
+        s.energy = clampN(0.62 + (e0 - 0.62) * (0.6 + currentDrama), 0.08, 1);
+        s.lift = ctl.struct.keyChange && (i === lastChorus || i === lastDrop) && chorusN > 1 && chance(c.has('epic') || c.has('drive_epic') || c.has('happy') ? 0.6 : 0.3) ? choice([2, 2, 3, 1]) : 0;
+    });
+    best.bars = best.secs.reduce((a, s) => a + s.bars, 0);
+    return best;
+}
+
+/* ---------- интерфейс ---------- */
+let instListMode = 'pick';
+const CTL_MODES = [['auto', 'Авто'], ['major', 'Мажор'], ['minor', 'Минор'], ['dorian', 'Дорийский'], ['mixolydian', 'Миксолидийский'], ['lydian', 'Лидийский'], ['phrygian', 'Фригийский'], ['harmmin', 'Гармонический минор']];
+const CTL_SELECTS = [
+    ['drumStyle', 'Рисунок ударных', [['auto', 'Авто'], ['fourfloor', 'Четыре четверти'], ['rock', 'Рок-бит'], ['halftime', 'Половинный бит'], ['broken', 'Ломаный ритм'], ['swing', 'Свинг на райде'], ['sparse', 'Лёгкий ритм']]],
+    ['bassPat', 'Рисунок баса', [['auto', 'Авто'], ['pedal', 'Педаль (долгие ноты)'], ['pulse', 'Четверти'], ['eighths', 'Восьмые'], ['sync', 'Синкопы'], ['walk', 'Ходящий бас'], ['offbeat', 'Офф-бит'], ['rootfifth', 'Тоника-квинта']]],
+    ['harmPat', 'Рисунок гармонии', [['auto', 'Авто'], ['pad', 'Пад (долгие аккорды)'], ['block', 'Блоки'], ['stab', 'Стаккато'], ['arpUp', 'Арпеджио вверх'], ['arpDown', 'Арпеджио вниз'], ['alberti', 'Альберти'], ['arp16', 'Быстрое арпеджио']]],
+    ['ending', 'Концовка трека', [['auto', 'Авто'], ['ritard', 'Замедление'], ['abrupt', 'Резкая точка']]]
+];
+function instSummaryText() {
+    const p = [];
+    if (ctl.single) p.push('Только «' + instLabel(ctl.single) + '»' + (ctl.singleDrums ? ' (и в ударных)' : ''));
+    if (ctl.white.size) p.push('Разрешено только: ' + ctl.white.size + ' шт.');
+    if (ctl.black.size) p.push('Запрещено: ' + ctl.black.size + ' шт.');
+    return p.length ? p.join(' · ') : 'Ограничений нет — ИИ выбирает инструменты сам.';
+}
+function ctlSummaryText() {
+    const off = PERM_DEF.filter(([k]) => !ctl.perm[k]).map(([, n]) => n), so = STRUCT_DEF.filter(([k]) => !ctl.struct[k]).map(([, n]) => n);
+    const p = [];
+    if (off.length) p.push('Запрещено: ' + off.join(', '));
+    if (so.length) p.push('Без: ' + so.join(', '));
+    if (ctl.seed) p.push('Сид: ' + ctl.seed);
+    return p.length ? p.join(' · ') : 'ИИ делает всё сам — ограничений нет.';
+}
+function ctlRender() {
+    const b = document.getElementById('ctlBody'); if (!b) return;
+    const chips = (grp, def, src) => def.map(([k, n]) => `<button class="perm-chip${src[k] ? ' on' : ''}" data-${grp}="${k}">${n}</button>`).join('');
+    const sel = (id, opts, val) => `<select class="text-input" data-sel="${id}" style="width:100%">${opts.map(([v, n]) => `<option value="${v}"${String(v) === String(val) ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+    const tonics = [['auto', 'Авто']].concat(NOTE_NAMES.map((n, i) => [i, n]));
+    b.innerHTML = `
+    <div class="panel-section"><div class="ctl-sum" id="ctlSum"></div></div>
+    <div class="panel-section"><div class="section-title">Разрешения ИИ</div>
+        <div class="ctl-cap">Что ИИ может делать. Выключено — ИИ этого не создаст.</div>
+        <div class="perm-wrap">${chips('perm', PERM_DEF, ctl.perm)}</div></div>
+    <div class="panel-section"><div class="section-title">Структура трека</div>
+        <div class="perm-wrap">${chips('struct', STRUCT_DEF, ctl.struct)}</div></div>
+    <div class="panel-section"><div class="section-title">Музыка</div>
+        <div class="ctl-grid"><label>Тональность</label>${sel('tonic', tonics, ctl.tonic)}<label>Лад</label>${sel('mode', CTL_MODES, ctl.mode)}</div>
+        <div class="perm-wrap" style="margin-top:8px"><button class="perm-chip${ctl.tempoManual ? ' on' : ''}" data-flag="tempoManual">Темп — по ползунку «Темп»</button></div>
+        <div class="ctl-grid" style="margin-top:8px"><label>Точная длина, сек (0 — по ползунку)</label><input type="number" min="0" max="600" step="5" class="text-input" id="ctlSec" value="${ctl.exactSec || 0}" style="width:100%"></div></div>
+    <div class="panel-section"><div class="section-title">Ритм и фактура</div>
+        <div class="ctl-grid">${CTL_SELECTS.map(([k, n, o]) => `<label>${n}</label>${sel(k, o, ctl[k])}`).join('')}</div></div>
+    <div class="panel-section"><div class="section-title">Повторяемый результат (сид)</div>
+        <div class="ctl-cap">Одинаковый сид + настроение + настройки = один и тот же трек. Пусто — каждый раз новый.</div>
+        <div style="display:flex;gap:6px"><input type="text" class="text-input" id="ctlSeed" value="${String(ctl.seed || '').replace(/"/g, '&quot;')}" placeholder="Например: мой трек 1" style="flex:1"><button class="inst-btn" id="ctlSeedDice">Случайный</button><button class="inst-btn" id="ctlSeedClear">Сбросить</button></div></div>
+    <div class="panel-section"><div class="section-title">Инструменты</div>
+        <div class="ctl-cap">Один инструмент для всех слоёв, белый и чёрный списки и выбор по слоям — на вкладке «Инструменты».</div>
+        <div class="ctl-sum" id="ctlInstSum"></div>
+        <button class="inst-btn" id="ctlOpenInst" style="margin-top:8px">Открыть «Инструменты»</button></div>
+    <div class="panel-section"><button class="inst-btn" id="ctlResetAll">Сбросить все ограничения ИИ</button></div>`;
+    ctlRefresh();
+    if (typeof renderInstrumentLibraryList === 'function') renderInstrumentLibraryList();
+}
+function ctlRefresh() {
+    const s1 = document.getElementById('ctlSum'); if (s1) s1.textContent = ctlSummaryText();
+    const s2 = document.getElementById('ctlInstSum'); if (s2) s2.textContent = instSummaryText();
+    const s3 = document.getElementById('instLimitSummary'); if (s3) s3.textContent = instSummaryText();
+    const sg = document.getElementById('ctlSingle'); if (sg) sg.value = ctl.single || '';
+    document.querySelectorAll('#instLimitFlags [data-flag]').forEach(b => b.classList.toggle('on', !!ctl[b.dataset.flag]));
+    document.querySelectorAll('#instModeBtns .inst-mode').forEach(b => b.classList.toggle('active', b.dataset.mode === instListMode));
+    document.querySelectorAll('#ctlBody [data-perm]').forEach(b => b.classList.toggle('on', !!ctl.perm[b.dataset.perm]));
+    document.querySelectorAll('#ctlBody [data-struct]').forEach(b => b.classList.toggle('on', !!ctl.struct[b.dataset.struct]));
+    document.querySelectorAll('#ctlBody [data-flag]').forEach(b => b.classList.toggle('on', !!ctl[b.dataset.flag]));
+    document.querySelectorAll('#ctlBody [data-sel]').forEach(s => { s.value = String(ctl[s.dataset.sel]); });
+    const sec = document.getElementById('ctlSec'); if (sec && document.activeElement !== sec) sec.value = ctl.exactSec || 0;
+    const sd = document.getElementById('ctlSeed'); if (sd && document.activeElement !== sd) sd.value = ctl.seed || '';
+}
+function initCtl() {
+    try { const raw = localStorage.getItem(CTL_KEY); if (raw) ctlApply(JSON.parse(raw)); } catch (_) {}
+    const body = document.getElementById('ctlBody'); if (!body) return;
+    ctlRender();
+    body.addEventListener('click', e => {
+        const t = e.target.closest('button'); if (!t) return;
+        if (t.dataset.perm) ctl.perm[t.dataset.perm] = !ctl.perm[t.dataset.perm];
+        else if (t.dataset.struct) ctl.struct[t.dataset.struct] = !ctl.struct[t.dataset.struct];
+        else if (t.dataset.flag) ctl[t.dataset.flag] = !ctl[t.dataset.flag];
+        else if (t.id === 'ctlSeedDice') ctl.seed = String(Math.floor(Math.random() * 90000) + 10000);
+        else if (t.id === 'ctlSeedClear') ctl.seed = '';
+        else if (t.id === 'ctlOpenInst') { if (typeof closePanel === 'function') closePanel('panel-control'); if (typeof openPanel === 'function') openPanel('panel-instruments'); return; }
+        else if (t.id === 'ctlResetAll') { ctlApply(ctlDefault()); if (typeof setStatus === 'function') setStatus('Ограничения ИИ сброшены.'); renderInstrumentLibraryList(); }
+        else return;
+        ctlSave(); ctlRefresh();
+    });
+    body.addEventListener('change', e => {
+        const s = e.target;
+        if (s.dataset && s.dataset.sel) { ctl[s.dataset.sel] = (s.dataset.sel === 'tonic' && s.value !== 'auto') ? +s.value : s.value; ctlSave(); ctlRefresh(); }
+        else if (s.id === 'ctlSec') { ctl.exactSec = Math.max(0, Math.min(600, parseInt(s.value) || 0)); ctlSave(); ctlRefresh(); }
+        else if (s.id === 'ctlSeed') { ctl.seed = s.value.trim(); ctlSave(); ctlRefresh(); }
+    });
+    /* ограничения на вкладке «Инструменты» */
+    const sg = document.getElementById('ctlSingle');
+    if (sg) {
+        sg.innerHTML = '<option value="">Нет — ИИ выбирает сам</option>' + buildInstrumentOptionsHTML().replace('<option value="">Авто</option>', '');
+        sg.addEventListener('change', () => { ctl.single = sg.value || null; ctlSave(); ctlRefresh(); });
+    }
+    document.querySelectorAll('#instLimitFlags [data-flag]').forEach(b => b.addEventListener('click', () => { ctl[b.dataset.flag] = !ctl[b.dataset.flag]; ctlSave(); ctlRefresh(); }));
+    document.querySelectorAll('#instModeBtns .inst-mode').forEach(b => b.addEventListener('click', () => { instListMode = b.dataset.mode; ctlRefresh(); }));
+    const rs = document.getElementById('instLimitReset');
+    if (rs) rs.addEventListener('click', () => { ctl.single = null; ctl.white = new Set(); ctl.black = new Set(); ctlSave(); ctlRefresh(); renderInstrumentLibraryList(); if (typeof setStatus === 'function') setStatus('Ограничения инструментов сброшены.'); });
+    ctlRefresh();
+    if (typeof renderInstrumentLibraryList === 'function') renderInstrumentLibraryList();
+}
+
 
 /* ------------------------------------------------------
    V2.3 — ОСНОВНАЯ ФУНКЦИЯ ВЫБОРА ИНСТРУМЕНТА ДЛЯ СЛОЯ
@@ -2297,18 +2739,13 @@ function mostFrequentInstrumentInLayer(existingNotes, layer) {
 }
 
 function resolveInstrumentForLayer(style, layer, existingNotes) {
-    // 1. явный выбор пользователя для конкретного слоя — абсолютный приоритет
-    if (userSelectedInstruments[layer]) return userSelectedInstruments[layer];
-
-    // 2. глобальный предпочтительный инструмент (основная панель "Инструменты")
-    if (globalInstrumentPreference) return globalInstrumentPreference;
-
-    // 3. уже используемый в этом слое паттерна инструмент — тембральное единство
-    const existing = mostFrequentInstrumentInLayer(existingNotes, layer);
-    if (existing) return existing;
-
-    // 4. маппинг настроения (с учётом разрешённых категорий), без рандома
-    return getBestInstrumentForLayer(style, layer, null);
+    const one = singleInstFor(layer); if (one) return one;                       // 1. «только один инструмент»
+    if (userSelectedInstruments[layer]) return userSelectedInstruments[layer];   // 2. явный выбор для слоя
+    const gp = globalInstrumentPreference;                                       // 3. инструмент с клавиш
+    if (ctl.useKeyInst && gp && layer !== 'drums' && (!(ctl.white.size || ctl.black.size) || instAllowed(gp))) return gp;
+    const existing = mostFrequentInstrumentInLayer(existingNotes, layer);        // 4. уже звучащий в слое
+    if (existing && instAllowed(existing)) return existing;
+    return getBestInstrumentForLayer(style, layer, null);                        // 5. подбор по настроению с учётом разрешённых
 }
 
 /* Приводит все переключатели слоёв в интерфейсе в соответствие с
@@ -4060,7 +4497,7 @@ function renderInstrumentLibraryList() {
     const wrap = document.getElementById('instLibraryList');
     if (!wrap) return;
     const q = (document.getElementById('instSearchInput').value || '').trim().toLowerCase();
-    let list = INSTRUMENT_LIST;
+    let list = INSTRUMENT_LIST.concat(Object.entries(LEGACY_INST_LABEL).map(([id, n]) => ({ id, name: n, category: instrumentCategory(id), color: '#8a8a8a' })));
     if (instActiveCategory) list = list.filter(p => p.category === instActiveCategory);
     if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
 
@@ -4069,10 +4506,16 @@ function renderInstrumentLibraryList() {
 
     list.forEach(p => {
         const row = document.createElement('button');
-        row.className = 'inst-lib-row' + (p.id === currentInstrument ? ' active' : '');
+        row.className = 'inst-lib-row' + (p.id === currentInstrument ? ' active' : '') + (ctl.white.has(p.id) ? ' is-white' : '') + (ctl.black.has(p.id) ? ' is-black' : '');
         row.dataset.inst = p.id;
-        row.innerHTML = `<span class="inst-lib-dot" style="background:${p.color}"></span><span class="inst-lib-name">${p.name}</span>`;
+        row.innerHTML = `<span class="inst-lib-dot" style="background:${p.color}"></span><span class="inst-lib-name">${p.name}</span><span class="inst-mark"></span>`;
         row.addEventListener('click', () => {
+            if (instListMode !== 'pick') {
+                const t = instListMode === 'allow' ? ctl.white : ctl.black, o = instListMode === 'allow' ? ctl.black : ctl.white;
+                if (t.has(p.id)) t.delete(p.id); else { t.add(p.id); o.delete(p.id); }
+                ctlSave(); const st = wrap.scrollTop; renderInstrumentLibraryList(); wrap.scrollTop = st; ctlRefresh();
+                playNote('C4', 0.4, p.id, 0, 'none', 0.7); return;
+            }
             currentInstrument = p.id;
             globalInstrumentPreference = p.id;
             updateActiveButtons();
@@ -4814,7 +5257,7 @@ function captureCurrentSettings() {
         brightness: currentBrightness, stereoWidth: currentStereoWidth,
         tempo: parseInt(document.getElementById('tempoSlider').value) || 110,
         /* V2.3: явный выбор инструментов по слоям — часть настроек проекта */
-        userSelectedInstruments: { ...userSelectedInstruments },
+        userSelectedInstruments: { ...userSelectedInstruments }, ctl: ctlSnapshot(),
         globalInstrumentPreference
     };
 }
@@ -4844,6 +5287,7 @@ function applySettings(s) {
         ? { ...s.userSelectedInstruments }
         : { bass:null, harmony:null, melody:null, decoration:null, drums:null };
     globalInstrumentPreference = s.globalInstrumentPreference !== undefined ? s.globalInstrumentPreference : null;
+    if (s.ctl) { ctlApply(s.ctl); if (typeof ctlRefresh === 'function') ctlRefresh(); if (typeof renderInstrumentLibraryList === 'function') renderInstrumentLibraryList(); }
 
     syncControlsFromState();
     if (s.tempo) {
@@ -5255,7 +5699,7 @@ function drawRuler(width, dur, c) {
             lastSec = n.sectionLabel;
             const x = timeToX(n.startTimeOffsetSeconds);
             prRulerCtx.fillStyle = c.accent; prRulerCtx.font = '9px Inter, sans-serif';
-            prRulerCtx.fillText(n.sectionLabel, x+3, 27);
+            prRulerCtx.fillText(tt(n.sectionLabel), x+3, 27);
         }
     });
     /* пользовательские метки */
@@ -6036,7 +6480,7 @@ function renderEnergyCurve() {
         ctx.beginPath(); ctx.moveTo(pad, toY(0.7)); ctx.lineTo(cssW-pad, toY(0.7)); ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = textLight; ctx.font = '10px Inter, sans-serif';
-        ctx.fillText('Кривая выключена — базовая энергия 70%', pad, 14);
+        ctx.fillText(tt('Кривая выключена — базовая энергия 70%'), pad, 14);
         return;
     }
 
@@ -6392,7 +6836,7 @@ function init() {
     initEnergyCurveUI();
     renderEnergyCurve();
     initInstrumentCategoryFilter();
-    initVoiceStudio(); initKeyConfig(); initPattern(); initLook(); initSkins(); initAiBrain();
+    initVoiceStudio(); initKeyConfig(); initPattern(); initLook(); initSkins(); initAiBrain(); initCtl(); initI18n();
 }
 
 /* ======================================================
@@ -6466,6 +6910,7 @@ function initPattern() {
     const addLayer = (layer, name) => {
         const b = base();
         if (!b.length) { setStatus('Сначала сыграйте или запишите мелодию.'); return; }
+        if (ctl.perm[layer] === false) { setStatus('Это запрещено в «Контроль ИИ»: включите разрешение и повторите.'); return; }
         pushHistory();
         melody = melody.filter(n => n.aiLayer !== layer);        // замена, а не дубль
         const profile = prepareAiProfile(), out = [];
@@ -6931,7 +7376,7 @@ const LOOK_STYLES = {
     sand:   { n: 'Песок', l: ['#f3ead7', '#fcf7ea', '#ece0c6', '#d3c4a2', '#2e2412', '#7a6c52', '#a8672a'], d: ['#2b2419', '#3b3223', '#493f2d', '#5f523b', '#f3e8d2', '#bfb094', '#e0a35e'] },
     rose:   { n: 'Роза',  l: ['#f8e9ee', '#fffafb', '#f3dde5', '#e0bcc9', '#33151f', '#80606b', '#c93a6c'], d: ['#2e1d24', '#41292f', '#503540', '#684551', '#fae6ec', '#c3a3ad', '#ff8fb3'] }
 };
-const LOOK_PANELS = [['panel-voice', 'Записать голос'], ['panel-instruments', 'Инструменты'], ['panel-effects', 'Звуковые эффекты'], ['panel-mood', 'Стиль'], ['panel-settings', 'Темп и длина'], ['panel-editor', 'Помощник ИИ'], ['panel-projects', 'Проекты'], ['panel-keys', 'Настроить клавиши']];
+const LOOK_PANELS = [['panel-voice', 'Записать голос'], ['panel-instruments', 'Инструменты'], ['panel-effects', 'Звуковые эффекты'], ['panel-mood', 'Стиль'], ['panel-control', 'Контроль ИИ'], ['panel-settings', 'Темп и длина'], ['panel-editor', 'Помощник ИИ'], ['panel-projects', 'Проекты'], ['panel-keys', 'Настроить клавиши']];
 const LOOK_VARS = ['--bg', '--bg-elevated', '--card', '--card-hover', '--panel-bg', '--panel-bg-glass', '--dock-bg', '--line', '--border', '--text', '--text-light', '--paper', '--accent', '--accent-2', '--on-accent', '--accent-soft'];
 let look = { site: 'classic', panels: {} };
 try { const sv = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null'); if (sv && typeof sv === 'object') look = { site: LOOK_STYLES[sv.site] ? sv.site : 'classic', panels: sv.panels || {} }; } catch (_) {}
@@ -7627,6 +8072,7 @@ function aiContinueSmart() {
         profile.__harmPattern = chordal > 0.5 ? 'block' : pickW({ arpUp: 2, arpDown: 1, alberti: 2, random: 1 });
         const hd = medBeats('harmony'); if (hd) profile.harmonyDensity = Math.max(0.5, Math.min(2, hd));
     }
+    if (!ctl.perm.harmony) L.harmony = false; if (!ctl.perm.bass) L.bass = false; if (!ctl.perm.drums) L.drums = false; if (!ctl.perm.deco) L.decoration = false;
     profile.useDrums = L.drums;
     /* мотив — из начала трека (его «лицо»); каждое продолжение развивает его по-новому */
     COMP.key = { tonic: key.tonic, minor: key.minor, scale: key.scale };
@@ -7644,12 +8090,12 @@ function aiContinueSmart() {
     const S = scaleList(cc), anchor = styleAnchor(mel, beat), userG = genomeFromNotes(mel.slice(0, 40), S, beat), elog = { evals: 0, mel: [] }, hist = histLoad().map(h => h.sig).filter(Boolean);
     const plan2 = pick([['A', 'A'], ['A', 'C'], ['A', 'B'], ['C', 'A'], ['B', 'B']]);
     let prevG = userG;
-    for (let p = 0; p < 2; p++) {
+    for (let p = 0; p < (ctl.perm.melody ? 2 : 0); p++) {
         const ci = plan.slice(p * 4, p * 4 + 4), bc = []; for (let b = 0; b < 16; b++) bc.push(ci[Math.floor(b / 4)]);
         const ctx = { c: cc, S, L: 16, end: p === 0 ? 'open' : 'close', perBar: cc.density, pcsAt: b => bc[Math.min(15, Math.floor(b))].pcs, hist, anchor, start: null };
         const seeds = userG.length >= 3 ? [userG.map(e => ({ ...e })), mutate(userG, ctx), mutate(mutate(userG, ctx), ctx), prevG.map(e => ({ ...e }))] : [];
         const best = evolve(ctx, seeds, 44, 14, elog); prevG = best.g;
-        out.push(...genomeToNotes(best.g, S, start + p * 16 * beat, beat, { inst: mel[0].instrument, oct: mel[0].octave || 0, echo: mel[0].echo || 'none', art: 0.92, swing: 0, vol: t => 0.85 * (energyFactorAt(profile, t) / 0.7) }));
+        out.push(...genomeToNotes(best.g, S, start + p * 16 * beat, beat, { inst: enforceInst(mel[0].instrument, 'melody'), oct: mel[0].octave || 0, echo: mel[0].echo || 'none', art: 0.92, swing: 0, vol: t => 0.85 * (energyFactorAt(profile, t) / 0.7) }));
     }
     plan.forEach((chord, b) => {
         const t0 = start + b * 4 * beat, t1 = t0 + 4 * beat;
@@ -7707,65 +8153,25 @@ const histSave = h => { try { localStorage.setItem(HIST_KEY, JSON.stringify(h.sl
 /* ---------- концепция: из настроения (вектор чувств) рождаются темп, лад, плотность, форма ---------- */
 function makeConcept(moods, H) {
     const vs = moods.map(m => MOOD_VEC[m] || MOOD_VEC.calm), avg = k => vs.reduce((a, v) => a + v[k], 0) / vs.length, v = {};
-    ['val', 'en', 'ten', 'bri', 'den', 'spa'].forEach(k => { v[k] = clampN(avg(k) + R(-0.12, 0.12), k === 'val' ? -1 : 0, 1); });   // «характер» этой пьесы
+    ['val', 'en', 'ten', 'bri', 'den', 'spa'].forEach(k => { v[k] = clampN(avg(k) + R(-0.12, 0.12), k === 'val' ? -1 : 0, 1); });
+    v.en = clampN(v.en + (currentEnergy - 0.7) * 0.6, 0, 1); v.den = clampN(v.den + (currentEnergy - 0.7) * 0.4, 0, 1); v.ten = clampN(v.ten + (currentDrama - 0.4) * 0.4, 0, 1);   // «характер» этой пьесы
     const has = m => moods.includes(m);
-    const bpm = Math.round(clampN((52 + v.en * 128) * R(0.9, 1.1), 48, 204));
+    let bpm = Math.round(clampN((52 + v.en * 128) * R(0.9, 1.1), 48, 204));
+    if (ctl.tempoManual) bpm = clampN(parseInt(tempoSlider.value) || 110, 40, 220);
     const w = {}; for (const m in MODE_POS) { const [mv, mt] = MODE_POS[m], d2 = (v.val - mv) ** 2 + (v.ten - mt) ** 2; w[m] = Math.exp(-d2 / 0.18) + 0.03; if (H.slice(-3).some(h => h.mode === m)) w[m] *= 0.45; }
-    const mode = pickW(w), tonic = RI(0, 11), sc = MODE_SC[mode];
+    const mode = (ctl.mode !== 'auto' && MODE_SC[ctl.mode]) ? ctl.mode : pickW(w), tonic = ctl.tonic !== 'auto' ? (+ctl.tonic) % 12 : RI(0, 11), sc = MODE_SC[mode];
     const pent = chance(clampN(0.12 + (has('folk') || has('lullaby') || has('calm') ? 0.35 : 0) + (1 - v.den) * 0.15, 0, 0.7));
     const cx = clampN(v.ten * 0.5 + (has('jazz') ? 0.4 : 0) + (has('romantic') || has('nostalgic') ? 0.2 : 0) + R(-0.1, 0.1), 0, 1);
     const ow = { melodyFirst: 2 + (1 - v.en) * 2, padIntro: 1 + (1 - v.en) * 3 * v.spa, bassRiff: 0.5 + v.en * 2.5, drumsIn: v.en > 0.5 ? v.en * 3 : 0.2, hookFirst: 1 + v.en * 1.5, arpIntro: 1 + (1 - v.en) * 1.5, silenceLead: 1 + v.ten * 1.5 };
     H.slice(-3).forEach(h => { if (ow[h.op]) ow[h.op] *= 0.25; });
     return { moods, v, bpm, mode, tonic, key: { tonic, minor: sc[2] === 3, modeSc: sc, mode }, pent, cx, has,
-             swing: has('jazz') ? R(0.12, 0.2) : (has('romantic') || has('nostalgic') ? R(0, 0.07) : 0), opening: pickW(ow),
-             density: 2 + v.den * 10, syn: clampN(v.ten * 0.45 + (has('crazy') || has('jazz') ? 0.25 : 0) + R(-0.08, 0.08), 0, 0.8),
+             swing: !ctl.perm.swing ? 0 : has('jazz') ? R(0.12, 0.2) : (has('romantic') || has('nostalgic') ? R(0, 0.07) : 0), opening: pickW(ow),
+             density: 2 + v.den * 10, syn: clampN(v.ten * 0.45 + (has('crazy') || has('jazz') ? 0.25 : 0) + R(-0.08, 0.08) + (currentRandomness - 0.25) * 0.4, 0, 0.8),
              center: 10 + Math.round(v.bri * 5) + RI(-1, 1), echo: v.spa > 0.7 ? 'space' : v.spa > 0.45 ? 'medium' : v.spa > 0.25 ? 'short' : 'none',
              electro: has('drive') || has('drive_epic') || has('crazy') };
 }
 
-/* ---------- форма: каждый раз новый план разделов ---------- */
-function randomForm(c) {
-    const S = [], add = (t, b) => S.push({ type: t, bars: b }), en = c.v.en, calm = en < 0.3, loopy = c.electro && chance(0.55);
-    const fam = loopy ? 'loop' : chance(calm ? 0.3 : 0.1) ? 'through' : chance(0.12) ? 'twopart' : 'song';
-    if (fam === 'loop') {
-        if (chance(0.8)) add('intro', choice([2, 4, 4]));
-        add('prechorus', 4); add('drop', 8); add('breakdown', 4); add('prechorus', 4); add('drop', 8);
-        if (chance(0.5)) { add('breakdown', 4); add('drop', 8); }
-        add('outro', choice([2, 4]));
-    } else if (fam === 'through') { ['A', 'B', 'A', 'C'].forEach(t => add(t, choice([4, 8, 8]))); if (chance(0.5)) add('D', 4); add('outro', choice([2, 4])); }
-    else if (fam === 'twopart') { ['A', 'B', 'A', 'B'].forEach(t => add(t, 8)); add('outro', 4); }
-    else {
-        if (c.opening === 'hookFirst') add('chorus', 4); else if (chance(0.85)) add('intro', choice([2, 4, 4]));
-        const blocks = RI(calm ? 1 : 2, en > 0.6 ? 3 : 2);
-        for (let i = 0; i < blocks; i++) {
-            add('verse', chance(0.55) ? 8 : 4); if (chance(en * 0.7 + 0.15)) add('prechorus', 4);
-            add('chorus', chance(0.6) ? 8 : 4); if (i < blocks - 1 && chance(0.35)) add('interlude', 4);
-        }
-        if (chance(0.75)) { add(chance(en > 0.55 ? 0.45 : 0.8) ? 'bridge' : 'breakdown', choice([4, 8])); add('chorus', 8); }
-        if (en > 0.6 && chance(0.3)) add('chorus', 4);
-        add('outro', choice([2, 4]));
-    }
-    return { fam, secs: S };
-}
-function planForm(c, H) {
-    const barSec = 240 / c.bpm, target = R(75, 150) / barSec;
-    let best = null, bs = -1e9;
-    for (let k = 0; k < 14; k++) {
-        const f = randomForm(c), bars = f.secs.reduce((a, s) => a + s.bars, 0), str = f.fam + ':' + f.secs.map(s => s.type[0] + s.bars).join('');
-        let sc = -Math.abs(bars - target) / target * 5 + new Set(f.secs.map(s => s.type)).size * 0.4 + R(0, 1);
-        H.slice(-5).forEach(h => { if (h.form === str) sc -= 8; else if (h.fam === f.fam) sc -= 1.2; });
-        if (sc > bs) { bs = sc; best = f; best.str = str; }
-    }
-    const ENERGY = { intro: .25, verse: .45, prechorus: .62, chorus: .9, drop: .96, bridge: .5, breakdown: .22, interlude: .45, outro: .28, A: .5, B: .75, C: .6, D: .65 };
-    let chorusN = 0; const lastChorus = best.secs.map(s => s.type).lastIndexOf('chorus'), lastDrop = best.secs.map(s => s.type).lastIndexOf('drop');
-    best.secs.forEach((s, i) => {
-        s.energy = clampN(ENERGY[s.type] * (0.55 + c.v.en * 0.6) + (s.type === 'chorus' || s.type === 'drop' ? (chorusN++) * 0.04 : 0) + R(-0.04, 0.04), 0.08, 1);
-        s.lift = (i === lastChorus || i === lastDrop) && chorusN > 1 && chance(c.has('epic') || c.has('drive_epic') || c.has('happy') ? 0.6 : 0.3) ? choice([2, 2, 3, 1]) : 0;
-    });
-    best.bars = best.secs.reduce((a, s) => a + s.bars, 0);
-    return best;
-}
-
+/* ---------- форма: см. randomForm / planForm в блоке «Контроль ИИ» ---------- */
 /* ---------- аккорды ---------- */
 function mkChord(rootPc, iv, label, seventh) {
     const r = rootPc % 12, idx = [r, r + iv[1], r + iv[2], r + 12, r + 12 + iv[1], r + 12 + iv[2]].filter(i => i <= 24);
@@ -7893,7 +8299,7 @@ function fitG(g, ctx) {
 }
 function evolve(ctx, seeds, pop, gens, log) {
     let P = seeds.map(g => normG(g, ctx.L)); while (P.length < pop) P.push(normG(randGenome(ctx.c, ctx.S, ctx.L, ctx), ctx.L));
-    let sc = P.map(g => ({ g, f: fitG(g, ctx) })), first = null;
+    let sc = P.map(g => ({ g, f: fitN(g, ctx) })), first = null;
     for (let gen = 0; gen < gens; gen++) {
         sc.sort((a, b) => b.f - a.f); if (gen === 0) first = sc[0].f;
         const next = sc.slice(0, 4), tour = () => { const a = sc[RI(0, sc.length - 1)], b = sc[RI(0, sc.length - 1)]; return a.f > b.f ? a : b; };
@@ -7901,7 +8307,7 @@ function evolve(ctx, seeds, pop, gens, log) {
             const A = tour().g, B = tour().g, cut = R(3, ctx.L - 3);
             let child = A.filter(e => e.b < cut).concat(B.filter(e => e.b >= cut).map(e => ({ ...e })));
             child = normG(child.length >= 3 ? child : A, ctx.L); if (chance(0.85)) child = mutate(child, ctx); if (chance(0.3)) child = mutate(child, ctx);
-            next.push({ g: child, f: fitG(child, ctx) }); log.evals++;
+            next.push({ g: child, f: fitN(child, ctx) }); log.evals++;
         }
         sc = next;
     }
@@ -7933,6 +8339,7 @@ function bassBar(chord, next, c, energy, t0, beat, inst, oct, vol, out, pat) {
 }
 const DRUM_NOTE = { kick: 'C3', snare: 'E3', hat: 'G3', ohat: 'G3', clap: 'E3', rim: 'E3', ride: 'G3', shaker: 'G3', tomH: 'G3', tomM: 'E3', tomL: 'C3', crash: 'G3' };
 function drumStyle(c) {
+    if (ctl.drumStyle !== 'auto') return ctl.drumStyle;
     const m = c.moods; if (m.includes('jazz')) return 'swing';
     const w = c.electro ? { fourfloor: 4, broken: 3, rock: 1 } : c.v.en < 0.3 ? { sparse: 5, halftime: 2 } : c.v.en < 0.55 ? { halftime: 3, rock: 3, sparse: 2 } : { rock: 4, halftime: 2, broken: 2, fourfloor: 1 };
     return pickW(w);
@@ -7953,7 +8360,7 @@ function drumBar(style, c, energy, fill, t0, beat, kit, vol, out) {
                    octave: 0, echo: 'none', volumeFactor: Math.min(1.3, v * vol * (0.9 + Math.random() * 0.2)) });
     });
 }
-function drumKit(c) {
+function drumKitRaw(c) {
     const e = c.electro, has = k => !!INSTRUMENT_LIBRARY[k], pick1 = (a, b) => has(a) ? a : b;
     return { kick: e ? pick1('kick_808', 'kick_acoustic') : 'kick_acoustic', snare: e ? pick1('clap', 'snare') : (c.v.en < 0.4 ? pick1('snare_rim', 'snare') : 'snare'), clap: pick1('clap', 'snare'), rim: pick1('snare_rim', 'snare'),
              hat: pick1('hi_hat_closed', 'shaker'), ohat: pick1('hi_hat_open', 'hi_hat_closed'), ride: pick1('ride_cymbal', 'hi_hat_closed'), shaker: pick1('shaker', 'hi_hat_closed'),
@@ -7992,12 +8399,12 @@ function styleAnchor(notes, beat) {
 /* ======================================================
    СОЧИНИТЬ С НУЛЯ
 ====================================================== */
-async function composeSong() {
+async function composeSongInner() {
     pushHistory();
-    const H = histLoad(), log = { progTried: 0, progBest: null, evals: 0, mel: [] };
-    if (!moodChosen) pickFreshMoods();
+    const H = ctlSeeded() ? [] : histLoad(), log = { progTried: 0, progBest: null, evals: 0, mel: [] };
+    if (!moodChosen && ctl.perm.autoMood) pickFreshMoods();
     const profile = prepareAiProfile(false), moods = currentStyles.slice();
-    setStatus('ИИ думает: придумываю концепцию…'); await tick();
+    setStatus('ИИ думает: придумываю концепцию…'); await ctlTick();
     const c = makeConcept(moods, H), beat = 60 / c.bpm, barT = 4 * beat, form = planForm(c, H), secs = form.secs;
     const insts = { melody: profile.instruments.melody, harmony: profile.instruments.harmony, bass: profile.instruments.bass, deco: profile.instruments.decoration || profile.instruments.bell || profile.instruments.melody };
     const kit = drumKit(c), dstyle = drumStyle(c), art = clampN(0.75 + (1 - c.v.en) * 0.35 + c.v.spa * 0.1, 0.7, 1.15);
@@ -8009,12 +8416,12 @@ async function composeSong() {
     const bassPats = sumW(moods.map(m => MOOD_BASS[m] || MOOD_BASS.happy));
     const pickPat = (g, e) => { if (patCache[g]) return patCache[g]; const bw = { ...bassPats }; if (e >= 0.75) { bw.eighths = (bw.eighths || 0) + 3; bw.pulse = (bw.pulse || 0) + 2; bw.offbeat = 2; } if (e < 0.4) { bw.pedal = (bw.pedal || 0) + 3; delete bw.eighths; }
         const hp = e < 0.4 ? choice(['pad', 'arpUp', 'arpDown', 'alberti']) : e < 0.7 ? choice(['arpUp', 'alberti', 'block', 'pad', 'arp16']) : choice(['block', 'stab', 'arp16', 'alberti']);
-        return (patCache[g] = { bass: pickW(bw), harm: hp }); };
+        return (patCache[g] = { bass: ctl.bassPat !== 'auto' ? ctl.bassPat : pickW(bw), harm: ctl.harmPat !== 'auto' ? ctl.harmPat : hp }); };
     let tCur = 0, prevChords = null;
     for (let i = 0; i < secs.length; i++) {
         const sec = secs[i], g = gOf(sec.type), keyS = { tonic: (c.tonic + sec.lift) % 12, minor: c.key.minor, modeSc: c.key.modeSc, mode: c.mode }, cs = { ...c, key: keyS, tonic: keyS.tonic };
         const S = scaleList(cs), nPh = Math.max(1, Math.round(sec.bars / 4)), endSec = endFor(i), pk = sec.type + sec.lift + ':' + sec.bars;
-        setStatus(`ИИ сочиняет: ${SEC_RU[sec.type]} (${i + 1} из ${secs.length})…`); if (i % 2 === 0) await tick();
+        setStatus(`ИИ сочиняет: ${SEC_RU[sec.type]} (${i + 1} из ${secs.length})…`); if (i % 2 === 0) await ctlTick();
         /* гармония раздела (повторы разделов — та же гармония) */
         let progs = progCache[pk];
         if (!progs) {
@@ -8043,6 +8450,7 @@ async function composeSong() {
             else if (op === 'arpIntro') { L.melody = false; L.drums = false; L.bass = false; pat.harm = choice(['arpUp', 'arp16', 'alberti']); }
             else if (op === 'silenceLead') { entry.melody = entry.harmony = entry.bass = entry.drums = 1; }
         }
+        if (!ctl.perm.melody) L.melody = false; if (!ctl.perm.harmony) L.harmony = false; if (!ctl.perm.bass) L.bass = false; if (!ctl.perm.drums) L.drums = false; if (!ctl.perm.deco) L.deco = false; if (ctl.harmPat !== 'auto') pat.harm = ctl.harmPat;
         if (L.melody) for (let p = 0; p < nPh; p++) {
             const ci = chordsBars.slice(p * 4, p * 4 + 4).length ? chordsBars.slice(p * 4, p * 4 + 4) : chordsBars.slice(-4), bc = []; for (let b = 0; b < 16; b++) bc.push(ci[Math.min(ci.length - 1, Math.floor(b / 4))]);
             const end = p === nPh - 1 ? endSec : 'open', ctx = { c: cs, S, L: 16, end, perBar: c.density * (sec.type === 'intro' || sec.type === 'outro' ? 0.5 : sec.type === 'breakdown' ? 0.6 : 1), pcsAt: b => bc[Math.min(15, Math.floor(b))].pcs, hist: (g === 'H' || g === 'V') && !ideas[g + p] ? H.map(h => h.sig).filter(Boolean) : [], anchor: null, start: null };
@@ -8067,13 +8475,13 @@ async function composeSong() {
             if (L.harmony && bi >= entry.harmony) compBar(chord, cs, sec.energy, pat.harm, t0, beat, insts.harmony, profile.harmonyOctave, c.echo, vsec * ef(t0) * 0.9, out);
             if (L.bass && bi >= entry.bass) bassBar(chord, nx, cs, sec.energy, t0, beat, insts.bass, profile.bassOctave, vsec * ef(t0) * 0.95, out, pat.bass);
             if (L.drums && bi >= entry.drums) {
-                const last = b === nTot - 1, fill = (last && sec.type !== 'outro') || (b % 4 === 3 && chance(c.v.en * 0.5));
+                const last = b === nTot - 1, fill = ctl.perm.fills && ((last && sec.type !== 'outro') || (b % 4 === 3 && chance(c.v.en * 0.5)));
                 drumBar(dstyle, cs, sec.energy, fill, t0, beat, kit, vsec * ef(t0), out);
                 if (b === 0 && sec.energy >= 0.7 && (sec.type === 'chorus' || sec.type === 'drop') && kit.crash) out.push({ note: 'G3', duration: 1, durationSeconds: beat * 1.5, startTimeOffsetSeconds: t0, instrument: kit.crash, bpm: c.bpm, layer: 'drums', octave: 0, echo: 'none', volumeFactor: 0.7 });
             }
         }
         /* эффекты на стыках разделов */
-        const nxt = secs[i + 1], endT = tCur + nTot * barT, fx = (id, note, ts, dB, v) => { if (INSTRUMENT_LIBRARY[id]) out.push({ note, duration: dB, durationSeconds: dB * beat, startTimeOffsetSeconds: ts, instrument: id, bpm: c.bpm, layer: 'decoration', octave: 0, echo: 'space', volumeFactor: v }); };
+        const nxt = secs[i + 1], endT = tCur + nTot * barT, fx = (id, note, ts, dB, v) => { if (INSTRUMENT_LIBRARY[id] && ctl.perm.fx && !ctl.single && instAllowed(id)) out.push({ note, duration: dB, durationSeconds: dB * beat, startTimeOffsetSeconds: ts, instrument: id, bpm: c.bpm, layer: 'decoration', octave: 0, echo: 'space', volumeFactor: v }); };
         const fxLog = [];
         if (nxt && (nxt.type === 'chorus' || nxt.type === 'drop') && nxt.energy - sec.energy > 0.15) {
             if (chance(0.5 + c.v.en * 0.3)) { fx(chance(0.6) ? 'riser' : 'noise_sweep', 'C4', endT - barT, 4, 0.7); fxLog.push('нарастание'); }
@@ -8089,17 +8497,18 @@ async function composeSong() {
         tCur = endT; prevChords = chordsBars;
     }
     /* завершение: затухающее замедление или резкая точка */
-    const total = tCur, ritard = c.v.en < 0.55 ? chance(0.8) : chance(0.2), T0 = total - 8 * beat;
+    const total = tCur, ritard = ctl.ending === 'ritard' ? true : ctl.ending === 'abrupt' ? false : (c.v.en < 0.55 ? chance(0.8) : chance(0.2)), T0 = total - 8 * beat;
     if (ritard) out.forEach(n => { if (n.startTimeOffsetSeconds > T0) { const x = (n.startTimeOffsetSeconds - T0) / (8 * beat); n.startTimeOffsetSeconds = T0 + (n.startTimeOffsetSeconds - T0) * (1 + 0.35 * x); n.durationSeconds *= 1 + 0.35 * x; } });
-    else if (kit.crash && INSTRUMENT_LIBRARY.impact_hit) out.push({ note: 'C3', duration: 2, durationSeconds: beat * 3, startTimeOffsetSeconds: total - barT, instrument: 'impact_hit', bpm: c.bpm, layer: 'decoration', octave: 0, echo: 'space', volumeFactor: 0.8 });
+    else if (kit.crash && ctl.perm.fx && !ctl.single && INSTRUMENT_LIBRARY.impact_hit && instAllowed('impact_hit')) out.push({ note: 'C3', duration: 2, durationSeconds: beat * 3, startTimeOffsetSeconds: total - barT, instrument: 'impact_hit', bpm: c.bpm, layer: 'decoration', octave: 0, echo: 'space', volumeFactor: 0.8 });
     masterPass(out);
     out.forEach(n => { n.moodColor = profile.color; n.origin = 'ai'; if (!n.sectionLabel) n.sectionLabel = 'Концовка'; n.bpm = c.bpm; });
+    if (!out.length) { setStatus('ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».'); return; }
     melody = out.sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
     $('tempoSlider').value = c.bpm; $('bpmValue').textContent = c.bpm; $('tempoSlider').dispatchEvent(new Event('input'));
     const firstProg = progCache[Object.keys(progCache)[0]]; $('chordBadge').textContent = firstProg ? firstProg[0].map(sp => specChord(c.key, sp).label).join(' - ') : '';
     /* память: что сочинено сейчас — в следующий раз ИИ будет искать другое */
     const hookG = ideas.H0 || ideas.V0, sig = hookG ? sigOf(hookG) : null;
-    H.push({ mode: c.mode, form: form.str, fam: form.fam, op: c.opening, prog: (firstProg ? firstProg[0] : []).map(p => p.borrow || p.deg).join(''), sig, bpm: c.bpm }); histSave(H);
+    H.push({ mode: c.mode, form: form.str, fam: form.fam, op: c.opening, prog: (firstProg ? firstProg[0] : []).map(p => p.borrow || p.deg).join(''), sig, bpm: c.bpm }); if (!ctlSeeded()) histSave(H);
     markDirty(); renderAnalysis();
     const eLog = log.mel, gain = eLog.length ? (eLog.reduce((a, x) => a + (x.last - x.first), 0) / eLog.length) : 0, MN = { melodyFirst: 'мелодия одна', padIntro: 'тихий пад', bassRiff: 'бас-рифф', drumsIn: 'ритм с первого такта', hookFirst: 'сразу припев', arpIntro: 'арпеджио', silenceLead: 'вступление после паузы' };
     const sim = sig ? Math.max(0, ...H.slice(0, -1).map(h => { if (!h.sig) return 0; const A = h.sig.iv.split(','), B = sig.iv.split(','); let m = 0; for (let k = 0; k < Math.min(A.length, B.length, 8); k++) if (A[k] === B[k]) m++; return m / 8; })) : 0;
