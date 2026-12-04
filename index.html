@@ -810,6 +810,14 @@ body.dark .skin-loader{background:#161616;color:#eee}
 .inst-lib-row.is-black .inst-mark::before{content:"\2715";color:#d9534f}
 .inst-lib-row.is-black .inst-lib-name{text-decoration:line-through;opacity:.55}
 .inst-lib-row.is-white{background:rgba(46,155,87,.12)}
+#atmoDetails{margin-top:10px}
+#atmoDetails summary{cursor:pointer;font-size:12px;font-weight:600;padding:8px 0}
+#atmoRows{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.atmo-row{display:grid;grid-template-columns:36px 1fr 1fr;gap:5px;align-items:center;padding:7px;border:1px solid var(--border);border-radius:10px}
+.atmo-row b{grid-column:2/4;font-size:12.5px}
+.atmo-row .atmo-play{grid-row:1/4;height:100%;padding:0}
+.atmo-row button,.atmo-row select{font-size:11px;padding:6px 4px;min-width:0}
+.atmo-row select{grid-column:2/4;width:100%}
 #instModeBtns{display:flex;gap:6px;margin-bottom:8px}
 #instModeBtns .inst-mode{flex:1;padding:7px 4px;font-size:12px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
 #instModeBtns .inst-mode.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -959,6 +967,20 @@ body.dark .skin-loader{background:#161616;color:#eee}
             <button class="inst-btn" data-inst="violin">Violin</button>
             <button class="inst-btn" data-inst="drum">Drum</button>
         </div>
+    </div>
+    <div class="panel-section" id="atmoSection">
+        <details id="atmoBox"><summary class="section-title">ИИ и новые тембры</summary>
+        <div class="perm-wrap"><button class="perm-chip" id="atmoMaster">Новые атмосферные инструменты для ИИ</button></div>
+        <div class="ctl-cap" style="margin-top:8px">Выключено — ИИ не берёт их сам. Играть и писать ими ноты вы можете всегда.</div>
+        <div class="ctl-cap">Слои, где ИИ может использовать новые инструменты:</div>
+        <div class="perm-wrap" id="atmoLayerChips"></div>
+        <details id="atmoDetails"><summary>Настроить каждый инструмент</summary><div id="atmoRows"></div></details>
+        <div class="ctl-sum" id="atmoNote" style="margin-top:8px"></div>
+        </details>
+    </div>
+    <div class="panel-section">
+        <div class="ctl-cap" id="realStatus"></div>
+        <div class="ctl-cap">Записи инструментов: рояль — Salamander Grand Piano (Alexander Holm); остальные — FluidR3_GM (Frank Wen), конвертация gleitz/midi-js-soundfonts. Лицензия CC BY 3.0. Записи сокращены и выровнены по громкости.</div>
     </div>
     <div class="panel-section">
         <div class="section-title">Библиотека инструментов (120+)</div>
@@ -1373,6 +1395,19 @@ const I18N = [
 ];
 const I18N_X = [["Asoa AI — Музыкальная студия", "Asoa AI — Music Studio", "Asoa AI — 音乐工作室"], ["Светлая тема", "Light theme", "浅色主题"], ["Сбросить все настройки", "Reset all settings", "重置所有设置"], ["Структура", "Structure", "结构"], ["Мелодика", "Melodic", "旋律类"], ["Ритм-секция", "Rhythm section", "节奏组"], ["гитару", "guitar", "吉他"], ["настоящее пианино", "real piano", "真钢琴"], ["колокольчик", "bell", "铃铛"], ["трубу", "trumpet", "小号"], ["скрипку", "violin", "小提琴"], ["барабан", "drum", "鼓"], ["звук", "sound", "声音"], ["Гитару", "Guitar", "吉他"], ["Настоящее пианино", "Real piano", "真钢琴"], ["Колокольчик", "Bell", "铃铛"], ["Трубу", "Trumpet", "小号"], ["Скрипку", "Violin", "小提琴"], ["Барабан", "Drum", "鼓"], ["Звук", "Sound", "声音"], ["Гитара", "Guitar", "吉他"], ["Пианино", "Piano", "钢琴"], ["Труба", "Trumpet", "小号"], ["Скрипка", "Violin", "小提琴"], ["пианино", "piano", "钢琴"], ["Как тебе текущее звучание — хочешь, что-то поменяю?", "How do you like the current sound — want me to change something?", "你觉得现在的音色怎么样？要我改点什么吗？"], ["Слушай, а не попробовать ли другой инструмент? Решать тебе.", "Hey, how about trying another instrument? Your call.", "要不要试试别的乐器？由你决定。"], ["Я тут просто жду команды. Что играем дальше?", "I am just waiting for your command. What do we play next?", "我在等你的指令。接下来演奏什么？"], ["Если хочешь чего-то более энергичного — переключи настроение, я подхвачу.", "If you want something more energetic — switch the mood and I will pick it up.", "想要更有活力的？切换一下情绪，我来接着演奏。"], ["Готов сгенерировать что-то новое в любой момент, только скажи.", "I am ready to create something new any time — just say the word.", "随时可以生成新的内容，说一声就行。"], ["Так, обдумываю гармонию... сейчас соберу что-то интересное.", "Okay, thinking about the harmony... I will put together something interesting.", "嗯，我在思考和声……马上拼出点有意思的东西。"], ["Анализирую настроение и подбираю аккорды — секунду.", "Analyzing the mood and choosing chords — one second.", "正在分析情绪并挑选和弦——稍等。"], ["Прикидываю мелодическую линию под текущий стиль...", "Sketching a melodic line for the current style...", "正在为当前风格构思旋律线……"], ["Запускаю воспроизведение. Слушаем вместе?", "Starting playback. Shall we listen together?", "开始播放。一起听吧？"], ["Включаю трек — скажи потом, как впечатления.", "Playing the track — tell me what you think afterwards.", "开始播放曲目——听完告诉我感受。"], ["Играю то, что получилось. Интересно, что скажешь.", "Playing what we got. I wonder what you will say.", "播放现在的成果。好奇你的看法。"], ["Слышишь, как тут всё перекликается?", "Do you hear how everything echoes here?", "你听到这里一切是如何呼应的吗？"], ["Эта часть мне особенно нравится.", "I especially like this part.", "我特别喜欢这一段。"], ["Послушай повнимательнее этот момент.", "Listen to this moment more closely.", "仔细听听这一刻。"], ["Заметил, как меняется громкость к концу фразы?", "Did you notice how the volume changes toward the end of the phrase?", "你注意到乐句末尾音量的变化了吗？"], ["Вот и всё. Ну как, понравилось звучание?", "That is it. So, did you like how it sounds?", "播放完了。怎么样，喜欢这个音色吗？"], ["Доиграл. Что думаешь — оставляем так или что-то меняем?", "Finished playing. What do you think — keep it or change something?", "播放完毕。你怎么看——保持原样还是改一改？"], ["Закончил воспроизведение. Хочешь повторить или попробуем иначе?", "Playback finished. Want to repeat or try something different?", "播放结束。想重播还是换个方式试试？"], ["Остановился. Скажи, когда продолжать.", "Stopped. Tell me when to continue.", "已停止。想继续时告诉我。"], ["Окей, стою и жду команды.", "Okay, standing by and waiting for your command.", "好的，我在待命。"], ["Стоп. Готов запустить заново в любой момент.", "Stop. Ready to start again any time.", "停止。随时可以重新开始。"], ["Записываю всё, что ты играешь. Не торопись.", "Recording everything you play. Take your time.", "正在录制你演奏的一切。不用着急。"], ["Слушаю и записываю каждую ноту.", "Listening and recording every note.", "正在聆听并记录每一个音符。"], ["Включил запись — играй спокойно, я всё сохраню.", "Recording is on — play calmly, I will save everything.", "已开始录制——放心演奏，我会全部保存。"], ["Запись сохранена. Хочешь сразу прослушать?", "Recording saved. Want to listen right away?", "录音已保存。要马上试听吗？"], ["Готово, всё записал. Прогнать с начала?", "Done, I recorded everything. Play it from the start?", "好了，全部录下来了。从头播放吗？"], ["Запись остановлена и сохранена в паттерн.", "Recording stopped and saved to the pattern.", "录制已停止并保存到音符序列。"], ["Очистил паттерн. Начинаем с чистого листа?", "Pattern cleared. Starting with a blank slate?", "已清空音符序列。从头开始吗？"], ["Всё стёрто. Что будем создавать теперь?", "Everything is erased. What shall we create now?", "全部清除了。现在要创作什么？"], ["Паттерн пуст. Жду новых идей.", "The pattern is empty. Waiting for new ideas.", "音符序列为空。期待新的想法。"], ["Набросал черновик в текущем настроении — как тебе направление?", "Sketched a draft in the current mood — how do you like the direction?", "按当前情绪写了一份草稿——你觉得方向如何？"], ["Сделал быстрый набросок. Это похоже на то, что ты хотел?", "Made a quick sketch. Is this close to what you wanted?", "做了一个快速草稿。这像你想要的吗？"], ["Вот черновая идея. Развиваем или переделываем?", "Here is a rough idea. Develop it or redo it?", "这是一个粗略的想法。继续发展还是重做？"], ["Тут пока пусто — добавь ноты или запусти ИИ-генерацию.", "It is empty here for now — add notes or start the AI generation.", "这里还是空的——添加音符或启动 AI 生成。"], ["Паттерн пустой, мне нечего сыграть.", "The pattern is empty, I have nothing to play.", "音符序列为空，我没有可演奏的内容。"], ["Нет ни одной ноты. Нажми клавишу или попроси меня сочинить трек.", "There are no notes. Press a key or ask me to compose a track.", "一个音符都没有。按下琴键，或让我来作曲。"], ["Рендерю аудио в хорошем качестве, подожди немного...", "Rendering audio in good quality, please wait a little...", "正在以高音质渲染音频，请稍等……"], ["Собираю файл — стараюсь сохранить звук максимально честно.", "Building the file — trying to keep the sound as faithful as possible.", "正在生成文件——尽量保持原汁原味的音质。"], ["Кодирую трек, почти готово...", "Encoding the track, almost done...", "正在编码曲目，马上完成……"], ["Быстрый мажор, заводной ритм", "Fast major, upbeat rhythm", "快速大调，动感节奏"], ["Медленный минор, долгие фразы", "Slow minor, long phrases", "缓慢小调，悠长乐句"], ["Хроматический хаос, максимальная скорость", "Chromatic chaos, maximum speed", "半音阶混乱，极限速度"], ["Пентатоника, воздух и пространство", "Pentatonic, air and space", "五声音阶，空灵开阔"], ["Дорийская гамма, нарастающая мощь", "Dorian scale, growing power", "多利亚音阶，不断增强的力量"], ["Лидийская гамма, тёплый джазовый цвет", "Lydian scale, warm jazzy color", "利底亚音阶，温暖的爵士色彩"], ["Фригийская гамма, тень и глубина", "Phrygian scale, shadow and depth", "弗里几亚音阶，阴影与深邃"], ["Мягкий мажор с септимами", "Soft major with sevenths", "带七和弦的柔和大调"], ["Бэкрумс-эмбиент: диссонансы, гул и тревожная пустота", "Backrooms ambient: dissonance, hum and uneasy emptiness", "后室氛围：不协和音、嗡鸣与不安的空旷"], ["Свинг, септаккорды и ленивая импровизация", "Swing, seventh chords and lazy improvisation", "摇摆、七和弦与慵懒的即兴"], ["Тихая и нежная — для спокойного засыпания", "Quiet and gentle — for falling asleep calmly", "安静温柔——助你安然入睡"], ["Чёткий бит и агрессивная энергия", "Tight beat and aggressive energy", "清晰的节拍与强烈的能量"], ["Тёплая мелодия, скрипка ведёт за собой", "Warm melody, the violin leads the way", "温暖的旋律，由小提琴引领"], ["Медленный разгон, мощный драйв, эпический подъём", "Slow build-up, powerful drive, epic rise", "缓慢加速，强劲驱动，史诗般的攀升"], ["Смешиваю характеры этих настроений в одном треке.", "Blending the characters of these moods in one track.", "正在把这些情绪的特点融合到同一首曲子里。"], ["Смешение настроений", "Mood blend", "情绪混合"], ["Только «", "Only “", "仅使用“"], ["и в ударных)", "and in drums)", "也用于鼓）"], ["Разрешено только", "Allowed only", "仅允许"], ["шт", "pcs", "个"], ["Запрещено", "Banned", "已禁止"], ["Без", "Without", "不含"], ["Сид", "Seed", "种子"], ["ИИ делает всё сам — ограничений нет.", "The AI does everything on its own — no restrictions.", "AI 完全自主——没有任何限制。"], ["Ограничений нет — ИИ выбирает инструменты сам.", "No restrictions — the AI picks instruments itself.", "没有限制——AI 自行选择乐器。"], ["Одинаковый сид + настроение + настройки = один и тот же трек. Пусто — каждый раз новый.", "The same seed + mood + settings = the same track. Empty — a new one every time.", "相同的种子 + 情绪 + 设置 = 相同的曲子。留空——每次都是新的。"], ["и", "and", "和"], ["Финальный припев", "Final chorus", "最终副歌"], ["Финал", "Finale", "结尾"], ["Куплет 1", "Verse 1", "主歌 1"], ["Куплет 2", "Verse 2", "主歌 2"], ["Куплет 3", "Verse 3", "主歌 3"], ["Развитие", "Development", "发展段"], ["Продолжение", "Continuation", "续写"], ["Концовка", "Ending", "结尾"], ["Окт", "Oct", "八度"], ["Слушаю твою мелодию... похоже на «", "Listening to your melody... sounds like “", "正在听你的旋律……听起来像“"], ["Добавляю гармонию вокруг твоих нот — не продолжаю, только раскрываю.", "Adding harmony around your notes — not continuing, just bringing them out.", "正在你的音符周围添加和声——不续写，只是烘托。"], ["Ты добавил ещё ноты. Улучшу их и построю переход, чтобы обе части звучали цельно.", "You added more notes. I will improve them and build a transition so both parts sound as one.", "你又添加了音符。我会优化它们并搭建过渡，让两部分浑然一体。"], ["Уловил твой стиль — «", "Got your style — “", "捕捉到你的风格——“"], ["Продолжаю трек в том же духе.", "Continuing the track in the same spirit.", "继续以同样的风格往下写。"], ["гармония в стиле «", "harmony in the “", "风格为“"], ["Улучшил новые ноты", "Improved the new notes", "已优化新音符"], ["и добавил переход между частями", "and added a transition between the parts", "并在两部分之间加入了过渡"], ["Слушаем?", "Shall we listen?", "要听听吗？"], ["Настроение, которое вы выбрали", "The mood you chose", "你选择的情绪"], ["Настроение выбрал сам", "I chose the mood myself", "情绪由我自己选择"], ["длинные ноты", "long notes", "长音"], ["основа и квинта", "root and fifth", "根音与五度"], ["пульс четвертями", "quarter-note pulse", "四分音符脉冲"], ["восьмые с октавой", "eighths with octave", "带八度的八分音符"], ["синкопы", "syncopation", "切分音"], ["ходящий бас", "walking bass", "行走低音"], ["аккомпанемент", "accompaniment", "伴奏"], ["россыпь", "scatter", "散落音型"], ["арпеджио вверх", "arpeggio up", "上行琶音"], ["арпеджио вниз", "arpeggio down", "下行琶音"], ["альбертиевы басы", "Alberti bass", "阿尔贝蒂低音"], ["аккорды", "chords", "和弦"], ["Форма", "Form", "曲式"], ["Готово", "Done", "完成"], ["Готово!", "Done!", "完成！"], ["нот. Нажмите «Играть»", "notes. Press “Play”", "个音符。请点击“播放”"], ["Нажмите «Играть»", "Press “Play”", "请点击“播放”"], ["Нажмите «Играть». Следующий трек будет другим.", "Press “Play”. The next track will be different.", "请点击“播放”。下一首会不一样。"], ["Все", "All", "全部"], ["Выключить все", "Disable all", "全部关闭"], ["Включить все", "Enable all", "全部开启"], ["Ничего не найдено", "Nothing found", "未找到结果"], ["Не удалось сохранить трек в локальное хранилище браузера", "Could not save the track to the browser local storage", "无法将曲目保存到浏览器本地存储"], ["Сохранённых треков пока нет", "No saved tracks yet", "暂无已保存的曲目"], ["Активный проект", "Active project", "当前项目"], ["Воспроизвести", "Play", "播放"], ["Скачать", "Download", "下载"], ["Ошибка рендеринга", "Rendering error", "渲染出错"], ["Дублировать", "Duplicate", "复制一份"], ["Активен", "Active", "已启用"], ["Экипировать", "Equip", "载入"], ["Подготовка", "Preparing", "准备中"], ["Рендеринг... (", "Rendering... (", "渲染中……（"], ["Рендеринг", "Rendering", "渲染中"], ["Кодировщик", "The encoder", "编码器"], ["не загрузился (нет соединения с интернетом). Используйте формат", "failed to load (no internet connection). Use the format", "未能加载（没有网络连接）。请使用格式"], ["Кодирование", "Encoding", "编码中"], ["Упаковка", "Packing", "打包中"], ["Готово!", "Done!", "完成！"], ["Добавьте ноты для экспорта!", "Add some notes to export!", "请先添加音符再导出！"], ["ноты", "notes", "音符"], ["Гармония/аккорды", "Harmony/chords", "和声/和弦"], ["Паттерн пуст — нечего анализировать. Сначала сыграй или сгенерируй трек.", "The pattern is empty — nothing to analyze. Play or generate a track first.", "音符序列为空——没有可分析的内容。请先演奏或生成曲目。"], ["Темп", "Tempo", "速度"], ["Длительность", "Duration", "时长"], ["Энергия / драма", "Energy / drama", "能量 / 戏剧性"], ["Всего нот", "Total notes", "音符总数"], ["Выбери хотя бы один элемент для изменения.", "Choose at least one element to change.", "请至少选择一个要修改的元素。"], ["Отметь хотя бы один элемент — что именно изменить.", "Mark at least one element — what exactly to change.", "请至少勾选一个元素——说明要修改什么。"], ["Готово — изменил выбранные элементы (интенсивность", "Done — changed the selected elements (intensity", "完成——已修改所选元素（强度"], ["Остальное не трогал", "I did not touch the rest", "其余内容未改动"], ["Изменения выбраны, но ничего не тронул — возможно, все выбранные элементы заблокированы.", "Changes are selected, but I changed nothing — maybe all selected elements are locked.", "已选择修改，但没有改动任何内容——可能所选元素都被锁定了。"], ["Напиши инструкцию — например: «усиль бас, не меняй мелодию».", "Write an instruction — for example: “boost the bass, do not change the melody”.", "请输入指令——例如：“加强低音，不要改动旋律”。"], ["Не совсем понял инструкцию — уточни, что именно изменить: бас, барабаны, мелодию, аккорды, инструменты, эффекты, атмосферу, вступление, припев или концовку?", "I did not quite understand — specify what to change: bass, drums, melody, chords, instruments, effects, atmosphere, intro, chorus or outro?", "没太看懂这条指令——请说明要改什么：低音、鼓、旋律、和弦、乐器、效果、氛围、前奏、副歌或结尾？"], ["Понял, что не трогать, но не понял, что именно изменить. Уточни, пожалуйста.", "I understood what not to touch, but not what to change. Please clarify.", "我明白了哪些不要动，但不清楚要改什么。请再说明一下。"], ["Выполнил инструкцию — изменил", "Instruction done — changed", "已执行指令——修改了"], ["бас", "bass", "低音"], ["барабаны", "drums", "鼓"], ["мелодию", "melody", "旋律"], ["инструменты", "instruments", "乐器"], ["эффекты", "effects", "效果"], ["атмосферу", "atmosphere", "氛围"], ["вступление", "intro", "前奏"], ["припев", "chorus", "副歌"], ["концовку", "outro", "结尾"], ["Сначала отметь, что менять, — тогда сделаю 3 варианта.", "First mark what to change — then I will make 3 variants.", "请先勾选要修改的内容——我再生成 3 个版本。"], ["Готовы 3 варианта — прослушай и выбери, какой оставить.", "3 variants are ready — listen and choose which one to keep.", "3 个版本已就绪——试听并选择保留哪一个。"], ["Вариант", "Variant", "版本"], ["Прослушать", "Listen", "试听"], ["Применил вариант", "Applied variant", "已应用版本"], ["Пока нечего сравнивать — сначала примени какую-нибудь правку.", "Nothing to compare yet — apply an edit first.", "暂时没有可比较的内容——请先进行一次修改。"], ["Слушать: после", "Listen: after", "试听：修改后"], ["Играю версию ДО правки.", "Playing the version BEFORE the edit.", "正在播放修改前的版本。"], ["Играю текущую версию (ПОСЛЕ правки).", "Playing the current version (AFTER the edit).", "正在播放当前版本（修改后）。"], ["В текущем паттерне есть несохранённые изменения.", "The current pattern has unsaved changes.", "当前音符序列有未保存的更改。"], ["Сохранить их как отдельный трек перед загрузкой «", "Save them as a separate track before loading “", "在载入之前，是否将其另存为单独的曲目“"], ["Название для текущего несохранённого трека:", "Name for the current unsaved track:", "当前未保存曲目的名称："], ["Трек", "Track", "曲目"], ["Загрузил проект «", "Loaded project “", "已载入项目“"], ["можно продолжать редактировать. Активный проект отмечен в библиотеке.", "you can keep editing. The active project is marked in the library.", "可以继续编辑。当前项目已在列表中标出。"], ["Восстановил паттерн, который был перед загрузкой «", "Restored the pattern that was there before loading “", "已恢复载入之前的音符序列“"], ["копия)", "copy)", "副本)"], ["Удалить трек «", "Delete the track “", "删除曲目“"], ["из библиотеки? Это необратимо.", "from the library? This cannot be undone.", "？此操作无法撤销。"], ["Привязка", "Snap", "吸附"], ["вкл", "on", "开"], ["выкл", "off", "关"], ["Ничего не выделено — сначала выдели ноты в редакторе.", "Nothing selected — select notes in the editor first.", "未选择任何内容——请先在编辑器中选择音符。"], ["Скопировано нот", "Notes copied", "已复制音符"], ["Вставлено нот", "Notes pasted", "已粘贴音符"], ["Вырезать", "Cut", "剪切"], ["Транспонировать +1", "Transpose +1", "移调 +1"], ["Транспонировать −1", "Transpose −1", "移调 −1"], ["Транспонировать +12", "Transpose +12", "移调 +12"], ["Транспонировать", "Transpose", "移调"], ["Квантовать", "Quantize", "量化"], ["Инвертировать", "Invert", "反转"], ["Громче", "Louder", "加强"], ["Тише", "Quieter", "减弱"], ["Растянуть", "Stretch", "拉长"], ["Сжать", "Shrink", "缩短"], ["Выделить всё", "Select all", "全选"], ["Название метки:", "Marker name:", "标记名称："], ["Метка", "Marker", "标记"], ["Выдели ноты, чтобы задать по ним границы лупа.", "Select notes to set the loop boundaries from them.", "请选择音符，以其确定循环范围。"], ["Повтор", "Repeat", "循环"], ["Выдели минимум 2-3 ноты мелодии — ИИ продолжит фразу от них.", "Select at least 2–3 melody notes — the AI will continue the phrase from them.", "请至少选择 2–3 个旋律音符——AI 会从它们继续乐句。"], ["Мелодия заблокирована — сними блокировку, чтобы получить предложения ИИ.", "The melody is locked — unlock it to get AI suggestions.", "旋律已锁定——解锁后才能获得 AI 建议。"], ["Подсказка ИИ — продолжение фразы", "AI hint — phrase continuation", "AI 提示——乐句续写"], ["Добавить", "Add", "添加"], ["Добавил продолжение (вариант", "Added the continuation (variant", "已添加续写（版本"], ["нот", "notes", "个音符"], ["Кривая выключена — базовая энергия 70%", "Curve is off — base energy 70%", "曲线已关闭——基础能量 70%"], ["Запись идёт", "Recording in progress", "录制中"], ["Нечего сохранять — паттерн пуст.", "Nothing to save — the pattern is empty.", "没有可保存的内容——音符序列为空。"], ["ваши ноты", "your notes", "你的音符"], ["из голоса", "from voice", "来自人声"], ["создано ИИ", "made by AI", "AI 生成"], ["целая", "whole", "全音符"], ["доли", "beats", "拍"], ["Паттерн", "Pattern", "音符序列"], ["пауза", "rest", "休止"], ["с", "s", "秒"], ["окт", "oct", "八度"], ["Показать ещё (", "Show more (", "显示更多（"], ["октава", "octave", "八度"], ["эхо", "echo", "回声"], ["нет", "none", "无"], ["Слушать", "Listen", "试听"], ["Выше", "Higher", "升高"], ["Ниже", "Lower", "降低"], ["Короче", "Shorter", "缩短"], ["Длиннее", "Longer", "加长"], ["Нажмите на ноту, чтобы увидеть детали", "Tap a note to see details", "点按音符查看详情"], ["Это запрещено в «Контроль ИИ»: включите разрешение и повторите.", "This is forbidden in “AI control”: enable the permission and try again.", "在“AI 控制”中已禁止此操作：请开启权限后重试。"], ["Не удалось добавить: слой пуст для этого стиля.", "Could not add: the layer is empty for this style.", "无法添加：此风格下该声部为空。"], ["гармония", "harmony", "和声"], ["ударные", "drums", "打击乐"], ["нажмите…", "press…", "请按键…"], ["назначить", "assign", "指定"], ["Убрать клавишу для", "Remove the key for", "移除按键："], ["Нажмите клавишу для ноты", "Press a key for the note", "请为此音符按下一个键："], ["Esc — отмена)", "Esc — cancel)", "Esc — 取消)"], ["отмена)", "cancel)", "取消)"], ["Назначение отменено.", "Assignment cancelled.", "已取消指定。"], ["Клавиша для", "The key for", "按键："], ["убрана.", "was removed.", "已移除。"], ["Стандартная раскладка восстановлена.", "Default layout restored.", "已恢复默认布局。"], ["Все назначения убраны.", "All assignments cleared.", "已清除所有指定。"], ["Клавишу «", "The key “", "无法指定按键“"], ["» назначить нельзя: она занята приложением.", "” cannot be assigned: it is used by the app.", "”：它已被应用占用。"], ["Клавиша", "Key", "按键"], ["уже назначена ноте", "is already assigned to the note", "已指定给音符"], [". Сначала уберите её там.", ". Remove it there first.", "。请先在那里移除。"], ["Нота", "Note", "音符"], ["клавиша", "key", "按键"], ["Браузер не поддерживает обработку звука (Web Audio). Обновите браузер.", "Your browser does not support audio processing (Web Audio). Update your browser.", "你的浏览器不支持音频处理（Web Audio）。请更新浏览器。"], ["Браузер не поддерживает доступ к микрофону. Попробуйте Chrome, Edge, Firefox или Safari 14.5+.", "Your browser does not support microphone access. Try Chrome, Edge, Firefox or Safari 14.5+.", "你的浏览器不支持麦克风访问。请尝试 Chrome、Edge、Firefox 或 Safari 14.5+。"], ["Микрофон работает только на защищённых адресах: https:// или http://localhost. Откройте приложение по такому адресу.", "The microphone works only on secure addresses: https:// or http://localhost. Open the app at such an address.", "麦克风仅在安全地址上可用：https:// 或 http://localhost。请通过此类地址打开应用。"], ["Встроенное окно, в котором открыто приложение, запрещает микрофон. Откройте приложение в отдельной вкладке.", "The embedded window the app is opened in blocks the microphone. Open the app in a separate tab.", "应用所在的嵌入窗口禁止使用麦克风。请在单独的标签页中打开应用。"], ["Приложение открыто как локальный файл — браузер не запоминает разрешение и каждый раз спрашивает заново или блокирует микрофон. Откройте приложение по https:// или http://localhost.", "The app is opened as a local file — the browser does not remember the permission and asks every time or blocks the microphone. Open the app via https:// or http://localhost.", "应用是以本地文件方式打开的——浏览器不会记住权限，每次都会重新询问或直接禁止麦克风。请通过 https:// 或 http://localhost 打开。"], ["Микрофон работает только на https:// или http://localhost. Откройте защищённый адрес.", "The microphone works only on https:// or http://localhost. Open a secure address.", "麦克风仅在 https:// 或 http://localhost 上可用。请打开安全地址。"], ["Доступ к микрофону запрещён в настройках браузера. Нажмите значок замка у адреса → Микрофон → Разрешить, затем «Проверить микрофон».", "Microphone access is blocked in the browser settings. Tap the lock icon by the address → Microphone → Allow, then “Test microphone”.", "浏览器设置中已禁止麦克风访问。点击地址栏旁的锁形图标 → 麦克风 → 允许，然后点击“检查麦克风”。"], ["Приложение открыто во встроенном окне, которому не выдан доступ к микрофону. Откройте его в отдельной вкладке.", "The app is opened in an embedded window that has no microphone access. Open it in a separate tab.", "应用在没有麦克风权限的嵌入窗口中打开。请在单独的标签页中打开。"], ["Запрос на микрофон отклонён. Нажмите «Проверить микрофон» и выберите «Разрешить».", "The microphone request was denied. Tap “Test microphone” and choose “Allow”.", "麦克风请求被拒绝。请点击“检查麦克风”并选择“允许”。"], ["Микрофон не найден. Подключите микрофон или гарнитуру и нажмите «Проверить микрофон».", "No microphone found. Connect a microphone or headset and tap “Test microphone”.", "未找到麦克风。请连接麦克风或耳麦，然后点击“检查麦克风”。"], ["Микрофон занят другим приложением или недоступен. Закройте программы, которые его используют, и повторите.", "The microphone is used by another app or unavailable. Close the programs that use it and try again.", "麦克风被其他应用占用或不可用。请关闭正在使用它的程序后重试。"], ["Выбранный микрофон недоступен. Выберите другой в списке.", "The selected microphone is unavailable. Choose another one from the list.", "所选麦克风不可用。请从列表中选择其他麦克风。"], ["Не удалось запустить запись", "Could not start recording", "无法开始录音"], ["неизвестная ошибка", "unknown error", "未知错误"], ["Микрофон по умолчанию", "Default microphone", "默认麦克风"], ["Микрофон", "Microphone", "麦克风"], ["Микрофон отключился во время записи. Сохранено то, что успело записаться.", "The microphone disconnected during recording. What was recorded has been saved.", "录音期间麦克风断开了。已保存已录下的部分。"], ["Микрофон отключён. Подключите его и нажмите «Проверить микрофон».", "The microphone is disconnected. Connect it and tap “Test microphone”.", "麦克风已断开。请重新连接并点击“检查麦克风”。"], ["Записать заново", "Record again", "重新录制"], ["Микрофон подключён, но звука нет. Проверьте, что он не выключен и выбран правильный.", "The microphone is connected but there is no sound. Check that it is not muted and that the right one is selected.", "麦克风已连接但没有声音。请检查它是否被静音，以及是否选对了麦克风。"], ["Запрашиваю доступ к микрофону…", "Requesting microphone access…", "正在请求麦克风权限……"], ["Микрофон не отдаёт звук. Проверьте подключение.", "The microphone gives no sound. Check the connection.", "麦克风没有输出声音。请检查连接。"], ["Ошибка записи. Нажмите «Завершить» и попробуйте снова.", "Recording error. Tap “Finish” and try again.", "录音出错。请点击“结束”后重试。"], ["Идёт запись. Пойте по одному звуку.", "Recording. Sing one sound at a time.", "录音中。请一次唱一个音。"], ["Идёт запись, но браузер не умеет сохранять звук: ноты распознать можно, прослушать запись нельзя.", "Recording, but the browser cannot save audio: notes can be recognized, but the recording cannot be played back.", "正在录音，但浏览器无法保存音频：可以识别音符，但无法回放录音。"], ["Пауза. Нажмите «Продолжить» или «Завершить».", "Paused. Tap “Continue” or “Finish”.", "已暂停。请点击“继续”或“结束”。"], ["Идёт запись.", "Recording.", "录音中。"], ["Запись слишком короткая. Попробуйте ещё раз.", "The recording is too short. Try again.", "录音太短。请再试一次。"], ["Запись готова (", "Recording ready (", "录音完成（"], ["Найдено звуков", "Sounds found", "检测到的音数"], ["Нажмите «Преобразовать»", "Tap “Convert”", "请点击“转换”"], ["Запись готова, но голос не распознан. Пойте громче и ближе к микрофону.", "Recording ready, but no voice was recognized. Sing louder and closer to the microphone.", "录音完成，但未识别到人声。请更大声、更靠近麦克风地唱。"], ["Хранилище браузера недоступно: запись доступна, пока открыта страница.", "Browser storage is unavailable: the recording is available while the page is open.", "浏览器存储不可用：录音仅在页面打开期间可用。"], ["Последняя запись восстановлена из хранилища браузера.", "The last recording was restored from browser storage.", "已从浏览器存储恢复上一次录音。"], ["да", "yes", "是"], ["Защищённый адрес", "Secure address", "安全地址"], ["локальный файл: разрешение не запоминается", "local file: permission is not remembered", "本地文件：不会记住权限"], ["нет, нужен", "no, needs", "否，需要"], ["Встроенное окно", "Embedded window", "嵌入窗口"], ["да, нужен доступ для окна", "yes, the window needs access", "是，该窗口需要授权"], ["Запись (", "Recording (", "录音（"], ["поддерживается", "supported", "支持"], ["нет, только распознавание", "no, recognition only", "否，仅识别"], ["Разрешение браузера", "Browser permission", "浏览器权限"], ["выдано", "granted", "已授权"], ["запрещено", "denied", "已拒绝"], ["будет запрос", "will ask", "将会询问"], ["не определить", "cannot be determined", "无法确定"], ["доступен", "available", "可用"], ["Устройств", "Devices", "设备数"], ["Доступ получен. Скажите что-нибудь: индикатор уровня должен двигаться.", "Access granted. Say something: the level meter should move.", "已获得权限。请说点什么：音量指示条应会移动。"], ["ошибка", "error", "错误"], ["Сначала запишите голос.", "Record your voice first.", "请先录制人声。"], ["ИИ работает…", "AI is working…", "AI 处理中…"], ["ИИ готовит запись к анализу…", "AI is preparing the recording for analysis…", "AI 正在准备分析录音…"], ["ИИ анализирует запись…", "AI is analyzing the recording…", "AI 正在分析录音…"], ["ИИ ищет ноты и паузы…", "AI is looking for notes and rests…", "AI 正在寻找音符和休止…"], ["Ноты не найдены: в записи нет чёткого голоса. Пойте громче и ближе к микрофону, по одному звуку.", "No notes found: there is no clear voice in the recording. Sing louder and closer to the microphone, one sound at a time.", "未找到音符：录音中没有清晰的人声。请更大声、更靠近麦克风地唱，一次一个音。"], ["ИИ определяет тональность и темп…", "AI is detecting the key and tempo…", "AI 正在判断调性和速度…"], ["ИИ строит ноты и ритм…", "AI is building notes and rhythm…", "AI 正在构建音符和节奏…"], ["ИИ переносит ноты в паттерн…", "AI is moving the notes to the pattern…", "AI 正在把音符放入音符序列…"], ["из", "of", "/"], ["Готово ✓ Нот:", "Done ✓ Notes:", "完成 ✓ 音符数："], ["пауз", "rests", "休止数"], ["исправил неточных нот", "fixed inaccurate notes", "已修正不准的音符"], ["Не удалось преобразовать запись", "Could not convert the recording", "无法转换录音"], ["Запись удалена. Ноты в проекте остались.", "Recording deleted. The notes in the project were kept.", "录音已删除。项目中的音符已保留。"], ["Микрофон выбран. Нажмите «Начать запись».", "Microphone selected. Tap “Start recording”.", "已选择麦克风。请点击“开始录音”。"], ["Лес", "Forest", "森林"], ["Закат", "Sunset", "日落"], ["Сирень", "Lilac", "丁香"], ["Океан", "Ocean", "海洋"], ["Песок", "Sand", "沙漠"], ["Роза", "Rose", "玫瑰"], ["Классика", "Classic", "经典"], ["Как на сайте", "Like the site", "与网站一致"], ["Цвет", "Color", "颜色"], ["Все меню", "All menus", "所有菜单"], ["До#", "C#", "升C"], ["До", "C", "C"], ["Ре#", "D#", "升D"], ["Ре", "D", "D"], ["Ми", "E", "E"], ["Фа#", "F#", "升F"], ["Фа", "F", "F"], ["Соль#", "G#", "升G"], ["Соль", "G", "G"], ["Ля#", "A#", "升A"], ["Ля", "A", "A"], ["Си", "B", "B"], ["минор", "minor", "小调"], ["мажор", "major", "大调"], ["дорийский лад", "Dorian mode", "多利亚调式"], ["миксолидийский лад", "Mixolydian mode", "混合利底亚调式"], ["лидийский лад", "Lydian mode", "利底亚调式"], ["фригийский лад", "Phrygian mode", "弗里几亚调式"], ["гармонический минор", "harmonic minor", "和声小调"], ["Слушаю ваши ноты", "Listening to your notes", "正在聆听你的音符"], ["тональность неочевидна", "key is unclear", "调性不明显"], ["Настроение — ваше: «", "The mood is yours: “", "情绪由你决定：“"], ["Подбираю аккорды по функциям", "Choosing chords by function", "正在按功能挑选和弦"], ["Ваша мелодия не тронута", "Your melody is untouched", "你的旋律保持原样"], ["Слышу", "I hear", "我听到"], ["мотив из", "a motif of", "一个由以下构成的动机："], ["Отвечаю фразой…", "Answering with a phrase…", "正在用乐句回应……"], ["ИИ-партнёр", "AI partner", "AI 搭档"], ["ИИ-партнёр включён: играйте, а когда остановитесь, он ответит своей фразой.", "AI partner is on: play, and when you stop, it will answer with its own phrase.", "AI 搭档已开启：你来演奏，停下后它会用自己的乐句回应。"], ["ИИ-партнёр выключен.", "AI partner is off.", "AI 搭档已关闭。"], ["телефон", "phone", "手机"], ["планшет", "tablet", "平板"], ["компьютер", "computer", "电脑"], ["Готовлю стиль «", "Preparing the style “", "正在准备风格“"], ["Применяю оформление…", "Applying the look…", "正在应用外观……"], ["Подстраиваю под устройство", "Adapting to the device", "正在适配设备"], ["Проверяю размеры экрана…", "Checking screen sizes…", "正在检查屏幕尺寸……"], ["Настроение, которое вы выбрали: «", "The mood you chose: “", "你选择的情绪：“"], ["Настроение трека сохраняю: «", "Keeping the track mood: “", "保持曲目情绪：“"], ["Настроение не выбрано — определил по вашим нотам: «", "No mood chosen — detected from your notes: “", "未选择情绪——已根据你的音符判断为：“"], ["Мотивы придуманы по характеру настроения.", "Motifs were made to fit the mood.", "动机是根据情绪特点创作的。"], ["Придумал мотивов", "Motifs created", "已创作的动机数"], ["Рассмотрел", "Considered", "评估了"], ["вариантов и оставил лучшие по оценке (плавность, диапазон, завершённость). В припеве — кульминация, в бридже — инверсия мотива, добавлена контрмелодия.", "variants and kept the best by score (smoothness, range, completeness). The chorus has a climax, the bridge an inverted motif, and a countermelody was added.", "个方案，并按评分（流畅度、音域、完整性）保留最佳。副歌设有高潮，桥段使用动机倒影，并加入了对位旋律。"], ["ускорение мотива", "motif speed-up", "动机加速"], ["повтор фрагмента", "fragment repeat", "片段重复"], ["мотив задом наперёд", "motif in reverse", "动机逆行"], ["растяжение мотива", "motif stretching", "动机扩大"], ["инверсия мотива", "motif inversion", "动机倒影"], ["мелодия", "melody", "旋律"], ["украшения", "decorations", "装饰"], ["Слушаю, что уже написано", "Listening to what is already written", "正在聆听已有内容"], ["Привёл ноты в порядок: ритм", "Tidied up the notes: rhythm", "已整理音符：节奏"], ["вне лада", "out of key", "调外音"], ["скачки", "leaps", "大跳"], ["на аккорд", "to chord", "贴合和弦"], ["концы фраз", "phrase endings", "乐句结尾"], ["Не понравилось — отмените в редакторе нот.", "Did not like it — undo it in the note editor.", "不满意的话——请在音符编辑器中撤销。"], ["Ноты уже чистые — оставляю как есть.", "The notes are already clean — leaving them as they are.", "音符已经很干净——保持原样。"], ["Стиль трека: звучат слои —", "Track style: the sounding layers are —", "曲目风格：当前声部——"], ["Продолжаю тем же составом и рисунком.", "Continuing with the same layers and pattern.", "沿用相同的声部和音型继续。"], ["Продолжение придумано поиском", "The continuation was found by search", "续写是通过搜索得出的"], ["вариантов с отбором и мутациями (в среднем +", "variants with selection and mutations (on average +", "个方案经过筛选与变异（平均 +"], ["к оценке). Критик следит, чтобы ритм и ход мелодии остались в вашем стиле, а начало не повторяло ваши прошлые треки.", "to the score). The critic makes sure the rhythm and melodic motion stay in your style and the start does not repeat your earlier tracks.", "评分）。评审会确保节奏和旋律走向保持你的风格，且开头不重复你以前的曲目。"], ["Тема из", "A theme of", "由"], ["нот взята как «ДНК»", "notes was taken as the “DNA”", "个音符组成的主题被当作“DNA”"], ["сначала развиваю её", "first I develop it", "先发展它"], ["поднимаю к кульминации", "lift it to a climax", "推向高潮"], ["даю контраст", "give contrast", "给出对比"], ["затем", "then", "然后"], ["возвращаюсь к теме", "return to the theme", "回到主题"], ["иду к кульминации", "head for a climax", "走向高潮"], ["ухожу в новое", "move to something new", "转向新的内容"], ["Явной темы нет — придумываю свою в этом ладу.", "There is no clear theme — I make up my own in this mode.", "没有明确的主题——我在这个调式中创作自己的主题。"], ["Готово: ещё 8 тактов (", "Done: 8 more bars (", "完成：再增加 8 小节（"], ["нот). Нажмите ещё раз — продолжу дальше, каждый раз по-новому.", "notes). Press again — I will continue, differently each time.", "个音符）。再按一次——我会继续写，每次都不一样。"], ["ИИ сочиняет", "AI is composing", "AI 正在创作"], ["нарастание", "riser", "渐强"], ["пауза-обрыв", "break-off pause", "骤停"], ["удар на вступлении припева", "hit at the chorus entry", "副歌进入处的重击"], ["обратное нарастание", "reverse swell", "反向渐强"], ["колокольчики", "bells", "铃音"], ["шорох", "rustle", "沙沙声"], ["т", "bars", "小节"], ["т.", "bars", "小节"], ["тональность выше на", "key higher by", "调性升高"], ["ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».", "The AI played nothing: all layers are banned in “AI control”.", "AI 没有演奏任何内容：所有声部都在“AI 控制”中被禁止了。"], ["мелодия одна", "melody alone", "仅旋律"], ["тихий пад", "quiet pad", "轻柔的铺底音色"], ["бас-рифф", "bass riff", "低音反复乐句"], ["ритм с первого такта", "rhythm from the first bar", "第一小节起就有节奏"], ["сразу припев", "chorus right away", "直接进入副歌"], ["арпеджио", "arpeggio", "琶音"], ["вступление после паузы", "intro after a pause", "停顿后的前奏"], ["Чувства → параметры: энергия", "Feelings → parameters: energy", "情感 → 参数：能量"], ["напряжение", "tension", "紧张度"], ["яркость", "brightness", "明亮度"], ["Придумал", "I came up with", "我设定了"], ["мелодия на пентатонике", "melody on the pentatonic scale", "旋律采用五声音阶"], ["свинг", "swing", "摇摆"], ["Лад выбран по близости к настроению, а не из списка.", "The mode was chosen by closeness to the mood, not from a list.", "调式是按与情绪的接近程度选择的，而不是从列表中选的。"], ["Форма «", "Form “", "曲式“"], ["электронная: нарастание и дроп", "electronic: build-up and drop", "电子式：渐强与 Drop"], ["сквозная", "through-composed", "通谱式"], ["двухчастная", "two-part", "二部曲式"], ["куплет-припев", "verse-chorus", "主歌-副歌"], ["тактов", "bars", "小节"], ["Гармония: перебрал", "Harmony: I tried", "和声：我尝试了"], ["вариантов оборотов, оставил лучшие по функциям, каденциям и новизне (оценка до", "chord progressions and kept the best by function, cadences and novelty (score up to", "种和弦进行，并按功能、终止式和新颖度保留最佳（评分最高"], ["вариантов мелодии прошли отбор и мутации (в среднем +", "melody variants went through selection and mutations (on average +", "个旋律方案经过筛选与变异（平均 +"], ["к оценке). Похожесть начала на ваши прошлые треки", "to the score). Similarity of the opening to your earlier tracks", "评分）。开头与你以前曲目的相似度"], ["Мелодия:", "Melody:", "旋律："], ["Начало", "Opening", "开头"], ["Ударные", "Drums", "鼓"], ["четыре четверти", "four on the floor", "四四拍"], ["рок-бит", "rock beat", "摇滚节拍"], ["половинный бит", "half-time beat", "半拍节奏"], ["ломаный ритм", "broken rhythm", "破碎节奏"], ["свинг на райде", "swing on the ride", "叮叮镲摇摆"], ["лёгкий ритм", "light rhythm", "轻快节奏"], ["бас и аккомпанемент — свои в каждой части", "bass and accompaniment are unique in every part", "低音和伴奏在每个部分都不同"], ["Концовка с замедлением.", "Ending with a slow-down.", "渐慢结尾。"], ["Концовка резкой точкой.", "Ending with an abrupt stop.", "急停结尾。"], ["Нажмите «Играть». Следующий трек будет другим.", "Press “Play”. The next track will be different.", "请点击“播放”。下一首会不一样。"], ["Применяю оформление…", "Applying the look…", "正在应用外观……"], ["Подождите…", "Please wait…", "请稍候…"], ["Гармония", "Harmony", "和声"]];
 I18N_X.forEach(r => I18N.push(r));
+[['Новые атмосферные инструменты','New atmospheric instruments','全新氛围音色'],
+ ['Новые атмосферные инструменты для ИИ','New atmospheric instruments for AI','AI 使用全新氛围音色'],
+ ['Выключено — ИИ не берёт их сам. Играть и писать ими ноты вы можете всегда.','Off: the AI will not pick them itself. You can always play and write with them.','关闭后 AI 不会自动选用。你仍可随时演奏和编写音符。'],
+ ['Слои, где ИИ может использовать новые инструменты:','Layers where the AI may use the new instruments:','AI 可以在这些声部使用新音色：'],
+ ['Назначенные вручную инструменты ИИ использует всегда, даже если переключатель выключен.','Manually assigned instruments are always used by the AI, even when the switch is off.','手动指定的音色 AI 始终会使用，即使开关已关闭。'],
+ ['Настроить каждый инструмент','Set up each instrument','逐个设置音色'],['Разрешить ИИ','Allow AI','允许 AI'],['Запретить ИИ','Forbid AI','禁止 AI'],['Выбрать вручную для слоя…','Assign to a layer…','手动指定声部…'],['Выбрать вручную','Choose manually','手动选择'],
+ ['Вручную: ','Manual: ','手动：'],['Прослушать','Preview','试听'],['Атмосфера','Atmosphere','氛围'],['Атмосферный слой','Atmosphere layer','氛围层'],['Новые тембры: ','New timbres: ','新音色：'],['атмосфера','atmosphere','氛围']
+].forEach(r => I18N.push(r));
+[['ИИ и новые тембры','AI and new timbres','AI 与新音色'],
+ ['Часть записей не загрузилась — для них пока играет синтез. Проверьте интернет.','Some recordings did not load; synthesis plays for them. Check your connection.','部分录音未能加载，暂用合成音色。请检查网络。'],
+ ['Загружаю звуки инструментов…','Loading instrument sounds…','正在加载乐器音色…'],
+ ['Записи инструментов: рояль — Salamander Grand Piano (Alexander Holm); остальные — FluidR3_GM (Frank Wen), конвертация gleitz/midi-js-soundfonts. Лицензия CC BY 3.0. Записи сокращены и выровнены по громкости.','Instrument recordings: grand piano from Salamander Grand Piano (Alexander Holm); others from FluidR3_GM (Frank Wen), converted by gleitz/midi-js-soundfonts. CC BY 3.0 license. Recordings are trimmed and loudness-matched.','乐器录音：三角钢琴来自 Salamander Grand Piano（Alexander Holm）；其他来自 FluidR3_GM（Frank Wen），由 gleitz/midi-js-soundfonts 转换。CC BY 3.0 许可。录音经过裁剪和响度调整。']
+].forEach(r => I18N.push(r));
 const I18N_MAP = new Map(); I18N.forEach(r => { if (!I18N_MAP.has(r[0])) I18N_MAP.set(r[0], r); });
 const I18N_RULES = [
     [/^Готово: «(.+)», (\d+) BPM\. Нажмите «Играть»\.$/, ['Done: "$1", $2 BPM. Press "Play".', '完成：“$1”，$2 BPM。请点击“播放”。']],
@@ -1560,6 +1595,8 @@ let currentInstrument = 'piano';
 ====================================================== */
 let userSelectedInstruments = { bass:null, harmony:null, melody:null, decoration:null, drums:null };
 let globalInstrumentPreference = null;
+const LAYER_SEL_KEY = 'asoa_layerinst';
+function saveLayerSel() { try { localStorage.setItem(LAYER_SEL_KEY, JSON.stringify(userSelectedInstruments)); } catch (_) {} }
 let currentOctave = 0;
 let currentVolume = 0.7;
 let currentEcho = 'none';
@@ -2337,6 +2374,918 @@ function addPreset(category, name, id, overrides) {
    плюс 6 "легаси" (piano/realpiano/bell/trumpet/violin/drum) = 120 */
 
 /* ======================================================
+   АТМОСФЕРНЫЕ ТЕМБРЫ — девять самостоятельных синтезированных моделей.
+   Сэмплы и SoundFont не используются: всё считается на лету.
+   • Затухающие звуки (колокольчик, клавиши, щипок, глина) считаются
+     модальным синтезом в AudioBuffer: 3 слоя силы удара, кэш по ноте.
+   • Тянущиеся звуки (флейта, синт, пэд, текстура, бас) строятся из
+     осцилляторов, фильтров и шума прямо в графе Web Audio.
+   Один и тот же код работает вживую и при экспорте.
+====================================================== */
+const ATMO_INSTRUMENTS = [
+    /* id, название, категория, роли ИИ, настроения, уровень, посыл в реверб, длительность прослушивания */
+    { id:'moon_chime',     name:'Moon Chime',     cat:'keys',   roles:['decoration','melody'],            moods:['mysterious','calm','lullaby','nostalgic','scary'],          gain:1.0, air:0.30, preview:0.9 },
+    { id:'felt_keys',      name:'Felt Keys',      cat:'keys',   roles:['harmony','melody'],               moods:['calm','sad','nostalgic','romantic','lullaby','jazz'],       gain:1.0, air:0.14, preview:0.8 },
+    { id:'breath_flute',   name:'Breath Flute',   cat:'brass',  roles:['melody'],                         moods:['calm','sad','mysterious','romantic','folk','nostalgic'],    gain:1.0, air:0.24, preview:1.1 },
+    { id:'rosewood_pluck', name:'Rosewood Pluck', cat:'guitar', roles:['melody','harmony','decoration'],  moods:['folk','calm','happy','nostalgic','lullaby','romantic'],     gain:1.0, air:0.12, preview:0.8 },
+    { id:'amber_synth',    name:'Amber Synth',    cat:'synth',  roles:['melody','harmony'],               moods:['nostalgic','happy','romantic','mysterious','jazz'],         gain:1.0, air:0.16, preview:0.9 },
+    { id:'dawn_pad',       name:'Dawn Pad',       cat:'pad',    roles:['atmo','harmony'],                 moods:['calm','sad','epic','romantic','nostalgic','lullaby'],       gain:1.0, air:0.30, preview:1.8 },
+    { id:'ghost_glass',    name:'Ghost Glass',    cat:'pad',    roles:['atmo'],                           moods:['mysterious','scary','calm','sad'],                          gain:1.0, air:0.50, preview:1.8 },
+    { id:'velvet_bass',    name:'Velvet Bass',    cat:'synth',  roles:['bass'],                           moods:['calm','sad','nostalgic','mysterious','romantic','lullaby','jazz','happy','folk','scary'], gain:1.0, air:0.03, preview:0.8 },
+    { id:'clay_drops',     name:'Clay Drops',     cat:'drums',  roles:['decoration'],                     moods:['calm','mysterious','folk','lullaby','happy','nostalgic'],   gain:1.0, air:0.22, preview:0.5 }
+];
+const ATMO = {};
+ATMO_INSTRUMENTS.forEach(a => { ATMO[a.id] = a; addPreset(a.cat, a.name, a.id, { atmo: true }); });
+const isAtmo = id => !!ATMO[id];
+
+/* ---------- общие помощники ---------- */
+function atmoRng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const atmoClamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/* ---------- модальный синтез (затухающие звуки) ---------- */
+/* Одна «мода»: затухающая синусоида, считается дешёвой рекурсией.
+   tau — время затухания в e раз; at — задержка вступления. */
+function atmoMode(d, sr, f, amp, tau, phase, at, attack) {
+    if (f >= sr * 0.45 || amp < 0.0004) return;
+    const start = Math.floor((at || 0) * sr), n = Math.min(d.length - start, Math.floor(tau * 7 * sr));
+    const w = 2 * Math.PI * f / sr, r = Math.exp(-1 / (tau * sr)), c = 2 * r * Math.cos(w), r2 = r * r;
+    const p = phase || 0, na = Math.max(1, Math.floor((attack || 0.002) * sr));
+    let y0 = Math.sin(p) * amp, y1 = Math.sin(w + p) * amp * r;      // y[n] = r^n · sin(wn + p)
+    for (let i = 0; i < n; i++) {
+        d[start + i] += i < na ? y0 * (i / na) : y0;
+        const y = c * y1 - r2 * y0; y0 = y1; y1 = y;
+    }
+}
+/* Короткий окрашенный шум: удар молоточка, ноготь, войлок. */
+function atmoThump(d, sr, rnd, dur, cutoff, amp, at) {
+    const start = Math.floor((at || 0) * sr), n = Math.min(d.length - start, Math.floor(dur * sr));
+    const k = 1 - Math.exp(-2 * Math.PI * cutoff / sr);
+    let a = 0, b = 0;
+    for (let i = 0; i < n; i++) {
+        a += k * ((rnd() * 2 - 1) - a); b += k * (a - b);
+        const x = i / n;
+        d[start + i] += b * amp * Math.sin(Math.PI * Math.min(1, x * 6) / 2) * (1 - x) * (1 - x) * 3;
+    }
+}
+
+const ATMO_MODELS = {
+    /* Мягкий металлический колокольчик: негармонические обертоны парами
+       с лёгкими биениями, тихий «гул» октавой ниже, войлочная колотушка. */
+    moon_chime: { len: f => atmoClamp(4.4 - f / 700, 2.4, 4.2), release: 1.4, render(d, sr, f, v, rnd) {
+        const T = atmoClamp(1.9 * Math.pow(440 / f, 0.35), 0.7, 2.8), hard = [0.35, 0.65, 1][v];
+        atmoMode(d, sr, f * 0.5, 0.10, T * 1.3, 0, 0, 0.03);
+        atmoMode(d, sr, f, 0.52, T, 0, 0, 0.004);
+        atmoMode(d, sr, f * 1.0042, 0.36, T * 0.9, 1.1, 0, 0.004);
+        [[2.318, 0.24, 0.62], [2.332, 0.16, 0.55], [3.914, 0.17, 0.34], [5.431, 0.10, 0.24], [7.21, 0.05, 0.13]].forEach(([r, a, t], i) =>
+            atmoMode(d, sr, f * r, a * (i < 2 ? 0.5 + hard * 0.6 : hard * hard + 0.08), T * t, rnd() * 6.28, i * 0.004, 0.006));
+        atmoThump(d, sr, rnd, 0.018, 2600, 0.12 * hard);
+    } },
+    /* Приглушённые клавиши с войлоком: тёмный спектр, двойные струны,
+       двухступенчатое затухание, слышен мягкий стук механики. */
+    felt_keys: { len: f => atmoClamp(4.6 - f / 330, 2.2, 4.4), release: 0.45, render(d, sr, f, v, rnd) {
+        const T = atmoClamp(1.5 * Math.pow(262 / f, 0.5), 0.45, 2.6), roll = [2.6, 2.05, 1.6][v];
+        for (let h = 1; h <= 9; h++) {
+            const fh = f * h * Math.sqrt(1 + 0.0004 * h * h);
+            const a = Math.pow(h, -roll) * (h === 2 ? 1.25 : 1) * (h === 7 ? 0.4 : 1) / (1 + Math.pow(fh / (1300 + v * 700), 2));
+            const t = T / (1 + (h - 1) * 0.55);
+            atmoMode(d, sr, fh * 0.9991, a * 0.42, t * 0.22, 0, 0, 0.009 - v * 0.002);   // быстрый спад после удара
+            atmoMode(d, sr, fh * 0.9991, a * 0.30, t * 1.25, 0, 0, 0.012);               // долгий «пол»
+            atmoMode(d, sr, fh * 1.0016, a * 0.28, t, 0.6, 0, 0.012);
+        }
+        atmoThump(d, sr, rnd, 0.07, 320, 0.55 + v * 0.18);
+        atmoThump(d, sr, rnd, 0.025, 1500, 0.05 + v * 0.05, 0.002);
+    } },
+    /* Деревянный щипок: гармоники струны с точкой щипка, быстрое гашение
+       верхов, резонансы пустотелого корпуса и сухой щелчок. */
+    rosewood_pluck: { len: f => atmoClamp(2.6 - f / 600, 1.2, 2.4), release: 0.25, render(d, sr, f, v, rnd) {
+        const T = atmoClamp(0.62 * Math.pow(262 / f, 0.55), 0.18, 1.1), pos = [0.31, 0.23, 0.17][v];
+        const body = x => 1 + 1.9 * Math.exp(-Math.pow((x - 215) / 55, 2)) + 1.3 * Math.exp(-Math.pow((x - 640) / 110, 2)) + 0.7 * Math.exp(-Math.pow((x - 2250) / 300, 2));
+        for (let h = 1; h <= 18; h++) {
+            const fh = f * h * (1 + 0.00025 * h * h);
+            const a = Math.sin(Math.PI * h * pos) / Math.pow(h, 1.55 - v * 0.15) * body(fh) * 0.4;
+            atmoMode(d, sr, fh, a, T / (1 + Math.pow(h - 1, 1.35) * 0.42), 0, 0, 0.0012);
+        }
+        atmoMode(d, sr, 196, 0.17, 0.055, 0, 0, 0.001);                    // корпус
+        atmoMode(d, sr, 437, 0.09, 0.040, 0, 0, 0.001);
+        atmoMode(d, sr, f * 4.07, 0.12 * (v + 1) / 3, 0.028, 0, 0, 0.001); // «деревянная» планка
+        atmoThump(d, sr, rnd, 0.012, 3800, 0.18 + v * 0.1);
+    } },
+    /* Глиняные капли: мода с коротким скольжением высоты вверх, как капля
+       в кувшине, плюс сухой стук по глине. */
+    clay_drops: { len: () => 0.9, release: 0.3, render(d, sr, f, v, rnd) {
+        const n = d.length, tau = atmoClamp(0.16 * Math.pow(262 / f, 0.3), 0.07, 0.24);
+        let ph = 0;
+        for (let i = 0; i < n; i++) {
+            const t = i / sr, fi = f * (1.0 - 0.34 * Math.exp(-t / 0.022));
+            ph += 2 * Math.PI * fi / sr;
+            d[i] += 0.8 * Math.sin(ph + 0.25 * v * Math.sin(ph * 1.5) * Math.exp(-t / 0.03)) * Math.exp(-t / tau) * Math.min(1, t / 0.0015);
+        }
+        atmoMode(d, sr, f * 2.71, 0.17 + v * 0.08, tau * 0.24, 0, 0, 0.001);
+        atmoMode(d, sr, f * 5.18, 0.05 + v * 0.05, tau * 0.12, 0, 0, 0.001);
+        atmoThump(d, sr, rnd, 0.009, 4200, 0.22 + v * 0.1);
+        atmoMode(d, sr, f * 1.5, 0.08, 0.05, 0, 0.085, 0.002);              // маленький отзвук-«всплеск»
+    } }
+};
+
+const ATMO_CACHE = new Map();          // нота+слой силы → AudioBuffer
+let atmoCacheSamples = 0;
+function atmoBuffer(ctx, id, freq, vel) {
+    const layer = vel < 0.42 ? 0 : vel < 0.78 ? 1 : 2, sr = ctx.sampleRate;
+    const key = id + '|' + freq.toFixed(1) + '|' + layer + '|' + sr;
+    const hit = ATMO_CACHE.get(key);
+    if (hit) { ATMO_CACHE.delete(key); ATMO_CACHE.set(key, hit); return hit; }
+    const m = ATMO_MODELS[id], len = Math.floor(m.len(freq) * sr);
+    const buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    m.render(d, sr, freq, layer, atmoRng(Math.round(freq * 10) * 31 + layer));
+    let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
+    const g = peak > 0 ? 1 / peak : 1, fade = Math.floor(0.05 * sr);
+    for (let i = 0; i < len; i++) d[i] *= i > len - fade ? g * (len - i) / fade : g;
+    ATMO_CACHE.set(key, buf); atmoRemember(len);
+    return buf;
+}
+function atmoRemember(samples) {
+    atmoCacheSamples += samples;
+    while (atmoCacheSamples > 8e6 && ATMO_CACHE.size > 1) {              // ≈32 МБ — предел для телефонов
+        const [k, old] = ATMO_CACHE.entries().next().value; ATMO_CACHE.delete(k); atmoCacheSamples -= old.length * old.numberOfChannels;
+    }
+}
+
+/* ---------- тянущиеся звуки: узлы Web Audio ---------- */
+/* Бесшовные стереопетли: все частоты кратны 1/длине, поэтому стык не слышен. */
+const ATMO_LOOP_SEC = 4;
+const ATMO_SINE = Float32Array.from({ length: 4096 }, (_, i) => Math.sin(2 * Math.PI * i / 4096));
+let ATMO_DAWN_TABLE = null;
+function atmoLoop(ctx, id, freq) {
+    const sr = id === 'ghost_glass' ? ctx.sampleRate / 2 : ctx.sampleRate;        // у «стекла» нет высоких частот — считаем вдвое дешевле
+    const key = id + '|' + freq.toFixed(1) + '|loop|' + sr;
+    const hit = ATMO_CACHE.get(key);
+    if (hit) { ATMO_CACHE.delete(key); ATMO_CACHE.set(key, hit); return hit; }
+    const len = ATMO_LOOP_SEC * sr, buf = ctx.createBuffer(2, len, sr), ch = [buf.getChannelData(0), buf.getChannelData(1)];
+    const rnd = atmoRng(Math.round(freq * 10) + 5), q = hz => Math.max(1, Math.round(hz * ATMO_LOOP_SEC)) / ATMO_LOOP_SEC;
+    const add = (d, table, hz, amp, phase, amHz, amDepth, amPhase) => {
+        if (hz >= sr * 0.45) return;
+        const step = q(hz) * 4096 / sr, amStep = (amHz || 0) * 4096 / sr;
+        let p = phase * 4096, a = (amPhase || 0) * 4096;
+        for (let i = 0; i < len; i++) {
+            d[i] += table[p & 4095] * (amHz ? amp * (1 - amDepth + amDepth * ATMO_SINE[a & 4095]) : amp);
+            p += step; a += amStep;
+        }
+    };
+    if (id === 'dawn_pad') {
+        if (!ATMO_DAWN_TABLE) {
+            const h = [1, 0.12, 0.42, 0.06, 0.2, 0.03, 0.11, 0.02, 0.06, 0.01, 0.03];
+            ATMO_DAWN_TABLE = Float32Array.from({ length: 4096 }, (_, i) => h.reduce((s, a, k) => s + a * Math.sin(2 * Math.PI * (k + 1) * i / 4096), 0) / 1.5);
+        }
+        [[-11, 0], [4, 0], [-3, 1], [12, 1]].forEach(([cents, side], i) => {
+            const hz = freq * Math.pow(2, cents / 1200), ph = rnd();
+            add(ch[side], ATMO_DAWN_TABLE, hz, 0.3, ph, q(0.25 + i * 0.25), 0.18, rnd());
+            add(ch[1 - side], ATMO_DAWN_TABLE, hz, 0.07, ph);
+        });
+    } else {
+        /* три узкие полосы «ветра»: пучки близких синусов со случайными фазами */
+        [[2.0, 0.006, 0.16, 0], [3.011, 0.0045, 0.11, 1], [4.97, 0.0035, 0.08, 2]].forEach(([r, width, level, i]) => {
+            for (let k = 0; k < 8; k++) {
+                const side = i === 2 ? k & 1 : i, hz = freq * r * (1 + (rnd() - 0.5) * 2 * width), ph = rnd(), am = 0.25 * (i + 1) + 0.5;
+                add(ch[side], ATMO_SINE, hz, level * 0.35, ph, am, 0.4, i / 3);
+                add(ch[1 - side], ATMO_SINE, hz, level * 0.09, ph, am, 0.4, i / 3);
+            }
+        });
+        for (let side = 0; side < 2; side++) {                    // голос с вибрато
+            const d = ch[side], w = 2 * Math.PI * q(freq) / sr, wv = 2 * Math.PI * 0.75 / sr, depth = freq * 0.011 / 0.75;
+            for (let i = 0; i < len; i++) {
+                const ph = w * i + depth * Math.sin(wv * i + side * 0.6);
+                const x = (ph * 651.8986) | 0;                      // 4096 / 2π
+                d[i] += 0.15 * ATMO_SINE[x & 4095] + 0.05 * ATMO_SINE[(2 * x) & 4095];
+            }
+        }
+    }
+    ATMO_CACHE.set(key, buf); atmoRemember(len * 2);
+    return buf;
+}
+const atmoCtxStore = new WeakMap();
+function atmoStore(ctx) { let s = atmoCtxStore.get(ctx); if (!s) atmoCtxStore.set(ctx, s = { waves: {} }); return s; }
+function atmoWave(ctx, name, amps) {
+    const s = atmoStore(ctx);
+    if (!s.waves[name]) { const real = new Float32Array(amps.length + 1), imag = new Float32Array(amps.length + 1); amps.forEach((a, i) => imag[i + 1] = a); s.waves[name] = ctx.createPeriodicWave(real, imag); }
+    return s.waves[name];
+}
+function atmoNoise(ctx) {
+    const s = atmoStore(ctx);
+    if (!s.noise) { const r = atmoRng(7321), b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; s.noise = b; }
+    return s.noise;
+}
+function atmoKit(ctx, startAt, stopAt, sources) {
+    const kit = {
+        gain(v, to) { const g = ctx.createGain(); g.gain.value = v; if (to) g.connect(to); return g; },
+        filter(type, freq, q, to) { const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = Math.min(freq, ctx.sampleRate * 0.45); f.Q.value = q; if (to) f.connect(to); return f; },
+        pan(v, to) { if (!ctx.createStereoPanner) return to; const p = ctx.createStereoPanner(); p.pan.value = v; p.connect(to); return p; },
+        osc(wave, freq, to, detune, end) {
+            const o = ctx.createOscillator();
+            if (typeof wave === 'string') o.type = wave; else o.setPeriodicWave(wave);
+            o.frequency.value = freq; o.detune.value = detune || 0; if (to) o.connect(to);
+            o.start(startAt); o.stop(end || stopAt); sources.push(o); return o;
+        },
+        loop(buffer, to) {
+            const n = ctx.createBufferSource(); n.buffer = buffer; n.loop = true; n.connect(to);
+            n.start(startAt); n.stop(stopAt); sources.push(n); return n;
+        },
+        noise(to, offset, end) {
+            const n = ctx.createBufferSource(); n.buffer = atmoNoise(ctx); n.loop = true; n.connect(to);
+            n.start(startAt, offset % 1.9); n.stop(end || stopAt); sources.push(n); return n;
+        }
+    };
+    return kit;
+}
+/* Огибающая: атака → спад к уровню удержания → отпускание после конца ноты. */
+function atmoEnv(param, t, dur, peak, a, d, s, rel) {
+    const att = Math.min(a, Math.max(0.012, dur * 0.85)), end = t + Math.max(dur, att);
+    param.setValueAtTime(0, t);
+    param.linearRampToValueAtTime(peak, t + att);
+    if (end > t + att + 0.01) param.setTargetAtTime(peak * s, t + att, d / 3);
+    param.setTargetAtTime(0, end, rel / 4.5);
+    return end;
+}
+
+const ATMO_VOICES = {
+    /* Воздушная флейта: почти чистый тон + шум дыхания, настроенный на
+       гармоники, «чиф» на атаке, вибрато вступает не сразу. */
+    breath_flute: { release: 0.32, build(ctx, k, f, t, dur, vel, out) {
+        const amp = k.gain(0, out), lp = k.filter('lowpass', f * 3, 0.5, amp);
+        atmoEnv(amp.gain, t, dur, 0.62, 0.13 - vel * 0.07, 0.5, 0.82, 0.32);
+        lp.frequency.setValueAtTime(Math.min(9000, f * 1.6), t);
+        lp.frequency.linearRampToValueAtTime(Math.min(11000, f * (2.4 + vel * 5)), t + 0.22);
+        const tone = k.osc(atmoWave(ctx, 'flute', [1, 0.10 + vel * 0.22, 0.03 + vel * 0.09, 0.012, 0.006]), f, lp);
+        tone.detune.setValueAtTime(-38, t); tone.detune.setTargetAtTime(0, t, 0.04);
+        const vib = k.gain(0), lfo = k.osc('sine', 4.7, vib);
+        vib.gain.setValueAtTime(0, t + 0.22); vib.gain.linearRampToValueAtTime(9 + vel * 11, t + 0.75);
+        vib.connect(tone.detune);
+        const trem = k.gain(0); lfo.connect(trem); trem.gain.setValueAtTime(0, t + 0.22); trem.gain.linearRampToValueAtTime(0.05, t + 0.75); trem.connect(amp.gain);
+        const b1 = k.filter('bandpass', f, 22, k.gain(2.1, amp)), b2 = k.filter('bandpass', f * 2, 14, k.gain(1.3, amp)), air = k.filter('bandpass', atmoClamp(f * 7, 2200, 7000), 0.8, k.gain(0.075 + (1 - vel) * 0.04, amp));
+        const breath = k.gain(1); breath.connect(b1); breath.connect(b2); breath.connect(air); k.noise(breath, f / 311);
+        const chiff = k.gain(0, out), cb = k.filter('bandpass', atmoClamp(f * 3, 700, 5000), 3, chiff);
+        chiff.gain.setValueAtTime(0, t); chiff.gain.linearRampToValueAtTime(0.25 + vel * 0.5, t + 0.018); chiff.gain.setTargetAtTime(0, t + 0.02, 0.028);
+        k.noise(cb, f / 97, t + 0.3);
+    } },
+    /* Аналоговый синт: две расстроенные волны, медленный «дрейф» высоты,
+       резонансный фильтр 24 дБ с огибающей. */
+    amber_synth: { release: 0.42, build(ctx, k, f, t, dur, vel, out) {
+        const amp = k.gain(0, out), f2 = k.filter('lowpass', f * 3, 0.6, amp), f1 = k.filter('lowpass', f * 3, 4.5, f2);
+        atmoEnv(amp.gain, t, dur, 0.5, 0.022, 0.55, 0.68, 0.42);
+        const top = Math.min(10000, f * (3.2 + vel * 6.5)), low = Math.min(5200, f * 2.1 + 180);
+        [f1, f2].forEach(x => { x.frequency.setValueAtTime(low, t); x.frequency.linearRampToValueAtTime(top, t + 0.035); x.frequency.setTargetAtTime(low, t + 0.04, 0.2); });
+        const saw = atmoWave(ctx, 'softsaw', Array.from({ length: 24 }, (_, i) => 1 / (i + 1)));
+        const pulse = atmoWave(ctx, 'pulse30', Array.from({ length: 24 }, (_, i) => Math.sin(Math.PI * (i + 1) * 0.3) / (i + 1)));
+        const a = k.osc(saw, f, k.gain(0.5, f1), -7), b = k.osc(pulse, f, k.gain(0.55, f1), 8);
+        k.osc('triangle', f / 2, k.gain(0.18, f2));
+        const d1 = k.gain(5), d2 = k.gain(7); k.osc('sine', 0.63, d1); k.osc('sine', 0.41, d2); d1.connect(a.detune); d2.connect(b.detune);
+        [a, b].forEach(o => { o.frequency.setValueAtTime(f * 0.985, t); o.frequency.setTargetAtTime(f, t, 0.025); });
+    } },
+    /* Пэд «рассвет»: мягкий хор из расстроенных голосов по краям стерео,
+       фильтр медленно раскрывается, позже проступает квинта сверху. */
+    dawn_pad: { release: 2.0, build(ctx, k, f, t, dur, vel, out) {
+        const amp = k.gain(0, out), lp = k.filter('lowpass', f * 2, 0.9, amp);
+        atmoEnv(amp.gain, t, dur, 0.34, 0.75, 1.2, 0.9, 2.0);
+        lp.frequency.setValueAtTime(Math.min(3000, f * 1.5 + 120), t);
+        lp.frequency.linearRampToValueAtTime(Math.min(7000, f * (4 + vel * 4)), t + 2.6);
+        k.loop(atmoLoop(ctx, 'dawn_pad', f), lp);
+        const sh = k.gain(0, amp); sh.gain.setValueAtTime(0, t + 0.5); sh.gain.linearRampToValueAtTime(0.11, t + 2.4);
+        k.osc('sine', f * 3, k.pan(-0.4, sh), 6); k.osc('sine', f * 4, k.pan(0.4, sh), -5);
+    } },
+    /* Призрачное стекло: поющий «ветер» на негармонических частотах и
+       далёкий голос с плавающей высотой. */
+    ghost_glass: { release: 2.1, build(ctx, k, f, t, dur, vel, out) {
+        const amp = k.gain(0, out), lp = k.filter('lowpass', Math.min(14000, f * (4 + vel * 5) + 900), 0.5, amp);
+        atmoEnv(amp.gain, t, dur, 0.5, 0.6, 1.5, 0.85, 2.1);
+        const src = k.loop(atmoLoop(ctx, 'ghost_glass', f), lp);
+        src.playbackRate.setValueAtTime(0.985, t); src.playbackRate.setTargetAtTime(1, t, 0.35);   // «выплывает» в высоту
+    } },
+    /* Бархатный бас: круглая основа, чуть гармоник чтобы читался на
+       телефоне, мягкое «приземление» высоты, без перегруза. */
+    velvet_bass: { release: 0.22, build(ctx, k, f, t, dur, vel, out) {
+        const amp = k.gain(0, out), lp = k.filter('lowpass', f * 4, 0.7, amp);
+        atmoEnv(amp.gain, t, dur, 0.8, 0.028, 0.9, 0.62, 0.22);
+        lp.frequency.setValueAtTime(Math.min(2200, f * (4 + vel * 6)), t);
+        lp.frequency.setTargetAtTime(Math.max(150, f * 2.2), t + 0.02, 0.18);
+        const o = k.osc(atmoWave(ctx, 'velvet', [1, 0.36 + vel * 0.2, 0.12 + vel * 0.12, 0.05, 0.025]), f, lp);
+        o.frequency.setValueAtTime(f * 1.045, t); o.frequency.setTargetAtTime(f, t, 0.028);
+        k.osc('sine', f, k.gain(0.35, amp), 3);
+    } }
+};
+
+/* Общий «воздух» — стереореверб только для новых тембров: старые звучат как раньше. */
+function atmoAirInput(ctx, bus) {
+    if (bus.air) return bus.air;
+    const st = atmoStore(ctx);
+    if (!st.ir) {
+        const len = Math.floor(ctx.sampleRate * 1.8), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+            const d = ir.getChannelData(ch), r = atmoRng(991 + ch); let lp = 0;
+            for (let i = 0; i < len; i++) { const x = i / len; lp += (0.55 - 0.45 * x) * ((r() * 2 - 1) - lp); d[i] = i < ctx.sampleRate * 0.018 ? 0 : lp * Math.pow(1 - x, 2.6); }
+        }
+        st.ir = ir;
+    }
+    const input = ctx.createGain(), conv = ctx.createConvolver(), wet = ctx.createGain();
+    conv.buffer = st.ir; wet.gain.value = 0.8;
+    input.connect(conv); conv.connect(wet); wet.connect(bus.master || bus.dry);
+    return (bus.air = input);
+}
+
+/* Общий уровень каждого тембра — подобран по замерам, чтобы стоять вровень со старыми. */
+const ATMO_LEVEL = { moon_chime:0.2, felt_keys:0.25, breath_flute:0.2, rosewood_pluck:0.3, amber_synth:0.34, dawn_pad:0.54, ghost_glass:0.5, velvet_bass:0.22, clay_drops:0.27 };
+
+function buildAtmoNodes(ctx, id, freq, startAt, durSec, vol, velocity, output, sources) {
+    const vel = atmoClamp((velocity === undefined ? 0.85 : velocity) / 1.2, 0.05, 1);
+    const level = ctx.createGain(); level.gain.value = vol * (ATMO_LEVEL[id] || 0.2); level.connect(output);
+    const m = ATMO_MODELS[id];
+    if (m) {
+        const buf = atmoBuffer(ctx, id, freq, vel), src = ctx.createBufferSource(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+        src.buffer = buf; lp.type = 'lowpass'; lp.Q.value = 0.5;
+        lp.frequency.value = Math.min(ctx.sampleRate * 0.45, 1800 + freq * 3 + vel * vel * 11000);   // тише удар — темнее тон
+        const end = startAt + Math.max(0.05, durSec), rel = m.release;
+        g.gain.setValueAtTime(1, startAt); g.gain.setTargetAtTime(0, end, rel / 4);                  // демпфер после конца ноты
+        src.connect(lp); lp.connect(g); g.connect(level);
+        src.start(startAt); src.stop(Math.min(startAt + buf.duration, end + rel * 2));
+        sources.push(src);
+        return;
+    }
+    const v = ATMO_VOICES[id], end = startAt + Math.max(durSec, 0.05) + v.release * 1.9;
+    v.build(ctx, atmoKit(ctx, startAt, end, sources), freq, startAt, durSec, vel, level, end);
+}
+
+/* ======================================================
+   РЕАЛИСТИЧНЫЙ ЗВУК
+   • Акустические инструменты — записи из FluidR3_GM (Frank Wen),
+     CC BY 3.0, в mp3-конвертации gleitz/midi-js-soundfonts.
+     Подгружаются по сети по мере надобности; без сети играет синтез.
+   • Барабаны — собственные модели (моды мембран и тарелок + шум).
+   • Рояль — Salamander Grand Piano (Alexander Holm), CC BY 3.0.
+   • Всё включено всегда, настраивать ничего не нужно.
+====================================================== */
+const REAL_BASE = 'https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/';
+
+/* тип: k — удар/щипок с демпфером, r — долго звенит, s — тянется (петля) */
+const REAL_MAP = {};
+(`bright_piano bright_acoustic_piano k|warm_grand acoustic_grand_piano k|realpiano acoustic_grand_piano k|honky_tonk_piano honkytonk_piano k|electric_piano_1 electric_piano_1 k|electric_piano_2 electric_piano_2 k|harpsichord harpsichord k|clavinet clavinet k|celesta celesta r|music_box music_box r|` +
+ `church_organ church_organ s|drawbar_organ drawbar_organ s|rock_organ rock_organ s|reed_organ reed_organ s|accordion accordion s|` +
+ `acoustic_guitar acoustic_guitar_steel k|12_string_guitar acoustic_guitar_steel k|piano acoustic_guitar_steel k|nylon_guitar acoustic_guitar_nylon k|electric_clean electric_guitar_clean k|electric_muted electric_guitar_muted k|distortion_guitar distortion_guitar s|banjo banjo k|` +
+ `violin violin s|solo_violin_2 fiddle s|viola viola s|cello cello s|double_bass contrabass s|string_ensemble string_ensemble_1 s|tremolo_strings tremolo_strings s|pizzicato_strings pizzicato_strings k|harp orchestral_harp r|timpani timpani r|` +
+ `trumpet trumpet s|trombone trombone s|french_horn french_horn s|tuba tuba s|saxophone alto_sax s|clarinet clarinet s|oboe oboe s|flute flute s|piccolo piccolo s|pan_flute pan_flute s|english_horn english_horn s|` +
+ `bell tubular_bells r|sitar sitar r|koto koto k|kalimba kalimba r|steel_drum steel_drums r|marimba marimba r|xylophone xylophone r|vibraphone vibraphone r|bagpipe bagpipe s|choir_ahh choir_aahs s|choir_ohh voice_oohs s`
+).split('|').forEach(row => { const [id, gm, type] = row.split(' '); REAL_MAP[id] = { gm, type }; });
+/* родственные инструменты: та же запись, но своя подача (регистры, атака, вибрато, спектр) */
+const realVariant = (id, gm, type, extra) => { REAL_MAP[id] = { gm, type, ...extra }; };
+realVariant('pipe_organ', 'church_organ', 's', { layers: [[1, 0.85], [0.5, 0.45], [2, 0.2]], att: 0.09, rel: 0.75 });
+realVariant('harmonium', 'reed_organ', 's', { layers: [[1, 0.65, 0, -7, -0.3], [1, 0.65, 0.012, 8, 0.3]], att: 0.1, rel: 0.45, warm: 0.7 });
+realVariant('pump_organ', 'reed_organ', 's', { att: 0.07, rel: 0.35, warm: 0.38, trem: [5.2, 0.22] });
+realVariant('ukulele', 'acoustic_guitar_nylon', 'k', { decay: 0.5, low: 260 });
+realVariant('vocal_pad', 'voice_oohs', 's', { layers: [[1, 0.65, 0, -9, -0.6], [1, 0.65, 0.03, 9, 0.6]], att: 0.6, rel: 1.2, warm: 0.6 });
+realVariant('boy_choir', 'choir_aahs', 's', { low: 320, att: 0.18, rel: 0.55, vib: [5.3, 9, 0.35] });
+realVariant('angelic_choir', 'choir_aahs', 's', { layers: [[1, 0.7, 0, -6, -0.7], [1, 0.5, 0.02, 7, 0.7], [2, 0.28, 0.05, 3, 0]], att: 0.55, rel: 1.6 });
+realVariant('orchestra_swell', 'string_ensemble_1', 's', { layers: [[1, 0.75], [0.5, 0.5], [2, 0.18]], att: 1.1, rel: 0.9 });
+realVariant('duduk', 'clarinet', 's', { att: 0.09, rel: 0.35, warm: 0.28, vib: [4.7, 30, 0.3] });
+['realpiano', 'warm_grand', 'bright_piano', 'honky_tonk_piano'].forEach(id => { REAL_MAP[id].grand = true; });
+REAL_MAP.honky_tonk_piano.layers = [[1, 0.75, 0, -11, -0.25], [1, 0.75, 0.006, 13, 0.25]];
+const GRAND_BASE = 'https://tonejs.github.io/audio/salamander/';   // записи рояля через каждые полтора тона
+const GRAND_NAMES = { 0: 'C', 3: 'Ds', 6: 'Fs', 9: 'A' };
+const REAL_RELEASE = { k: 0.32, r: 1.3, s: 0.28 };
+
+const REAL_NAMES = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const realMidi = f => Math.max(21, Math.min(108, Math.round(69 + 12 * Math.log2(f / 440))));
+const realNoteName = m => REAL_NAMES[m % 12] + (Math.floor(m / 12) - 1);
+const realFiles = new Map();      // gm → Promise<{нота: base64}>
+const realNotes = new Map();      // gm|midi → {buf}
+const realPending = new Map();
+const realFailed = new Map();     // gm → время неудачи
+let realSamples = 0;
+
+function realStatus() {
+    const el = document.getElementById('realStatus'); if (!el) return;
+    el.textContent = [...realFailed.keys()].some(k => k !== 'grand') ? 'Часть записей не загрузилась — для них пока играет синтез. Проверьте интернет.'
+        : realPending.size ? 'Загружаю звуки инструментов…' : '';
+}
+async function realFetchText(gm) {
+    const url = REAL_BASE + gm + '-mp3.js';
+    let cache = null; try { cache = await caches.open('asoa-samples'); const hit = await cache.match(url); if (hit) return await hit.text(); } catch (_) {}
+    const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, timer = ac && setTimeout(() => ac.abort(), 20000);
+    try {
+        const res = await fetch(url, ac ? { signal: ac.signal } : {});
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (cache) { try { await cache.put(url, res.clone()); } catch (_) {} }
+        return await res.text();
+    } finally { if (timer) clearTimeout(timer); }
+}
+function realFile(gm) {
+    if (!realFiles.has(gm)) {
+        const p = realFetchText(gm).then(text => {
+            const out = {}, re = /"([A-G][b#]?-?\d)"\s*:\s*"data:audio\/[a-z0-9]+;base64,([A-Za-z0-9+\/=]+)"/g; let m;   // файл читаем как текст, не исполняем
+            while ((m = re.exec(text))) out[m[1]] = m[2];
+            if (!Object.keys(out).length) throw new Error('нет нот');
+            return out;
+        });
+        p.catch(() => realFiles.delete(gm));
+        realFiles.set(gm, p);
+    }
+    return realFiles.get(gm);
+}
+/* моно, выровненная громкость; для тянущихся — бесшовная петля с перекрёстным затуханием */
+function realPrepare(ctx, decoded, type) {
+    const sr = decoded.sampleRate, n = decoded.length, a = decoded.getChannelData(0), b = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : a;
+    const buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    let peak = 0, first = -1;
+    for (let i = 0; i < n; i++) { d[i] = (a[i] + b[i]) * 0.5; const v = Math.abs(d[i]); if (v > peak) peak = v; }
+    for (let i = 0; i < n; i++) if (Math.abs(d[i]) > peak * 0.02) { first = i; break; }
+    const from = Math.max(0, first), to = Math.min(n, from + Math.floor(sr * 0.5));
+    let sum = 0; for (let i = from; i < to; i++) sum += d[i] * d[i];
+    const rms = Math.sqrt(sum / Math.max(1, to - from)), g = peak > 0 ? Math.min(0.9 / peak, 0.16 / (rms || 1)) : 1;
+    for (let i = 0; i < n; i++) d[i] *= g;
+    const note = { buf, offset: Math.max(0, from - 64) / sr };
+    if (type === 's' && n > sr * 0.8) {
+        const ls = Math.floor(n * 0.35), le = Math.floor(n * 0.75), x = Math.floor(Math.min(n * 0.12, sr * 0.25));
+        for (let i = 0; i < x; i++) { const w = i / x, j = le - x + i; d[j] = d[j] * Math.cos(w * Math.PI / 2) + d[ls - x + i] * Math.sin(w * Math.PI / 2); }
+        note.loopStart = ls / sr; note.loopEnd = le / sr;
+    }
+    return note;
+}
+const realRecent = res => { const t = realFailed.get(res); return !!t && Date.now() - t < 30000; };
+/* какая запись нужна: рояль, а если он недоступен — запасной из FluidR3 */
+function realSlot(id, midi) {
+    const r = REAL_MAP[id];
+    if (r.grand && !realRecent('grand')) {
+        const root = atmoClamp(21 + Math.round((midi - 21) / 3) * 3, 21, 108);
+        return { key: 'grand|' + root, midi: root, res: 'grand', grand: true };
+    }
+    return { key: r.gm + '|' + r.type + '|' + midi, midi, res: r.gm, type: r.type };
+}
+function realBytes(b64) { const bin = atob(b64), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return bytes.buffer; }
+async function grandFetch(midi) {
+    const url = GRAND_BASE + GRAND_NAMES[midi % 12] + (Math.floor(midi / 12) - 1) + '.mp3';
+    let cache = null; try { cache = await caches.open('asoa-samples'); const hit = await cache.match(url); if (hit) return await hit.arrayBuffer(); } catch (_) {}
+    const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, timer = ac && setTimeout(() => ac.abort(), 15000);
+    try {
+        const res = await fetch(url, ac ? { signal: ac.signal } : {});
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (cache) { try { await cache.put(url, res.clone()); } catch (_) {} }
+        return await res.arrayBuffer();
+    } finally { if (timer) clearTimeout(timer); }
+}
+/* рояль: стерео сохраняется, хвост обрезан, чтобы не занимать память телефона */
+function grandPrepare(ctx, decoded) {
+    const sr = decoded.sampleRate, n = Math.min(decoded.length, Math.floor(sr * 7)), ch = Math.min(2, decoded.numberOfChannels);
+    const buf = ctx.createBuffer(ch, n, sr), a = decoded.getChannelData(0);
+    let peak = 0, first = 0;
+    for (let c = 0; c < ch; c++) { const x = decoded.getChannelData(c); for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(x[i])); }
+    for (let i = 0; i < n; i++) if (Math.abs(a[i]) > peak * 0.02) { first = i; break; }
+    const to = Math.min(n, first + Math.floor(sr * 0.5));
+    let sum = 0; for (let i = first; i < to; i++) sum += a[i] * a[i];
+    const g = peak > 0 ? Math.min(0.9 / peak, 0.16 / (Math.sqrt(sum / Math.max(1, to - first)) || 1)) : 1, fade = Math.floor(sr * 0.5);
+    for (let c = 0; c < ch; c++) {
+        const x = decoded.getChannelData(c), d = buf.getChannelData(c);
+        for (let i = 0; i < n; i++) d[i] = x[i] * g * (i > n - fade ? (n - i) / fade : 1);
+    }
+    return { buf, offset: Math.max(0, first - 64) / sr };
+}
+function realNote(id, midi) {
+    const slot = realSlot(id, midi), key = slot.key;
+    if (realNotes.has(key)) return Promise.resolve();
+    if (realPending.has(key)) return realPending.get(key);
+    if (realRecent(slot.res)) return Promise.resolve();
+    const source = slot.grand ? grandFetch(slot.midi)
+        : realFile(slot.res).then(notes => { const b64 = notes[realNoteName(slot.midi)]; return b64 ? realBytes(b64) : null; });
+    const p = source.then(async data => {
+        if (!data) return;
+        const dec = new OfflineAudioContext(1, 1, 44100);
+        const audio = await new Promise((ok, no) => dec.decodeAudioData(data, ok, no));
+        const note = slot.grand ? grandPrepare(dec, audio) : realPrepare(dec, audio, slot.type);
+        realNotes.set(key, note); realSamples += note.buf.length * note.buf.numberOfChannels; realFailed.delete(slot.res);
+        while (realSamples > 28e6 && realNotes.size > 1) { const [k, old] = realNotes.entries().next().value; realNotes.delete(k); realSamples -= old.buf.length * old.buf.numberOfChannels; }
+    }).catch(() => { realFailed.set(slot.res, Date.now()); }).finally(() => { realPending.delete(key); realStatus(); });
+    realPending.set(key, p); realStatus();
+    return p;
+}
+/* что из нот [{instrument, note, octave}] ещё надо загрузить */
+function realMissing(list) {
+    const need = new Map();
+    list.forEach(n => {
+        const id = n.instrument, r = REAL_MAP[id]; if (!r) return;
+        const f = (noteFrequencies[n.note] || 261.63) * Math.pow(2, n.octave || 0), midi = realMidi(f), slot = realSlot(id, midi);
+        if (!realNotes.has(slot.key) && !realRecent(slot.res)) need.set(slot.key, [id, midi]);
+    });
+    return [...need.values()];
+}
+async function realLoad(need) {                      // по несколько за раз, чтобы не подвешивать телефон
+    for (let i = 0; i < need.length; i += 6) await Promise.all(need.slice(i, i + 6).map(([id, m]) => realNote(id, m)));
+}
+function realEnsure(list, limitMs) {
+    const need = realMissing(list);
+    if (!need.length) return Promise.resolve();
+    const load = realLoad(need).then(() => realLoad(realMissing(list)));   // второй заход — запасные записи
+    return limitMs ? Promise.race([load, new Promise(r => setTimeout(r, limitMs))]) : load;
+}
+function realWarm(id, octave) {                      // клавиатура: заранее весь диапазон выбранного инструмента
+    if (REAL_MAP[id]) realEnsure(PR_PITCHES.map(note => ({ instrument: id, note, octave: octave || 0 })));
+}
+
+/* true — нота сыграна записью; false — записи пока нет, играет синтез */
+function buildRealNodes(ctx, id, freq, startAt, durSec, vol, velocity, output, sources) {
+    const r = REAL_MAP[id], midi = realMidi(freq);
+    let slot = realSlot(id, midi), note = realNotes.get(slot.key);
+    if (!note) {
+        realNote(id, midi);
+        if (!slot.grand) return false;
+        slot = { key: r.gm + '|' + r.type + '|' + midi, midi }; note = realNotes.get(slot.key);   // пока грузится рояль, годится уже загруженный запасной
+        if (!note) return false;
+    }
+    realNotes.delete(slot.key); realNotes.set(slot.key, note);
+    const vel = atmoClamp((velocity === undefined ? 0.85 : velocity) / 1.2, 0.05, 1), rel = r.rel || REAL_RELEASE[r.type];
+    const att = r.att !== undefined ? r.att : r.type === 's' ? 0.03 + (1 - vel) * 0.05 : 0.002;
+    const end = startAt + Math.max(0.06, durSec, Math.min(att, 0.7)), level = vol * 0.65, stop = end + rel * 1.8 + 0.05;
+    const kit = atmoKit(ctx, startAt, stop, sources);
+    const lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    lp.type = 'lowpass'; lp.Q.value = 0.4;
+    const warm = r.warm || (id === 'warm_grand' ? 0.35 : 1), bright = id === 'bright_piano' ? 1.7 : 1;
+    lp.frequency.value = Math.min(ctx.sampleRate * 0.45, (1500 + freq * 4 + vel * vel * 15000) * warm * bright);   // тише — темнее
+    g.gain.setValueAtTime(0, startAt); g.gain.linearRampToValueAtTime(level, startAt + Math.min(att, end - startAt));
+    if (r.decay) g.gain.setTargetAtTime(0, startAt + att, r.decay);
+    g.gain.setTargetAtTime(0, end, rel / 4);
+    lp.connect(g);
+    let out = g;
+    if (id === 'bright_piano' || r.low) {
+        const f = kit.filter(r.low ? 'highpass' : 'highshelf', r.low || 3200, 0.6);
+        if (!r.low) f.gain.value = 5;
+        g.connect(f); out = f;
+    }
+    if (r.trem) { const t = kit.gain(1 - r.trem[1] / 2), depth = kit.gain(r.trem[1] / 2); depth.connect(t.gain); kit.osc('sine', r.trem[0], depth); out.connect(t); out = t; }
+    out.connect(output);
+    let vib = null;
+    if (r.vib) {
+        vib = kit.gain(0); vib.gain.setValueAtTime(0, startAt); vib.gain.setValueAtTime(0, startAt + r.vib[2]); vib.gain.linearRampToValueAtTime(r.vib[1], startAt + r.vib[2] + 0.25);
+        kit.osc('sine', r.vib[0], vib);
+    }
+    const layers = r.layers || (id === '12_string_guitar' ? [[1, 1], [2.006, 0.35, 0.012]] : [[1, 1]]);
+    const base = freq / (440 * Math.pow(2, (slot.midi - 69) / 12));
+    layers.forEach(([ratio, gain, delay, cents, pan]) => {
+        const src = ctx.createBufferSource(); src.buffer = note.buf;
+        src.playbackRate.value = ratio * base * Math.pow(2, (cents || 0) / 1200);
+        if (vib && src.detune) vib.connect(src.detune);
+        if (note.loopEnd) { src.loop = true; src.loopStart = note.loopStart; src.loopEnd = note.loopEnd; }
+        let to = lp;
+        if (pan) to = kit.pan(pan, to);
+        if (gain !== 1) to = kit.gain(gain, to);
+        src.connect(to);
+        src.start(startAt + (delay || 0), note.offset); src.stop(stop);
+        sources.push(src);
+    });
+    return true;
+}
+
+/* ---------- барабаны ---------- */
+function drumNoise(d, sr, rnd, hp, lp, tau, amp, at, attack) {
+    const start = Math.floor((at || 0) * sr), n = Math.min(d.length - start, Math.floor(tau * 7 * sr));
+    const kl = 1 - Math.exp(-2 * Math.PI * Math.min(lp, sr * 0.45) / sr), kh = 1 - Math.exp(-2 * Math.PI * hp / sr), na = Math.max(1, Math.floor((attack || 0.0008) * sr)), dec = Math.exp(-1 / (tau * sr));
+    let a = 0, b = 0, c = 0, env = 1;
+    for (let i = 0; i < n; i++) {
+        a += kl * ((rnd() * 2 - 1) - a); b += kh * (a - b); const x = a - b; c += kh * (x - c);
+        d[start + i] += (x - c) * amp * env * (i < na ? i / na : 1); env *= dec;
+    }
+}
+function drumDrop(d, sr, f0, f1, glide, tau, amp) {          // мембрана: высота падает после удара
+    let ph = 0;
+    for (let i = 0; i < d.length; i++) { const t = i / sr; ph += 2 * Math.PI * (f1 + (f0 - f1) * Math.exp(-t / glide)) / sr; d[i] += amp * Math.sin(ph) * Math.exp(-t / tau) * Math.min(1, t / 0.0012); }
+}
+function drumMetal(d, sr, rnd, count, lo, hi, tau, amp) {    // тарелка: десятки негармонических мод
+    for (let i = 0; i < count; i++) { const f = lo * Math.pow(hi / lo, rnd()); atmoMode(d, sr, f, amp * (0.4 + rnd()) / Math.sqrt(count), tau * (0.4 + rnd() * 0.9) * Math.pow(lo / f, 0.2), rnd() * 6.28, 0, 0.001); }
+}
+function drumTom(d, sr, rnd, f, tau, hard) {
+    drumDrop(d, sr, f * 1.35, f, 0.03, tau, 0.8);
+    [[1.59, 0.22, 0.5], [2.14, 0.13, 0.35], [2.65, 0.08, 0.25]].forEach(([r, a, t]) => atmoMode(d, sr, f * r, a * hard, tau * t, rnd() * 6, 0, 0.001));
+    drumNoise(d, sr, rnd, 400, 4500, 0.018, 0.5 * hard);
+}
+const DRUMS = {
+    kick_acoustic: [0.7, (d, sr, rnd, h) => { drumDrop(d, sr, 130, 52, 0.028, 0.16, 1); atmoMode(d, sr, 92, 0.18, 0.07, 0, 0, 0.001); drumNoise(d, sr, rnd, 900, 4000, 0.007, 0.9 * h); }],
+    kick_808:      [1.4, (d, sr, rnd, h) => { drumDrop(d, sr, 155, 46, 0.04, 0.42, 1); drumNoise(d, sr, rnd, 1200, 6000, 0.004, 0.5 * h); }],
+    drum:          [0.6, (d, sr, rnd, h) => drumTom(d, sr, rnd, 95, 0.15, h)],
+    snare:         [0.6, (d, sr, rnd, h) => { atmoMode(d, sr, 185, 0.45, 0.07, 0, 0, 0.001); atmoMode(d, sr, 332, 0.3, 0.05, 1, 0, 0.001); atmoMode(d, sr, 476, 0.12, 0.035, 2, 0, 0.001); drumNoise(d, sr, rnd, 1400, 9000, 0.075, 1.5 * h); drumNoise(d, sr, rnd, 3500, 14000, 0.14, 0.45 * h); }],
+    snare_rim:     [0.25, (d, sr, rnd, h) => { atmoMode(d, sr, 470, 0.5, 0.022, 0, 0, 0.0005); atmoMode(d, sr, 1710, 0.4, 0.014, 0, 0, 0.0005); atmoMode(d, sr, 2630, 0.2 * h, 0.01, 0, 0, 0.0005); drumNoise(d, sr, rnd, 2000, 8000, 0.006, 0.8 * h); }],
+    hi_hat_closed: [0.3, (d, sr, rnd, h) => { drumMetal(d, sr, rnd, 40, 3200, 13000, 0.035, 0.45); drumNoise(d, sr, rnd, 7000, 16000, 0.028, 1.2 * h); }],
+    hi_hat_open:   [1.1, (d, sr, rnd, h) => { drumMetal(d, sr, rnd, 55, 3000, 12500, 0.28, 0.55); drumNoise(d, sr, rnd, 6500, 15000, 0.22, 0.8 * h); }],
+    crash_cymbal:  [2.8, (d, sr, rnd, h) => { drumMetal(d, sr, rnd, 120, 320, 11000, 1.0, 0.8); drumNoise(d, sr, rnd, 3500, 14000, 0.6, 0.7 * h, 0, 0.006); drumNoise(d, sr, rnd, 1500, 8000, 0.05, 0.8 * h); }],
+    ride_cymbal:   [2.4, (d, sr, rnd, h) => { drumMetal(d, sr, rnd, 70, 450, 9000, 0.9, 0.4); [523, 1187, 1760].forEach((f, i) => atmoMode(d, sr, f * 1.013, 0.14 / (i + 1), 0.8, rnd() * 6, 0, 0.001)); drumNoise(d, sr, rnd, 5000, 12000, 0.015, 0.8 * h); drumNoise(d, sr, rnd, 6000, 12000, 0.4, 0.12 * h); }],
+    clap:          [0.5, (d, sr, rnd, h) => { [0, 0.011, 0.023].forEach(t => drumNoise(d, sr, rnd, 900, 3800, 0.006, 1.5 * h, t)); drumNoise(d, sr, rnd, 850, 3500, 0.07, 1.0 * h, 0.033); }],
+    tom_low:       [1.2, (d, sr, rnd, h) => drumTom(d, sr, rnd, 82, 0.28, h)],
+    tom_mid:       [1.0, (d, sr, rnd, h) => drumTom(d, sr, rnd, 123, 0.23, h)],
+    tom_high:      [0.8, (d, sr, rnd, h) => drumTom(d, sr, rnd, 175, 0.18, h)],
+    conga:         [0.7, (d, sr, rnd, h) => { drumDrop(d, sr, 245, 215, 0.015, 0.14, 0.85); atmoMode(d, sr, 455, 0.2 * h, 0.05, 0, 0, 0.001); atmoMode(d, sr, 640, 0.1 * h, 0.03, 0, 0, 0.001); drumNoise(d, sr, rnd, 700, 3000, 0.012, 0.8 * h); }],
+    bongo:         [0.45, (d, sr, rnd, h) => { drumDrop(d, sr, 440, 385, 0.01, 0.07, 0.85); atmoMode(d, sr, 790, 0.22 * h, 0.03, 0, 0, 0.001); drumNoise(d, sr, rnd, 1500, 6000, 0.008, 0.8 * h); }],
+    shaker:        [0.25, (d, sr, rnd, h) => { drumNoise(d, sr, rnd, 4500, 11000, 0.035, 1.3 * h, 0, 0.025); drumNoise(d, sr, rnd, 6000, 13000, 0.025, 0.5 * h, 0.045, 0.008); }]
+};
+const DRUM_LEVEL = { kick_acoustic:0.298, kick_808:0.201, drum:0.287, snare:0.537, snare_rim:0.422, hi_hat_closed:0.318, hi_hat_open:0.292, crash_cymbal:0.363, ride_cymbal:0.191, clap:0.286, tom_low:0.218, tom_mid:0.237, tom_high:0.218, conga:0.237, bongo:0.290, shaker:0.147 };   // уровень каждого барабана подобран по замерам
+const drumCache = new Map();
+function buildDrumNodes(ctx, id, startAt, vol, velocity, output, sources) {
+    const vel = atmoClamp((velocity === undefined ? 0.85 : velocity) / 1.2, 0.05, 1), layer = vel < 0.45 ? 0 : vel < 0.78 ? 1 : 2;
+    const key = id + '|' + layer + '|' + ctx.sampleRate;
+    let buf = drumCache.get(key);
+    if (!buf) {
+        const [sec, make] = DRUMS[id], len = Math.floor(sec * ctx.sampleRate);
+        buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0); make(d, ctx.sampleRate, atmoRng(id.length * 977 + id.charCodeAt(0) * 31 + layer), [0.45, 0.72, 1][layer]);
+        let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
+        const fade = Math.floor(0.03 * ctx.sampleRate); for (let i = 0; i < len; i++) d[i] *= (i > len - fade ? (len - i) / fade : 1) / (peak || 1);
+        drumCache.set(key, buf);
+    }
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; g.gain.value = vol * (DRUM_LEVEL[id] || 0.3); src.connect(g); g.connect(output); src.start(startAt);
+    sources.push(src);
+}
+/* сколько звука отправлять в общий «воздух» */
+function realAir(id) {
+    if (DRUMS[id]) return /kick/.test(id) ? 0 : 0.08;
+    const c = instrumentCategory(id);
+    if (/bass|tuba|didgeridoo/.test(id) || id === 'impact_hit') return /double_bass|tuba/.test(id) ? 0.05 : id === 'impact_hit' ? 0.1 : 0;
+    if (/^chiptune/.test(id)) return 0.02;
+    if (REAL_MAP[id]) return c === 'choir' ? 0.2 : 0.13;
+    return c === 'pad' || c === 'fx' || /crystal|digital_bell/.test(id) ? 0.18 : 0.09;
+}
+/* всё само: записи подгружаются заранее и повторно после возвращения сети */
+function initRealUI() {
+    const warm = () => realWarm(currentInstrument, currentOctave);
+    window.addEventListener('online', () => { realFailed.clear(); realFiles.clear(); realStatus(); warm(); });
+    document.addEventListener('pointerdown', warm, { once: true });
+    document.addEventListener('keydown', warm, { once: true });
+    realStatus();
+}
+
+/* ======================================================
+   СТУДИЙНЫЙ СИНТЕЗ — всё, у чего нет записи настоящего инструмента:
+   синтезаторы, пэды, электронные тембры, эффекты, вокодер, диджериду,
+   игрушечное пианино. У каждого свой «патч»: осцилляторы со стереоразносом,
+   фильтр с огибающей, ADSR, вибрато, шум, насыщение.
+   Сила удара меняет не только громкость, но и яркость.
+====================================================== */
+/* osc: [волна, кратность частоты, расстройка в центах, уровень, панорама]
+   env: [атака, спад, уровень удержания, затухание]
+   f:   [тип, кратность частоты ноты, добавка Гц, добротность, во сколько раз открыт в атаке, время закрытия]
+   vib: [Гц, центы, задержка]   lfo: [Гц, центы среза фильтра]
+   fm:  [кратность модулятора, индекс, время спада индекса, конечный индекс]
+   nz:  [тип фильтра, Гц, добротность, уровень, спад (0 — держится)] */
+const spread = (wave, n, cents, width, ratio, level) => Array.from({ length: n }, (_, i) => {
+    const x = n === 1 ? 0 : i / (n - 1) * 2 - 1;
+    return [wave, ratio || 1, x * cents + (i % 2 ? 0.7 : -0.4), (level || 1) / Math.sqrt(n), (i % 2 ? 1 : -1) * Math.abs(x) * width];
+});
+const STUDIO = {
+    /* синтезаторы */
+    synth_lead:      { osc: [...spread('saw', 3, 9, 0.35), ['square', 0.5, 0, 0.25, 0]], f: ['lowpass', 4, 900, 2.2, 2.6, 0.22], env: [0.006, 0.18, 0.72, 0.18], vib: [5.4, 11, 0.28], drive: 1.4 },
+    square_lead:     { osc: [['square', 1, -4, 0.7, -0.15], ['pulse25', 1, 5, 0.45, 0.15]], f: ['lowpass', 5, 1200, 1.1, 1.6, 0.12], env: [0.004, 0.1, 0.75, 0.12], vib: [6, 13, 0.22] },
+    supersaw_lead:   { osc: [...spread('saw', 7, 24, 0.85), ['saw', 0.5, 3, 0.2, 0]], f: ['lowpass', 7, 1800, 0.8, 1.5, 0.35], env: [0.012, 0.2, 0.8, 0.32] },
+    soft_synth_lead: { osc: [...spread('tri', 2, 6, 0.3), ['sine', 2, 3, 0.18, 0]], f: ['lowpass', 3, 700, 0.9, 1.8, 0.25], env: [0.04, 0.25, 0.68, 0.35], vib: [5, 9, 0.35], nz: ['bandpass', 3200, 1.2, 0.025, 0] },
+    synth_pad_warm:  { osc: [...spread('softsaw', 5, 13, 0.75), ['sine', 0.5, 0, 0.3, 0]], f: ['lowpass', 2.2, 500, 0.8, 1.7, 1.4], env: [0.45, 0.6, 0.82, 1.4], lfo: [0.23, 350] },
+    synth_pad_bright:{ osc: [...spread('saw', 5, 17, 0.9), ['saw', 2, 7, 0.22, 0.4]], f: ['lowpass', 5, 1400, 0.9, 1.8, 1.2], env: [0.32, 0.5, 0.82, 1.1], lfo: [0.35, 500] },
+    synth_bass:      { osc: [['saw', 1, -5, 0.65, 0], ['square', 1, 5, 0.35, 0], ['sine', 0.5, 0, 0.65, 0]], f: ['lowpass', 1.6, 160, 3.5, 6, 0.16], env: [0.004, 0.2, 0.7, 0.1], drive: 1.5 },
+    synth_bass_deep: { osc: [['sine', 1, 0, 0.85, 0], ['tri', 1, 3, 0.35, 0], ['sine', 0.5, 0, 0.7, 0]], f: ['lowpass', 3, 120, 0.8, 2, 0.12], env: [0.006, 0.16, 0.82, 0.18], drive: 1.9 },
+    fm_bass:         { osc: [['sine', 1, 0, 0.9, 0], ['sine', 0.5, 0, 0.45, 0]], fm: [1, 5.5, 0.11, 0.7], env: [0.003, 0.18, 0.62, 0.1] },
+    wobble_bass:     { osc: [...spread('saw', 3, 14, 0.3), ['square', 0.5, 0, 0.5, 0]], f: ['lowpass', 1.5, 350, 7, 1, 0.1], lfo: [5.5, 2600], env: [0.006, 0.1, 0.85, 0.14], drive: 2.2 },
+    pluck_synth:     { osc: [...spread('saw', 2, 8, 0.45), ['square', 2, 2, 0.18, 0]], f: ['lowpass', 1.4, 250, 4, 9, 0.13], env: [0.002, 0.35, 0.06, 0.28] },
+    arp_synth:       { osc: [['pulse25', 1, -6, 0.65, -0.35], ['pulse25', 1, 7, 0.65, 0.35]], f: ['lowpass', 4, 600, 2, 3, 0.09], env: [0.002, 0.14, 0.32, 0.12] },
+    sequence_synth:  { osc: [['saw', 1, 0, 0.75, 0], ['square', 2, 6, 0.3, 0]], f: ['bandpass', 3, 300, 3.2, 3.5, 0.08], env: [0.001, 0.11, 0.22, 0.08], drive: 1.6 },
+    crystal_synth:   { osc: [['sine', 1, -3, 0.7, -0.4], ['sine', 1, 4, 0.7, 0.4], ['sine', 3.01, 0, 0.22, 0.2], ['sine', 5.98, 0, 0.1, -0.2]], fm: [3.5, 0.9, 0.5, 0.05], env: [0.004, 0.9, 0.18, 0.9] },
+    vintage_synth:   { osc: [['square', 1, -11, 0.55, -0.3], ['saw', 1, 10, 0.55, 0.3], ['square', 0.5, 0, 0.2, 0]], f: ['lowpass', 2.4, 450, 2.8, 2.4, 0.3], env: [0.018, 0.28, 0.6, 0.3], vib: [4.3, 8, 0.1], drift: 6, drive: 1.3 },
+    /* электронные */
+    fm_e_piano:      { osc: [['sine', 1, -3, 0.7, -0.3], ['sine', 1, 3, 0.7, 0.3], ['sine', 14, 0, 0.025, 0]], fm: [1, 2.1, 0.35, 0.25], env: [0.003, 1.1, 0.2, 0.4], trem: [4.6, 0.18] },
+    chiptune_square: { osc: [['square', 1, 0, 0.9, 0]], env: [0.001, 0.05, 0.7, 0.03], vib: [7, 18, 0.2] },
+    chiptune_triangle:{ osc: [['tri4bit', 1, 0, 1, 0]], env: [0.001, 0.02, 0.9, 0.03] },
+    vaporwave_pad:   { osc: [...spread('saw', 5, 19, 0.8), ['pulse25', 2, 9, 0.16, -0.5]], f: ['lowpass', 2, 600, 1.6, 2.2, 2.0], env: [0.55, 0.7, 0.75, 1.6], vib: [0.8, 14, 0], drift: 9, chorus: true },
+    retro_sync_lead: { osc: [['saw', 1, 0, 0.7, -0.2], ['sync', 1, 6, 0.65, 0.2]], f: ['bandpass', 3, 500, 1.4, 4.5, 0.4], env: [0.004, 0.2, 0.68, 0.14], glide: [180, 0.05], drive: 1.8 },
+    glitch_pluck:    { osc: [['square', 1, 0, 0.7, -0.5], ['square', 7.03, 0, 0.2, 0.5]], f: ['bandpass', 4, 400, 5, 6, 0.045], env: [0.001, 0.09, 0.04, 0.06], stutter: [34, 0.12], drive: 2.4 },
+    digital_bell:    { osc: [['sine', 1, -2, 0.7, -0.35], ['sine', 1, 2, 0.7, 0.35]], fm: [3.53, 4.2, 0.7, 0.15], env: [0.001, 1.6, 0.04, 1.2] },
+    bitcrushed_bass: { osc: [['square', 1, 0, 0.6, 0], ['saw', 0.5, 0, 0.6, 0]], f: ['lowpass', 6, 600, 1.4, 2, 0.1], env: [0.002, 0.12, 0.6, 0.08], crush: 5 },
+    /* эмбиент и пэды */
+    ambient_drone:   { osc: [...spread('softsaw', 4, 7, 0.7), ['sine', 0.5, 2, 0.55, 0], ['sine', 1.5, -3, 0.22, -0.3]], f: ['lowpass', 1.8, 280, 1.5, 1.6, 3], env: [1.2, 1, 0.9, 2.4], lfo: [0.09, 700] },
+    glass_pad:       { osc: [...spread('tri', 3, 5, 0.6), ['sine', 3.003, 3, 0.2, 0.7], ['sine', 5.01, -4, 0.09, -0.7]], fm: [2.76, 0.35, 2.5, 0.12], env: [0.7, 0.8, 0.75, 1.8] },
+    warm_ambient:    { osc: [...spread('sine', 4, 6, 0.7), ['tri', 0.5, 3, 0.35, 0], ['sine', 2, -4, 0.2, 0.4]], f: ['lowpass', 2.5, 500, 0.5, 1.4, 2], env: [0.9, 0.8, 0.88, 2.0], lfo: [0.14, 300], chorus: true },
+    dark_ambient:    { osc: [...spread('saw', 4, 11, 0.6), ['sine', 0.5, 0, 0.6, 0], ['saw', 1.498, 5, 0.12, 0.5]], f: ['lowpass', 0.9, 200, 4, 1.8, 3.5], env: [1.3, 1.2, 0.88, 2.4], lfo: [0.07, 800], nz: ['lowpass', 220, 0.8, 0.25, 0] },
+    ethereal_pad:    { osc: [...spread('sine', 3, 9, 0.9), ['sine', 2, 6, 0.45, -0.8], ['tri', 4.005, -5, 0.1, 0.8]], env: [1.0, 0.8, 0.8, 2.3], vib: [3.1, 9, 0.4], nz: ['bandpass', 5200, 2, 0.04, 0] },
+    space_pad:       { osc: [...spread('saw', 6, 26, 1), ['sine', 0.5, 0, 0.35, 0]], f: ['lowpass', 2.2, 350, 3.5, 1.5, 4], env: [1.4, 1.4, 0.85, 2.6], lfo: [0.11, 1500], drift: 12 },
+    ocean_pad:       { osc: [...spread('tri', 4, 8, 0.8), ['sine', 0.5, 0, 0.4, 0]], f: ['lowpass', 2.4, 400, 0.7, 1.3, 2.5], env: [1.1, 0.9, 0.82, 2.2], lfo: [0.12, 600], nz: ['lowpass', 900, 0.6, 0.5, 0], surf: 0.13 },
+    wind_pad:        { osc: [...spread('sine', 2, 5, 0.6), ['tri', 2, 3, 0.1, 0.3]], env: [1.3, 0.9, 0.78, 2.2], nz: ['bandpass', 0, 14, 2.6, 0], surf: 0.19 },
+    /* голос синтезатором */
+    vocoder_synth:   { osc: [...spread('saw', 3, 8, 0.5), ['pulse25', 0.5, 0, 0.3, 0]], formants: [[[730, 1090, 2440], [400, 800, 2600], [300, 2200, 2900]], [1, 0.6, 0.35], 9, 1.7], env: [0.025, 0.2, 0.8, 0.28], vib: [5, 7, 0.3] },
+    /* этнические */
+    didgeridoo:      { osc: [['didge', 1, 0, 0.9, 0], ['sine', 1, 4, 0.4, 0]], formants: [[[380, 900, 1700], [260, 1400, 2100], [520, 1000, 1800]], [1, 0.75, 0.3], 7, 0.9], dryMix: 0.55, env: [0.09, 0.2, 0.9, 0.4], vib: [3.2, 12, 0.2], nz: ['bandpass', 700, 1.5, 0.22, 0], trem: [3.4, 0.22], drive: 1.4 }
+};
+const STUDIO_LEVEL = {"synth_lead":0.069,"square_lead":0.061,"supersaw_lead":0.1,"soft_synth_lead":0.094,"synth_pad_warm":0.061,"synth_pad_bright":0.092,"synth_bass":0.052,"synth_bass_deep":0.042,"fm_bass":0.066,"wobble_bass":0.047,"pluck_synth":0.246,"arp_synth":0.473,"sequence_synth":0.072,"crystal_synth":0.094,"vintage_synth":0.091,"fm_e_piano":0.106,"chiptune_square":0.038,"chiptune_triangle":0.055,"vaporwave_pad":0.099,"retro_sync_lead":0.136,"glitch_pluck":0.095,"digital_bell":0.059,"bitcrushed_bass":0.064,"ambient_drone":0.053,"glass_pad":0.103,"warm_ambient":0.058,"dark_ambient":0.061,"ethereal_pad":0.07,"space_pad":0.075,"ocean_pad":0.069,"wind_pad":0.062,"vocoder_synth":0.168,"didgeridoo":0.063,"reverse_swell":0.155,"riser":0.144,"wind_sweep":0.142,"noise_sweep":0.064,"toy_piano":0.062,"impact_hit":0.106,"bell_tree":0.118};   // подбирается по замерам, чтобы громкость тембров не изменилась
+
+const studioCurves = new Map();
+function studioCurve(kind, amount) {
+    const key = kind + amount;
+    if (!studioCurves.has(key)) {
+        const c = new Float32Array(1024);
+        for (let i = 0; i < 1024; i++) {
+            const x = i / 511.5 - 1;
+            c[i] = kind === 'crush' ? Math.round(x * amount) / amount : Math.tanh(x * amount) / Math.tanh(amount);
+        }
+        studioCurves.set(key, c);
+    }
+    return studioCurves.get(key);
+}
+function studioWave(ctx, name) {
+    if (name === 'sine') return 'sine';
+    if (name === 'square') return 'square';
+    const H = {
+        saw: k => 1 / k,
+        softsaw: k => 1 / Math.pow(k, 1.5),
+        tri: k => k % 2 ? (k % 4 === 1 ? 1 : -1) / (k * k) : 0,
+        pulse25: k => Math.sin(Math.PI * k * 0.25) / k,
+        tri4bit: k => k % 2 ? ((k % 4 === 1 ? 1 : -1) / (k * k) + (k > 12 && k < 20 ? 0.025 : 0)) : 0,
+        sync: k => (1 / k) * (1 + 3 * Math.exp(-Math.pow((k - 5) / 1.8, 2))),
+        didge: k => (1 / Math.pow(k, 0.9)) * (k % 2 ? 1 : 0.55)
+    }[name];
+    return atmoWave(ctx, 'st_' + name, Array.from({ length: 40 }, (_, i) => H(i + 1)));
+}
+
+function buildStudioNodes(ctx, id, freq, startAt, durSec, vol, velocity, output, sources) {
+    const p = STUDIO[id], vel = atmoClamp((velocity === undefined ? 0.85 : velocity) / 1.2, 0.05, 1);
+    const [a, d, s, r] = p.env;
+    const end = startAt + Math.max(durSec, Math.min(a, 1.0), 0.04), stop = end + r + 0.15;
+    const kit = atmoKit(ctx, startAt, stop, sources);
+    const peak = vol * (STUDIO_LEVEL[id] || 0.15);
+
+    const amp = kit.gain(0, output);
+    amp.gain.setValueAtTime(0, startAt);
+    amp.gain.linearRampToValueAtTime(peak, startAt + Math.max(0.002, a));
+    if (end > startAt + a + 0.005) amp.gain.setTargetAtTime(peak * s, startAt + a, d / 3);
+    amp.gain.setTargetAtTime(0, Math.max(end, startAt + a + 0.002), r / 4.5);
+
+    let input = amp;
+    if (p.trem) { const t = kit.gain(1 - p.trem[1] / 2, input), depth = kit.gain(p.trem[1] / 2); depth.connect(t.gain); kit.osc('sine', p.trem[0], depth); input = t; }
+    if (p.stutter) { const t = kit.gain(0.5, input), depth = kit.gain(0.5); depth.connect(t.gain); const l = kit.osc('square', p.stutter[0], depth); l.stop(startAt + p.stutter[1]); t.gain.setValueAtTime(1, startAt + p.stutter[1]); input = t; }
+    if (p.crush || p.drive) {
+        const w = ctx.createWaveShaper(); w.curve = p.crush ? studioCurve('crush', p.crush) : studioCurve('drive', p.drive);
+        w.connect(input); input = w;
+    }
+    const nzOut = input;
+    if (p.formants) {
+        const [vowels, levels, q, period] = p.formants, mix = kit.gain(1);
+        if (p.dryMix) { const dry = kit.filter('lowpass', 700, 0.5, kit.gain(p.dryMix, input)); mix.connect(dry); }
+        levels.forEach((lv, i) => {
+            const bp = kit.filter('bandpass', vowels[0][i], q, kit.gain(lv * 2.2, input));
+            for (let t = startAt, k = 0; t < stop; t += period / 2, k++) bp.frequency.setTargetAtTime(vowels[k % vowels.length][i], t, period / 7);
+            mix.connect(bp);
+        });
+        input = mix;
+    }
+    if (p.f) {
+        const [type, mul, add, q, openMul, closeT] = p.f;
+        const base = Math.min(11000, (freq * mul + add) * (0.55 + vel * 0.65));
+        const flt = kit.filter(type, base, q, input);
+        flt.frequency.setValueAtTime(Math.min(14000, base * (1 + (openMul - 1) * (0.35 + vel * 0.8))), startAt);
+        flt.frequency.setTargetAtTime(base, startAt + Math.min(a, 0.5), closeT / 3);
+        if (p.lfo) { const depth = kit.gain(p.lfo[1]); depth.connect(flt.detune); kit.osc('sine', p.lfo[0], depth); }
+        input = flt;
+    }
+
+    /* стереоразнос: две стороны вместо панорамы на каждый осциллятор */
+    const sides = new Map();
+    const side = pan => {
+        const key = Math.round(atmoClamp(pan, -1, 1) * 2) / 2;
+        if (!sides.has(key)) sides.set(key, key === 0 ? input : kit.pan(key, input));
+        return sides.get(key);
+    };
+    let vib = null;
+    if (p.vib) {
+        vib = kit.gain(0);
+        vib.gain.setValueAtTime(0, startAt);
+        vib.gain.setValueAtTime(0, startAt + p.vib[2]);
+        vib.gain.linearRampToValueAtTime(p.vib[1], startAt + p.vib[2] + 0.25);
+        kit.osc('sine', p.vib[0], vib);
+    }
+    let mod = null;
+    if (p.fm) {
+        const [ratio, index, tau, floor] = p.fm, fmFreq = freq * ratio;
+        const hi = Math.min(1, 2200 / Math.max(freq, 1));          // на высоких нотах меньше, чтобы не резало слух
+        mod = kit.gain(0);
+        mod.gain.setValueAtTime(fmFreq * index * hi * (0.35 + vel * 0.75), startAt);
+        mod.gain.setTargetAtTime(fmFreq * floor * hi, startAt, tau / 3);
+        kit.osc('sine', fmFreq, mod);
+    }
+    p.osc.forEach(([wave, ratio, cents, level, pan], i) => {
+        const f = freq * ratio;
+        if (f > ctx.sampleRate * 0.45) return;
+        const g = kit.gain(level, side(pan));
+        const o = kit.osc(studioWave(ctx, wave), f, g, cents);
+        if (p.glide && wave === 'sync') { o.detune.setValueAtTime(cents + p.glide[0] * 7, startAt); o.detune.setTargetAtTime(cents, startAt, p.glide[1]); }
+        if (p.drift) o.detune.value = cents + Math.sin(i * 7.3 + startAt * 3.1) * p.drift;   // «плывущий» строй: своё отклонение у каждой ноты
+        if (vib) vib.connect(o.detune);
+        if (mod && ratio <= 1) mod.connect(o.frequency);
+    });
+    if (p.chorus) {
+        [[0.019, 0.55, -0.8], [0.027, 0.71, 0.8]].forEach(([time, rate, pan]) => {
+            const dl = ctx.createDelay(0.1); dl.delayTime.value = time;
+            const depth = kit.gain(0.004); depth.connect(dl.delayTime); kit.osc('sine', rate, depth);
+            input.connect(dl); dl.connect(kit.pan(pan, kit.gain(0.45, amp)));
+        });
+    }
+    if (p.nz) {
+        const [type, hz, q, level, fall] = p.nz;
+        const g = kit.gain(level * (0.5 + vel * 0.6), nzOut);
+        const flt = kit.filter(type, hz || freq * 2, q, g);
+        kit.loop(atmoNoise(ctx), flt);
+        if (fall) g.gain.setTargetAtTime(0, startAt, fall / 3);
+        if (p.surf) { const depth = kit.gain(level * 0.45); depth.connect(g.gain); kit.osc('sine', p.surf, depth); const sweep = kit.gain(420); sweep.connect(flt.detune); kit.osc('sine', p.surf * 0.77, sweep); }
+    }
+}
+
+/* ---------- эффекты: у каждого своя форма во времени ---------- */
+function studioSwell(param, t, peak, length, release) {
+    param.setValueAtTime(0, t);
+    for (let i = 1; i <= 8; i++) param.linearRampToValueAtTime(peak * Math.pow(i / 8, 2.6), t + length * i / 8);
+    param.setTargetAtTime(0, t + length, release);
+}
+const STUDIO_FX = {
+    reverse_swell(ctx, kit, freq, t, len, amp, peak) {
+        studioSwell(amp.gain, t, peak, len, 0.012);
+        const lp = kit.filter('lowpass', 300, 0.8, amp);
+        lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(8000, t + len);
+        [[1, -9, -0.7], [1, 8, 0.7], [1.5, 3, -0.3], [2, -4, 0.3]].forEach(([k, c, pan]) => kit.osc(studioWave(ctx, 'saw'), freq * k, kit.pan(pan, kit.gain(0.3, lp)), c));
+        const hp = kit.filter('highpass', 3500, 0.5, kit.gain(0.45, lp)); kit.loop(atmoNoise(ctx), hp);
+    },
+    riser(ctx, kit, freq, t, len, amp, peak) {
+        studioSwell(amp.gain, t, peak, len, 0.03);
+        const lp = kit.filter('lowpass', 500, 3, amp);
+        lp.frequency.setValueAtTime(500, t); lp.frequency.exponentialRampToValueAtTime(9000, t + len);
+        [-18, -6, 7, 19].forEach((c, i) => { const o = kit.osc(studioWave(ctx, 'saw'), freq, kit.pan(i % 2 ? 0.7 : -0.7, kit.gain(0.3, lp)), c); o.frequency.setValueAtTime(freq * 0.5, t); o.frequency.exponentialRampToValueAtTime(freq * 2, t + len); });
+        const bp = kit.filter('bandpass', 400, 2.5, kit.gain(0.9, amp)); kit.loop(atmoNoise(ctx), bp);
+        bp.frequency.setValueAtTime(400, t); bp.frequency.exponentialRampToValueAtTime(7500, t + len);
+    },
+    wind_sweep(ctx, kit, freq, t, len, amp, peak) {
+        amp.gain.setValueAtTime(0, t); amp.gain.linearRampToValueAtTime(peak, t + len * 0.45); amp.gain.setTargetAtTime(0, t + len * 0.55, len * 0.14);
+        [[320, 900, 380, -0.6, 7], [700, 1900, 600, 0.6, 11]].forEach(([f0, f1, f2, pan, q]) => {
+            const bp = kit.filter('bandpass', f0, q, kit.pan(pan, kit.gain(Math.sqrt(q) * 0.8, amp))); kit.loop(atmoNoise(ctx), bp);
+            bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + len * 0.5); bp.frequency.exponentialRampToValueAtTime(f2, t + len);
+        });
+        const lp = kit.filter('lowpass', 500, 0.5, kit.gain(0.5, amp)); kit.loop(atmoNoise(ctx), lp);
+    },
+    noise_sweep(ctx, kit, freq, t, len, amp, peak) {
+        amp.gain.setValueAtTime(0, t); amp.gain.linearRampToValueAtTime(peak, t + len * 0.7); amp.gain.setTargetAtTime(0, t + len * 0.75, len * 0.07);
+        [-0.5, 0.5].forEach((pan, i) => {
+            const hp = kit.filter('highpass', 200, 5, kit.pan(pan, kit.gain(0.7, amp))); kit.loop(atmoNoise(ctx), hp);
+            hp.frequency.setValueAtTime(200 + i * 90, t); hp.frequency.exponentialRampToValueAtTime(9000 + i * 1500, t + len);
+        });
+    }
+};
+const STUDIO_FX_LEN = { reverse_swell: 1.5, riser: 1.8, wind_sweep: 2.2, noise_sweep: 1.4 };
+
+/* ---------- удары и звоны: считаются один раз в буфер ---------- */
+const STUDIO_HITS = {
+    toy_piano: [freq => 1.5, (d, sr, rnd, f, h) => {           // металлические стержни и деревянный щелчок
+        const t = atmoClamp(Math.pow(523 / f, 0.35), 0.5, 1.6);
+        [[1, 1, 0.55], [2.01, 0.07, 0.3], [6.27, 0.42 * h, 0.11], [17.5, 0.16 * h * h, 0.03]].forEach(([r, a, tau]) => atmoMode(d, sr, f * r, a, tau * t, rnd() * 6, 0, 0.0007));
+        atmoMode(d, sr, f * 1.006, 0.35, 0.45 * t, rnd() * 6, 0, 0.001);
+        atmoMode(d, sr, 1180, 0.2 * h, 0.012, 0, 0, 0.0004);
+        drumNoise(d, sr, rnd, 1500, 7000, 0.004, 0.5 * h);
+    }],
+    impact_hit: [() => 3.2, (d, sr, rnd, f, h) => {
+        drumDrop(d, sr, 150, atmoClamp(f / 8, 30, 70), 0.09, 0.75, 1);
+        [1, 1.47, 2.09, 2.9].forEach((r, i) => atmoMode(d, sr, atmoClamp(f / 3, 50, 220) * r, 0.2 / (i + 1), 0.6, rnd() * 6, 0, 0.001));
+        drumNoise(d, sr, rnd, 120, 5000 + 6000 * h, 0.09, 1.2 * h);
+        drumNoise(d, sr, rnd, 200, 2200, 0.7, 0.18);
+    }],
+    bell_tree: [() => 2.8, (d, sr, rnd, f, h) => {             // россыпь колокольчиков по нисходящей
+        for (let i = 0; i < 28; i++) {
+            const at = i * 0.032 + rnd() * 0.012, base = f * 6 * Math.pow(2, -i / 17) * (1 + (rnd() - 0.5) * 0.01);
+            atmoMode(d, sr, base, 0.28 * (0.6 + rnd() * 0.4), 0.55, rnd() * 6, at, 0.001);
+            atmoMode(d, sr, base * 2.74, 0.1 * h, 0.16, rnd() * 6, at, 0.001);
+        }
+    }]
+};
+const studioHitCache = new Map();
+function buildStudioHit(ctx, id, freq, startAt, durSec, vol, velocity, output, sources) {
+    const vel = atmoClamp((velocity === undefined ? 0.85 : velocity) / 1.2, 0.05, 1), layer = vel < 0.45 ? 0 : vel < 0.78 ? 1 : 2;
+    const key = id + '|' + freq.toFixed(1) + '|' + layer + '|' + ctx.sampleRate;
+    let buf = studioHitCache.get(key);
+    if (!buf) {
+        const [secs, make] = STUDIO_HITS[id], len = Math.floor(secs(freq) * ctx.sampleRate);
+        buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0); make(d, ctx.sampleRate, atmoRng(Math.round(freq * 10) * 13 + layer), freq, [0.4, 0.7, 1][layer]);
+        let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
+        const fade = Math.floor(0.05 * ctx.sampleRate); for (let i = 0; i < len; i++) d[i] *= (i > len - fade ? (len - i) / fade : 1) / (peak || 1);
+        studioHitCache.set(key, buf);
+        if (studioHitCache.size > 120) studioHitCache.delete(studioHitCache.keys().next().value);
+    }
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; g.gain.value = vol * (STUDIO_LEVEL[id] || 0.2); src.connect(g); g.connect(output); src.start(startAt);
+    sources.push(src);
+}
+
+const isStudio = id => !!(STUDIO[id] || STUDIO_FX[id] || STUDIO_HITS[id]);
+function buildAnyStudio(ctx, id, freq, startAt, durSec, vol, velocity, output, sources) {
+    if (STUDIO[id]) return buildStudioNodes(ctx, id, freq, startAt, durSec, vol, velocity, output, sources);
+    if (STUDIO_HITS[id]) return buildStudioHit(ctx, id, freq, startAt, durSec, vol, velocity, output, sources);
+    const vel = atmoClamp((velocity === undefined ? 0.85 : velocity) / 1.2, 0.05, 1);
+    const len = Math.max(durSec, STUDIO_FX_LEN[id]), kit = atmoKit(ctx, startAt, startAt + len * 1.5 + 0.1, sources);
+    const amp = kit.gain(0, output);
+    STUDIO_FX[id](ctx, kit, freq, startAt, len, amp, vol * (STUDIO_LEVEL[id] || 0.12) * (0.7 + vel * 0.4));
+}
+
+/* ======================================================
    V2.0 — INSTRUMENT_MAPPING
    Для каждого настроения — предпочтительные инструменты по слоям
    (минимум 3-4 варианта), в основном из новой библиотеки V5.0,
@@ -2468,19 +3417,20 @@ let allowedInstrumentCategories = new Set(INSTRUMENT_CATEGORIES.map(c => c.key))
    Состояние хранится в ctl и в localStorage (asoa_ctl).
 ====================================================== */
 const CTL_KEY = 'asoa_ctl';
-const PERM_DEF = [['melody','Мелодия'],['harmony','Гармония'],['bass','Бас'],['drums','Ударные (бит)'],['deco','Украшения'],['fx','Эффекты (нарастания, удары)'],['fills','Барабанные переходы'],['swing','Свинг'],['autoMood','Авто-выбор настроения']];
+const PERM_DEF = [['melody','Мелодия'],['harmony','Гармония'],['bass','Бас'],['drums','Ударные (бит)'],['deco','Украшения'],['atmo','Атмосферный слой'],['fx','Эффекты (нарастания, удары)'],['fills','Барабанные переходы'],['swing','Свинг'],['autoMood','Авто-выбор настроения']];
 const STRUCT_DEF = [['intro','Вступление'],['prechorus','Предприпев'],['bridge','Бридж'],['breakdown','Брейк'],['drop','Кульминация (дроп)'],['interlude','Проигрыш'],['outro','Концовка'],['keyChange','Смена тональности']];
 const LAYER_CATS = { bass:['synth','guitar','electro','keys','organ','strings'], harmony:['pad','keys','strings','organ','synth','guitar','choir'], melody:['keys','synth','guitar','strings','brass','organ','electro','choir'], decoration:['keys','pad','electro','synth','choir'], drums:['drums'] };
 const STRUCT_KEY = { intro:'intro', prechorus:'prechorus', bridge:'bridge', breakdown:'breakdown', drop:'drop', interlude:'interlude', outro:'outro' };
 function ctlDefault() {
     const p = {}, s = {}; PERM_DEF.forEach(([k]) => p[k] = true); STRUCT_DEF.forEach(([k]) => s[k] = true);
-    return { perm: p, struct: s, tonic: 'auto', mode: 'auto', tempoManual: false, exactSec: 0, drumStyle: 'auto', bassPat: 'auto', harmPat: 'auto', ending: 'auto', seed: '', single: null, singleDrums: false, useKeyInst: true, white: [], black: [] };
+    return { perm: p, struct: s, tonic: 'auto', mode: 'auto', tempoManual: false, exactSec: 0, drumStyle: 'auto', bassPat: 'auto', harmPat: 'auto', ending: 'auto', seed: '', single: null, singleDrums: false, useKeyInst: true, white: [], black: [],
+        atmoOn: true, atmoLayers: { melody: true, harmony: true, bass: true, decoration: true, atmo: true } };
 }
 let ctl = { ...ctlDefault(), white: new Set(), black: new Set() };
 function ctlSnapshot() { return JSON.parse(JSON.stringify({ ...ctl, white: [...ctl.white], black: [...ctl.black] })); }
 function ctlApply(o) {
     const d = ctlDefault(); o = o && typeof o === 'object' ? o : {};
-    const n = { ...d, ...o, perm: { ...d.perm, ...(o.perm || {}) }, struct: { ...d.struct, ...(o.struct || {}) } };
+    const n = { ...d, ...o, perm: { ...d.perm, ...(o.perm || {}) }, struct: { ...d.struct, ...(o.struct || {}) }, atmoLayers: { ...d.atmoLayers, ...(o.atmoLayers || {}) } };
     n.white = new Set(Array.isArray(o.white) ? o.white : []); n.black = new Set(Array.isArray(o.black) ? o.black : []);
     ctl = n;
 }
@@ -2489,46 +3439,100 @@ const ctlSeeded = () => String(ctl.seed || '').trim() !== '';
 
 /* ---------- политика инструментов ---------- */
 function allInstIds() { return INSTRUMENT_LIST.map(p => p.id).concat(Object.keys(LEGACY_INSTRUMENT_CATEGORY)); }
-function instAllowed(id) {
+/* Приоритет: 1) явный запрет → 2) ручное назначение → 3) разрешения.
+   layer: melody | harmony | bass | decoration | atmo | drums (можно не указывать). */
+function instAllowed(id, layer) {
     if (!id || ctl.black.has(id)) return false;
+    if (isAtmo(id) && (!ctl.atmoOn || (layer && !ctl.atmoLayers[layer]))) return false;
     if (ctl.white.size) return ctl.white.has(id);
     return allowedInstrumentCategories.has(instrumentCategory(id));
 }
-function singleInstFor(layer) { if (!ctl.single) return null; if (layer === 'drums' && !ctl.singleDrums) return null; return ctl.single; }
+function singleInstFor(layer) {
+    if (!ctl.single || ctl.black.has(ctl.single)) return null;
+    if (layer === 'drums' && !ctl.singleDrums) return null;
+    return ctl.single;
+}
+function manualInstFor(layer) { const u = userSelectedInstruments[layer]; return u && !ctl.black.has(u) ? u : null; }
+/* Инструмент, уже назначенный кем-то (нота пользователя, клавиатура): можно ли ИИ играть им самому. */
+function aiSafeInst(id, layer) {
+    if (id && !ctl.black.has(id) && (!isAtmo(id) || id === singleInstFor(layer) || id === manualInstFor(layer) || instAllowed(id, layer))) return id;
+    return enforceInst(null, layer);
+}
+const LEGACY_FALLBACK = { bass:'realpiano', harmony:'realpiano', melody:'piano', decoration:'bell', drums:'drum' };
 function pickAllowedFor(style, layer) {
-    const cand = ((INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || []).filter(instAllowed);
+    const ok = id => instAllowed(id, layer) && (!isAtmo(id) || ATMO[id].roles.includes(layer));
+    const cand = ((INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || []).filter(ok);
     if (cand.length) return cand[Math.floor(Math.random() * Math.min(cand.length, 4))];
-    const pool = allInstIds().filter(instAllowed);
+    const pool = allInstIds().filter(ok);
     if (!pool.length) return null;
     const pref = pool.filter(id => (LAYER_CATS[layer] || []).includes(instrumentCategory(id)));
     const src = pref.length ? pref : pool;
     return src[Math.floor(Math.random() * Math.min(src.length, 4))];
 }
 function getBestInstrumentForLayer(style, layer, currentInst) {
-    if (currentInst && instAllowed(currentInst) && ((INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || []).includes(currentInst)) return currentInst;
+    if (currentInst && instAllowed(currentInst, layer) && ((INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || []).includes(currentInst)) return currentInst;
     const a = pickAllowedFor(style, layer); if (a) return a;
-    const candidates = (INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || [];
-    if (candidates.length) return candidates[0];
-    return ({ bass:'realpiano', harmony:'realpiano', melody:'piano', decoration:'bell', drums:'drum' })[layer] || 'piano';
+    /* запасной вариант: никогда не новый тембр и по возможности не запрещённый */
+    const candidates = ((INSTRUMENT_MAPPING[style] || INSTRUMENT_MAPPING.happy)[layer] || []).concat(LEGACY_FALLBACK[layer] || 'piano');
+    return candidates.find(id => !ctl.black.has(id)) || allInstIds().find(id => !isAtmo(id) && !ctl.black.has(id)) || 'piano';
 }
 function selectInstrumentForLayer(style, layer) { return getBestInstrumentForLayer(style, layer, null); }
 function enforceInst(id, layer) {
-    const o = singleInstFor(layer); if (o) return o;
-    if (userSelectedInstruments[layer]) return userSelectedInstruments[layer];
-    if (id && instAllowed(id)) return id;
-    return pickAllowedFor(currentStyles[0], layer) || id;
+    const o = singleInstFor(layer) || manualInstFor(layer); if (o) return o;
+    if (id && instAllowed(id, layer)) return id;
+    return pickAllowedFor(currentStyles[0], layer) || getBestInstrumentForLayer(currentStyles[0], layer, null);
+}
+
+/* ---------- новые тембры: выбор по музыкальной роли и характеру ---------- */
+const ATMO_CALM = { calm:1, lullaby:1, sad:0.9, nostalgic:0.9, mysterious:0.9, romantic:0.85, folk:0.55, scary:0.45, jazz:0.35, happy:0.3, epic:0.15, drive:0.04, crazy:0.04, drive_epic:0.04 };
+const ATMO_CHANCE = { melody:0.75, harmony:0.75, bass:0.7, decoration:0.7 };
+const atmoFit = (id, moods) => moods.filter(m => ATMO[id].moods.includes(m)).length / Math.max(1, moods.length);
+function atmoWeighted(list, moods) {
+    const w = list.map(a => 0.05 + Math.pow(atmoFit(a.id, moods), 2)); let r = Math.random() * w.reduce((x, y) => x + y, 0);
+    for (let i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) return list[i].id; }
+    return list.length ? list[list.length - 1].id : null;
+}
+/* layers — только те слои, где ни вы, ни уже звучащая музыка не задали инструмент. Не все новые сразу. */
+function atmoEnsemble(moods, layers, taken) {
+    const out = {};
+    if (!ctl.atmoOn) return out;
+    const calm = moods.reduce((a, m) => a + (ATMO_CALM[m] !== undefined ? ATMO_CALM[m] : 0.3), 0) / Math.max(1, moods.length);
+    if (Math.random() >= calm) return out;                       // энергичной музыке эта палитра чаще не нужна
+    const used = new Set(taken);
+    layers.forEach(layer => {
+        const c = ATMO_INSTRUMENTS.filter(a => a.roles.includes(layer) && !used.has(a.id) && instAllowed(a.id, layer) && atmoFit(a.id, moods) > 0);
+        if (!c.length || (layer !== 'atmo' && Math.random() >= ATMO_CHANCE[layer])) return;
+        out[layer] = atmoWeighted(c, moods); used.add(out[layer]);
+    });
+    return out;
+}
+/* Инструмент атмосферного слоя (долгий фон). null — слоя в композиции не будет. */
+function resolveAtmoInstrument(moods, existingNotes, ensemblePick) {
+    if (!ctl.perm.atmo) return null;
+    const manual = manualInstFor('atmo'); if (manual) return manual;
+    if (ctl.single) return null;
+    const old = mostFrequentInstrumentInLayer(existingNotes, 'atmo');
+    if (old) return instAllowed(old, 'atmo') ? old : null;
+    return ensemblePick || null;
+}
+/* Долгие тихие звуки на два такта: основа и квинта аккорда. */
+function atmoBar(chord, t0, beat, beats, inst, vol, out) {
+    if (!inst || !chord.notes.length) return;
+    const high = inst === 'ghost_glass', notes = high ? [chord.notes[2] || chord.notes[0]] : [chord.notes[0], chord.notes[2] || chord.notes[0]];
+    notes.forEach((note, i) => out.push({ note, duration: beats, durationSeconds: beats * beat * 0.96, startTimeOffsetSeconds: t0 + i * 0.02, instrument: inst, bpm: Math.round(60 / beat),
+        layer: 'decoration', role: 'atmo', octave: high ? 1 : 0, echo: 'none', volumeFactor: Math.max(0.2, Math.min(0.8, vol)) }));
 }
 function allowedDrumFor(piece) {
     const re = { kick: /kick/, snare: /snare|clap|rim/, clap: /clap|snare/, rim: /rim|snare/, hat: /hat|shaker/, ohat: /open|hat/, ride: /ride|hat/, shaker: /shaker|hat/, tomH: /tom/, tomM: /tom/, tomL: /tom/, crash: /crash|cymbal/ }[piece];
-    const pool = allInstIds().filter(id => instAllowed(id) && instrumentCategory(id) === 'drums');
+    const pool = allInstIds().filter(id => instAllowed(id, 'drums') && instrumentCategory(id) === 'drums');
     const m = pool.find(id => re && re.test(id));
     if (m) return m;
     return (piece === 'kick' || piece === 'snare') && pool.length ? pool[0] : null;
 }
 function drumKit(c) {
-    const k = drumKitRaw(c), forced = singleInstFor('drums') || userSelectedInstruments.drums;
+    const k = drumKitRaw(c), forced = singleInstFor('drums') || manualInstFor('drums');
     if (forced) { for (const p in k) k[p] = forced; return k; }
-    for (const p in k) if (!instAllowed(k[p])) k[p] = allowedDrumFor(p);
+    for (const p in k) if (!instAllowed(k[p], 'drums')) k[p] = allowedDrumFor(p);
     return k;
 }
 function fitN(g, ctx) { const f = fitG(g, ctx), r = currentRandomness - 0.25; return r > 0 ? f + (Math.random() - 0.5) * r * 6 : f; }
@@ -2610,6 +3614,48 @@ function planForm(c, H) {
 
 /* ---------- интерфейс ---------- */
 let instListMode = 'pick';
+const ATMO_LAYER_DEF = [['melody','Мелодия'],['harmony','Гармония'],['bass','Бас'],['decoration','Украшения'],['atmo','Атмосфера']];
+const atmoPermitted = id => !ctl.black.has(id) && (!ctl.white.size || ctl.white.has(id));
+function atmoPreview(id) {
+    const a = ATMO[id], low = a.roles.includes('bass'), long = a.roles.includes('atmo');
+    const seq = long ? [['C4', 0], ['G4', 0]] : low ? [['C3', 0], ['G3', 0.45], ['C4', 0.9]] : [['C4', 0], ['E4', 0.32], ['G4', 0.64], ['B4', 0.96]];
+    seq.forEach(([n, t]) => setTimeout(() => playNote(n, long ? 2.2 : a.preview * 0.7, id, low ? -1 : 0, 'none', 0.85), t * 1000));
+}
+function renderAtmoPanel() {
+    const rows = document.getElementById('atmoRows'); if (!rows) return;
+    document.getElementById('atmoMaster').classList.toggle('on', ctl.atmoOn);
+    document.getElementById('atmoLayerChips').innerHTML = ATMO_LAYER_DEF.map(([k, n]) => `<button class="perm-chip${ctl.atmoLayers[k] ? ' on' : ''}" data-atmo-layer="${k}">${n}</button>`).join('');
+    rows.innerHTML = ATMO_INSTRUMENTS.map(a => {
+        const ok = atmoPermitted(a.id), mine = LAYER_ROWS.filter(r => userSelectedInstruments[r.key] === a.id);
+        return `<div class="atmo-row" data-id="${a.id}"><button class="atmo-play" title="Прослушать" aria-label="Прослушать">▶</button><b>${a.name}</b>
+            <button data-atmo="allow" class="${ok ? 'active' : ''}">Разрешить ИИ</button><button data-atmo="deny" class="${ok ? '' : 'active'}">Запретить ИИ</button>
+            <select aria-label="Выбрать вручную"${ok ? '' : ' disabled'}><option value="">${mine.length ? 'Вручную: ' + mine.map(r => r.label).join(', ') : 'Выбрать вручную для слоя…'}</option>
+            ${LAYER_ROWS.map(r => `<option value="${r.key}">${userSelectedInstruments[r.key] === a.id ? '✓ ' : ''}${r.label}</option>`).join('')}</select></div>`;
+    }).join('');
+    const manual = LAYER_ROWS.filter(r => isAtmo(userSelectedInstruments[r.key]) && atmoPermitted(userSelectedInstruments[r.key]));
+    const note = document.getElementById('atmoNote');
+    note.style.display = manual.length ? '' : 'none';
+    note.textContent = manual.length ? 'Назначенные вручную инструменты ИИ использует всегда, даже если переключатель выключен.' : '';
+}
+function initAtmoPanel() {
+    const box = document.getElementById('atmoSection'); if (!box) return;
+    box.addEventListener('click', e => {
+        const t = e.target.closest('button'); if (!t) return;
+        const row = t.closest('.atmo-row'), id = row && row.dataset.id;
+        if (t.classList.contains('atmo-play')) { atmoPreview(id); return; }
+        if (t.id === 'atmoMaster') ctl.atmoOn = !ctl.atmoOn;
+        else if (t.dataset.atmoLayer) ctl.atmoLayers[t.dataset.atmoLayer] = !ctl.atmoLayers[t.dataset.atmoLayer];
+        else if (t.dataset.atmo === 'allow') { ctl.black.delete(id); if (ctl.white.size) ctl.white.add(id); }
+        else if (t.dataset.atmo === 'deny') { ctl.black.add(id); ctl.white.delete(id); }
+        else return;
+        ctlSave(); ctlRefresh(); renderInstrumentLibraryList();
+    });
+    box.addEventListener('change', e => {
+        const row = e.target.closest('.atmo-row'), layer = e.target.value; if (!row || !layer) return;
+        userSelectedInstruments[layer] = userSelectedInstruments[layer] === row.dataset.id ? null : row.dataset.id;   // повторный выбор снимает назначение
+        saveLayerSel(); syncInstrumentSelectionUI(); ctlRefresh(); markDirty();
+    });
+}
 const CTL_MODES = [['auto', 'Авто'], ['major', 'Мажор'], ['minor', 'Минор'], ['dorian', 'Дорийский'], ['mixolydian', 'Миксолидийский'], ['lydian', 'Лидийский'], ['phrygian', 'Фригийский'], ['harmmin', 'Гармонический минор']];
 const CTL_SELECTS = [
     ['drumStyle', 'Рисунок ударных', [['auto', 'Авто'], ['fourfloor', 'Четыре четверти'], ['rock', 'Рок-бит'], ['halftime', 'Половинный бит'], ['broken', 'Ломаный ритм'], ['swing', 'Свинг на райде'], ['sparse', 'Лёгкий ритм']]],
@@ -2662,6 +3708,7 @@ function ctlRender() {
     if (typeof renderInstrumentLibraryList === 'function') renderInstrumentLibraryList();
 }
 function ctlRefresh() {
+    renderAtmoPanel();
     const s1 = document.getElementById('ctlSum'); if (s1) s1.textContent = ctlSummaryText();
     const s2 = document.getElementById('ctlInstSum'); if (s2) s2.textContent = instSummaryText();
     const s3 = document.getElementById('instLimitSummary'); if (s3) s3.textContent = instSummaryText();
@@ -2677,6 +3724,9 @@ function ctlRefresh() {
 }
 function initCtl() {
     try { const raw = localStorage.getItem(CTL_KEY); if (raw) ctlApply(JSON.parse(raw)); } catch (_) {}
+    try { const raw = localStorage.getItem(LAYER_SEL_KEY); if (raw) { Object.assign(userSelectedInstruments, JSON.parse(raw)); syncInstrumentSelectionUI(); } } catch (_) {}
+    initAtmoPanel();
+    initRealUI();
     const body = document.getElementById('ctlBody'); if (!body) return;
     ctlRender();
     body.addEventListener('click', e => {
@@ -2730,7 +3780,8 @@ function mostFrequentInstrumentInLayer(existingNotes, layer) {
     if (!existingNotes || existingNotes.length === 0) return null;
     const counts = {};
     existingNotes.forEach(n => {
-        if (n.layer !== layer || !n.instrument) return;
+        const l = n.role === 'atmo' ? 'atmo' : n.layer;          // долгий фон считается отдельным слоем
+        if (l !== layer || !n.instrument) return;
         counts[n.instrument] = (counts[n.instrument] || 0) + 1;
     });
     let best = null, bestCount = 0;
@@ -2738,20 +3789,26 @@ function mostFrequentInstrumentInLayer(existingNotes, layer) {
     return best;
 }
 
-function resolveInstrumentForLayer(style, layer, existingNotes) {
+/* Инструмент, который уже задан пользователем или музыкой (без подбора «по настроению»). */
+function fixedInstrumentForLayer(layer, existingNotes) {
     const one = singleInstFor(layer); if (one) return one;                       // 1. «только один инструмент»
-    if (userSelectedInstruments[layer]) return userSelectedInstruments[layer];   // 2. явный выбор для слоя
+    const manual = manualInstFor(layer); if (manual) return manual;              // 2. явный выбор для слоя
     const gp = globalInstrumentPreference;                                       // 3. инструмент с клавиш
-    if (ctl.useKeyInst && gp && layer !== 'drums' && (!(ctl.white.size || ctl.black.size) || instAllowed(gp))) return gp;
+    if (ctl.useKeyInst && gp && layer !== 'drums' && !ctl.black.has(gp) && (isAtmo(gp) ? instAllowed(gp, layer) : (!(ctl.white.size || ctl.black.size) || instAllowed(gp)))) return gp;
     const existing = mostFrequentInstrumentInLayer(existingNotes, layer);        // 4. уже звучащий в слое
-    if (existing && instAllowed(existing)) return existing;
-    return getBestInstrumentForLayer(style, layer, null);                        // 5. подбор по настроению с учётом разрешённых
+    if (existing && instAllowed(existing, layer)) return existing;
+    return null;
+}
+function resolveInstrumentForLayer(style, layer, existingNotes, ensemble) {
+    return fixedInstrumentForLayer(layer, existingNotes)
+        || (ensemble && ensemble[layer])                                         // 5. новые тембры по характеру
+        || getBestInstrumentForLayer(style, layer, null);                        // 6. подбор по настроению
 }
 
 /* Приводит все переключатели слоёв в интерфейсе в соответствие с
    userSelectedInstruments — вызывается после загрузки проекта/сброса. */
 function syncInstrumentSelectionUI() {
-    ['bass','harmony','melody','decoration','drums'].forEach(layer => {
+    ['bass','harmony','melody','decoration','atmo','drums'].forEach(layer => {
         const sel = document.getElementById('layerInst_' + layer);
         if (sel) sel.value = userSelectedInstruments[layer] || '';
     });
@@ -2904,7 +3961,7 @@ function buildBus(ctx) {
         echo[name] = input;
     });
 
-    return { dry, echo, masterVolume: 1, toneLow, toneHigh, glueComp, reverbWet };
+    return { dry, echo, masterVolume: 1, toneLow, toneHigh, glueComp, reverbWet, master: comp1 };
 }
 
 /* Импульсная характеристика для реверба: экспоненциально затухающий
@@ -3072,12 +4129,24 @@ function synthesizePercussive(ctx, p, freq, startAt, vol, output, sources) {
     }
 }
 
-function buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol) {
+function buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol, velocity) {
     const output = ctx.createGain();
     output.gain.value = 1;
     const sources = [];
 
-    if (inst === 'bell') {
+    if (isAtmo(inst)) {
+        buildAtmoNodes(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources);
+
+    } else if (REAL_MAP[inst] && buildRealNodes(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources)) {
+        /* сыграно записью настоящего инструмента */
+
+    } else if (DRUMS[inst]) {
+        buildDrumNodes(ctx, inst, startAt, vol, velocity, output, sources);
+
+    } else if (isStudio(inst)) {
+        buildAnyStudio(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources);
+
+    } else if (inst === 'bell') {
         const partials = [1, 2.756, 4.81];
         const amps     = [1, 0.45, 0.22];
         /* БАГ-ФИКС: пик считаем от реальной суммы гармоник, а не
@@ -3284,7 +4353,8 @@ function scheduleNoteOnBus(ctx, bus, note, startAt) {
     const vol = (note.volumeFactor !== undefined ? note.volumeFactor : 1) * (bus.masterVolume !== undefined ? bus.masterVolume : 1);
     const inst = note.instrument || 'realpiano';
 
-    const { output, sources } = buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol);
+    const velocity = note.volumeFactor !== undefined ? note.volumeFactor : 1;   // сила ноты без общей громкости
+    const { output, sources } = buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol, velocity);
 
     /* ====== V3.0: СТЕРЕО-ШИРИНА ======
        У каждого слоя своё "место" в панораме (бас и мелодия — по центру,
@@ -3322,7 +4392,14 @@ function scheduleNoteOnBus(ctx, bus, note, startAt) {
        до него больше "никому нет дела". Цепляемся к onended реальных
        осцилляторов/буферов — это сэмпл-точный момент, без гадания на
        глаз, когда нота правда закончила звучать. */
-    const outputEntry = { output, send, panNode };
+    let air = null;
+    const airAmount = isAtmo(inst) ? ATMO[inst].air : realAir(inst);
+    if (airAmount > 0) {
+        air = ctx.createGain(); air.gain.value = airAmount;
+        output.connect(air); air.connect(atmoAirInput(ctx, bus));
+    }
+
+    const outputEntry = { output, send, panNode, air };
     activeOutputs.push(outputEntry);
 
     /* ВТОРОЙ БАГ-ФИКС (звук был "обрезанным" у piano/realpiano/drum):
@@ -3344,6 +4421,7 @@ function scheduleNoteOnBus(ctx, bus, note, startAt) {
         try { output.disconnect(); } catch (e) {}
         if (send) { try { send.disconnect(); } catch (e) {} }
         if (panNode) { try { panNode.disconnect(); } catch (e) {} }
+        if (air) { try { air.disconnect(); } catch (e) {} }
         /* самоочистка: как только ВСЕ узлы ноты естественно закончили
            звучать, убираем их из обоих списков, чтобы те не росли
            бесконечно при долгой игре/большом треке. */
@@ -3360,12 +4438,14 @@ function scheduleNoteOnBus(ctx, bus, note, startAt) {
 }
 
 function stopAllMusic() {
+    playToken++;                                   // отменяет отложенный из-за загрузки запуск
     activeSources.forEach(s => { try { s.stop(0); } catch (e) {} });
     activeSources = [];
     /* Та же очистка графа, что и при естественном завершении ноты —
        но немедленно, для нот, которые пользователь остановил раньше
        срока (иначе их узлы остались бы подключены навсегда). */
-    activeOutputs.forEach(({ output, send, panNode }) => {
+    activeOutputs.forEach(({ output, send, panNode, air }) => {
+        if (air) { try { air.disconnect(); } catch (e) {} }
         try { output.disconnect(); } catch (e) {}
         if (send) { try { send.disconnect(); } catch (e) {} }
         if (panNode) { try { panNode.disconnect(); } catch (e) {} }
@@ -3400,12 +4480,20 @@ function playNote(noteName, durationSec = 0.6, instrument = null, forcedOctave =
 /* Воспроизведение всего паттерна — все ноты планируются заранее на
    точной аудио-шкале времени AudioContext, без setTimeout-джиттера,
    поэтому звук не "лагает" и не рассыпается на длинных треках. */
-function playMelody(mel) {
+let playToken = 0;
+function playMelody(mel, ready) {
     if (!mel || mel.length === 0) {
         aiSay('empty');
         return;
     }
     stopAllMusic();
+    if (!ready && realMissing(mel).length) {
+        const token = playToken;
+        getAudioCtx().resume();
+        setStatus('Загружаю реалистичные звуки…');
+        realEnsure(mel, 12000).then(() => { if (token === playToken) playMelody(mel, true); });
+        return;
+    }
     const ctx = getAudioCtx();
     if (ctx.state === 'suspended') ctx.resume();
     liveBus.masterVolume = currentVolume;
@@ -4021,15 +5109,22 @@ function prepareAiProfile(fresh) {
        для improve/bridge (значит и addHarmonySupportUnderUserNotes
        получит уже разрешённые инструменты). */
     const styleForMapping = currentStyles[0];
+    const moods = currentStyles.length ? currentStyles : ['happy'];
+    const openLayers = ['melody','harmony','bass','decoration'].filter(l => !fixedInstrumentForLayer(l, melody));
+    const taken = ['melody','harmony','bass','decoration','atmo'].map(l => fixedInstrumentForLayer(l, melody)).filter(Boolean);
+    const hasAtmo = melody.some(n => n.role === 'atmo');
+    const ens = atmoEnsemble(moods, hasAtmo ? openLayers : openLayers.concat('atmo'), taken);
     profile.instruments = {
         ...profile.instruments,
-        bass:       resolveInstrumentForLayer(styleForMapping, 'bass', melody),
-        harmony:    resolveInstrumentForLayer(styleForMapping, 'harmony', melody),
-        melody:     resolveInstrumentForLayer(styleForMapping, 'melody', melody),
-        decoration: resolveInstrumentForLayer(styleForMapping, 'decoration', melody),
+        bass:       resolveInstrumentForLayer(styleForMapping, 'bass', melody, ens),
+        harmony:    resolveInstrumentForLayer(styleForMapping, 'harmony', melody, ens),
+        melody:     resolveInstrumentForLayer(styleForMapping, 'melody', melody, ens),
+        decoration: resolveInstrumentForLayer(styleForMapping, 'decoration', melody, ens),
         drums:      resolveInstrumentForLayer(styleForMapping, 'drums', melody)
     };
     profile.instruments.bell = profile.instruments.decoration; // buildDecorationLayer читает .bell (алиас)
+    profile.instruments.atmo = resolveAtmoInstrument(moods, melody, ens.atmo);
+    if (profile.instruments.harmony === 'dawn_pad' && ctl.harmPat === 'auto') profile.__harmPattern = 'block';
 
     /* V1.5: то, что уже сыграно/сгенерировано, тонко влияет на паузы
        и акценты — если уже плотно, добавляем воздуха; если ноты уже
@@ -4193,6 +5288,7 @@ function aiGenerateFull() {
                     }
                     if (section.layers.decoration)
                         buildDecorationLayer(chord, t0, t1, beat, bpm, blockProfile, sectionNotes);
+                    if (chords.indexOf(chord) % 2 === 0) atmoBar(chord, t0, beat, 8, profile.instruments.atmo, 0.45, sectionNotes);
                     if (section.layers.drums) {
                         const before = sectionNotes.length;
                         buildDrumLayer(chord, t0, t1, beat, bpm, blockProfile, sectionNotes);
@@ -4514,12 +5610,13 @@ function renderInstrumentLibraryList() {
                 const t = instListMode === 'allow' ? ctl.white : ctl.black, o = instListMode === 'allow' ? ctl.black : ctl.white;
                 if (t.has(p.id)) t.delete(p.id); else { t.add(p.id); o.delete(p.id); }
                 ctlSave(); const st = wrap.scrollTop; renderInstrumentLibraryList(); wrap.scrollTop = st; ctlRefresh();
-                playNote('C4', 0.4, p.id, 0, 'none', 0.7); return;
+                playNote('C4', isAtmo(p.id) ? ATMO[p.id].preview : 0.4, p.id, 0, 'none', 0.7); return;
             }
             currentInstrument = p.id;
             globalInstrumentPreference = p.id;
             updateActiveButtons();
-            playNote('C4', 0.55, p.id, 0, 'none', 0.85);
+            realEnsure([{ instrument: p.id, note: 'C4' }], 8000).then(() => playNote('C4', isAtmo(p.id) ? ATMO[p.id].preview : 0.9, p.id, 0, 'none', 0.85));
+            realWarm(p.id, currentOctave);
         });
         wrap.appendChild(row);
     });
@@ -4541,6 +5638,7 @@ const LAYER_ROWS = [
     { key:'harmony',    label:'Гармония' },
     { key:'melody',     label:'Мелодия' },
     { key:'decoration', label:'Украшения' },
+    { key:'atmo',       label:'Атмосфера' },
     { key:'drums',      label:'Барабаны' }
 ];
 const LEGACY_INST_LABEL = { piano:'Guitar (legacy)', realpiano:'Piano (legacy)', bell:'Bell (legacy)', trumpet:'Trumpet (legacy)', violin:'Violin (legacy)', drum:'Drum (legacy)' };
@@ -4575,12 +5673,12 @@ function initLayerInstrumentUI() {
         sel.value = userSelectedInstruments[row.key] || '';
         sel.addEventListener('change', () => {
             userSelectedInstruments[row.key] = sel.value || null;
-            markDirty();
+            saveLayerSel(); ctlRefresh(); markDirty();
         });
     });
     document.getElementById('resetLayerInstBtn').addEventListener('click', () => {
         LAYER_ROWS.forEach(row => { userSelectedInstruments[row.key] = null; });
-        syncInstrumentSelectionUI();
+        saveLayerSel(); syncInstrumentSelectionUI(); ctlRefresh();
         markDirty();
         setStatus('Выбор инструментов по слоям сброшен на «Авто».');
     });
@@ -4744,12 +5842,13 @@ function roUpd(pct, sec, phase) {
    перерисовывает прогресс-бар — как у Suno. Звук 100% совпадает
    с живым воспроизведением, т.к. используется тот же синтез. */
 async function renderMelodyToBuffer(mel, volume, onProgress) {
-    const SR = 44100, CHUNK = 15, TAIL = 2.5;
+    const SR = 44100, CHUNK = 15, TAIL = 4.5;   // у новых тембров хвосты длиннее
     const sorted = mel.slice().sort((a,b)=>a.startTimeOffsetSeconds-b.startTimeOffsetSeconds);
     let totalTime = 0.5;
     sorted.forEach(n=>{const e=n.startTimeOffsetSeconds+n.durationSeconds;if(e>totalTime)totalTime=e;});
     totalTime += TAIL;
     const totalSamples = Math.ceil(totalTime*SR);
+    if (realMissing(sorted).length) { if (onProgress) onProgress(0, totalTime, 'Загружаю реалистичные звуки…'); await realEnsure(sorted); }
     const outL = new Float32Array(totalSamples);
     const outR = new Float32Array(totalSamples);
     const numChunks = Math.ceil(totalTime/CHUNK);
@@ -5030,7 +6129,7 @@ function applyTargetedEdit(elements, intensity, locks, opts) {
             if (Math.random() > intensity) return; // интенсивность = вероятность правки этого блока
             if (!job.guard(profile)) return;
 
-            result = result.filter(n => !(n.layer === job.layerName &&
+            result = result.filter(n => !(n.layer === job.layerName && n.role !== 'atmo' &&
                 n.startTimeOffsetSeconds >= b.t0 - 0.001 && n.startTimeOffsetSeconds < b.t1 - 0.001));
 
             const secProfile = { ...profile, melodyOctave: profile.melodyOctave + (b.section.octaveShift || 0) };
@@ -5047,14 +6146,17 @@ function applyTargetedEdit(elements, intensity, locks, opts) {
        если для слоя явно выбран инструмент (userSelectedInstruments) —
        он никогда не меняется, даже при точечной правке. */
     if (elements.has('instruments') && !locks.has('instruments')) {
-        const style = currentStyles[0];
-        result.forEach(n => {
+        const style = currentStyles[0], swap = {};
+        result.slice().forEach(n => {
             if (!n.layer) return;
             if (sectionFilterActive && n.section && !sectionKeys.includes(n.section)) return;
-            if (userSelectedInstruments[n.layer]) return; // явный выбор — неприкосновенен
+            const role = n.role === 'atmo' ? 'atmo' : n.layer, manual = manualInstFor(role);
+            if (manual && n.instrument === manual) return;   // явный выбор — неприкосновенен
             if (Math.random() > intensity) return;
-            const best = resolveInstrumentForLayer(style, n.layer, result);
-            if (best !== n.instrument) { n.instrument = best; changed = true; }
+            if (!(role in swap)) swap[role] = role === 'atmo' ? resolveAtmoInstrument(currentStyles, result.filter(Boolean), atmoEnsemble(currentStyles, ['atmo'], []).atmo) : resolveInstrumentForLayer(style, role, result.filter(Boolean));
+            const best = swap[role];
+            if (best && best !== n.instrument) { result[result.indexOf(n)] = { ...n, instrument: best }; changed = true; }   // копия: варианты не портят оригинал
+            else if (!best && !instAllowed(n.instrument, role)) { result[result.indexOf(n)] = null; changed = true; }   // фон запрещён — убираем
         });
     }
 
@@ -5071,6 +6173,7 @@ function applyTargetedEdit(elements, intensity, locks, opts) {
         changed = true;
     }
 
+    result = result.filter(Boolean);
     result.sort((a,b)=>a.startTimeOffsetSeconds-b.startTimeOffsetSeconds);
     return { melody: result, changed };
 }
@@ -5286,8 +6389,14 @@ function applySettings(s) {
     userSelectedInstruments = s.userSelectedInstruments
         ? { ...s.userSelectedInstruments }
         : { bass:null, harmony:null, melody:null, decoration:null, drums:null };
+    saveLayerSel(); syncInstrumentSelectionUI();
     globalInstrumentPreference = s.globalInstrumentPreference !== undefined ? s.globalInstrumentPreference : null;
-    if (s.ctl) { ctlApply(s.ctl); if (typeof ctlRefresh === 'function') ctlRefresh(); if (typeof renderInstrumentLibraryList === 'function') renderInstrumentLibraryList(); }
+    if (s.ctl) {
+        const keep = s.ctl.atmoOn === undefined ? { atmoOn: ctl.atmoOn, atmoLayers: { ...ctl.atmoLayers } } : null;   // старый проект не сбрасывает новые настройки
+        ctlApply(keep ? { ...s.ctl, ...keep } : s.ctl);
+        try { localStorage.setItem(CTL_KEY, JSON.stringify(ctlSnapshot())); } catch (_) {}
+    }
+    if (s.ctl) { if (typeof ctlRefresh === 'function') ctlRefresh(); if (typeof renderInstrumentLibraryList === 'function') renderInstrumentLibraryList(); }
 
     syncControlsFromState();
     if (s.tempo) {
@@ -5631,7 +6740,7 @@ function previewNote(n) {
     try {
         const ctx = getAudioCtx();
         if (!liveBus) return;
-        scheduleNoteOnBus(ctx, liveBus, { ...n, durationSeconds: 0.22, volumeFactor: (n.volumeFactor!==undefined?n.volumeFactor:0.8) }, ctx.currentTime);
+        scheduleNoteOnBus(ctx, liveBus, { ...n, durationSeconds: isAtmo(n.instrument) ? ATMO[n.instrument].preview * 0.6 : 0.22, volumeFactor: (n.volumeFactor!==undefined?n.volumeFactor:0.8) }, ctx.currentTime);
     } catch (e) {}
 }
 
@@ -6346,7 +7455,7 @@ function aiSuggestContinuation() {
             const note = pickNextNote(profile.chordProgression[i % profile.chordProgression.length].notes, prevNote, profile.melodyOctave, currentRandomness);
             fresh.push({ id:'n'+Date.now().toString(36)+Math.floor(Math.random()*999)+letter,
                 note, duration:dur, durationSeconds: dur*beat, startTimeOffsetSeconds: t,
-                instrument: last.instrument, bpm, layer:'melody', octave:last.octave||0, echo:last.echo||'none', volumeFactor:0.85 });
+                instrument: aiSafeInst(last.instrument, 'melody'), bpm, layer:'melody', octave:last.octave||0, echo:last.echo||'none', volumeFactor:0.85 });
             t += dur*beat; prevNote = note;
         }
         variants[letter] = fresh;
@@ -6596,6 +7705,7 @@ function init() {
         btn.addEventListener('click', () => {
             currentInstrument = btn.dataset.inst;
             globalInstrumentPreference = btn.dataset.inst;
+            realWarm(currentInstrument, currentOctave);
             updateActiveButtons();
             aiSay('instrumentChange', { instrument: currentInstrument });
         }));
@@ -7604,6 +8714,7 @@ function addHarmonySupportUnderUserNotes(userNotes, profile, out, layers) {
         if (L.includes('bass') && (!profile.skipBass || layers)) buildBassLayer(chord, t0, t1, beat, bpm, profile, out);
         if (L.includes('harmony')) buildHarmonyLayer(chord, t0, t1, beat, bpm, profile, out);
         if (L.includes('drums') && (profile.useDrums || layers)) buildDrumLayer(chord, t0, t1, beat, bpm, profile, out);
+        if (!layers && b % 2 === 0) atmoBar(chord, t0, beat, Math.min(8, (e - t0) / beat), profile.instruments && profile.instruments.atmo, 0.42, out);
     });
     BRAIN = { key, plan };
     return BRAIN;
@@ -7647,11 +8758,11 @@ function liveReply() {
     COMP.startSection({ type: 'verse' }); COMP.bar = 1;                       // ответ, а не повтор
     const plan = planChords(key, null, 2, true, true), out = [];
     plan.forEach((chord, b) => smartBar(chord, b * 4 * beat, (b + 1) * 4 * beat, beat, bpm, { ...profile, silenceProbability: 0.1 }, out));
-    const ctx = getAudioCtx(), t0 = ctx.currentTime + 0.15;
+    const ctx = getAudioCtx(), t0 = ctx.currentTime + 0.15, replyInst = aiSafeInst(currentInstrument, 'melody');
     out.forEach(n => {
-        setTimeout(() => playNote(n.note, n.durationSeconds, currentInstrument, currentOctave, currentEcho, 0.85), n.startTimeOffsetSeconds * 1000 + 150);
+        setTimeout(() => playNote(n.note, n.durationSeconds, replyInst, currentOctave, currentEcho, 0.85), n.startTimeOffsetSeconds * 1000 + 150);
         if (isRecording) melody.push({ note: n.note, duration: n.duration, durationSeconds: n.durationSeconds, startTimeOffsetSeconds: recordBaseOffset + Math.max(0, t0 + n.startTimeOffsetSeconds - recordStartTime),
-            instrument: currentInstrument, bpm, octave: currentOctave, echo: currentEcho, volumeFactor: 0.85, layer: 'decoration', aiLayer: 'live', origin: 'ai' });
+            instrument: replyInst, bpm, octave: currentOctave, echo: currentEcho, volumeFactor: 0.85, layer: 'decoration', aiLayer: 'live', origin: 'ai' });
     });
     if (isRecording && out.length) markDirty();
     aiThoughts([`Слышу: ${keyName(key)}${mo ? ', мотив из ' + mo.dur.length + ' нот' : ''}. Отвечаю фразой…`]);
@@ -8063,7 +9174,7 @@ function aiContinueSmart() {
     const st = polishMelody(mine, key, profile, beat);
     const stats = st.rhythm + st.off + st.leaps + st.strong + st.cad + st.merged;
     /* какие слои звучат в треке — только их и продолжаем; рисунок баса/гармонии берём из трека */
-    const has = l => melody.some(n => n.layer === l), L = { harmony: has('harmony'), bass: has('bass'), drums: has('drums'), decoration: has('decoration') };
+    const has = l => melody.some(n => n.layer === l && n.role !== 'atmo'), L = { harmony: has('harmony'), bass: has('bass'), drums: has('drums'), decoration: has('decoration') };
     const medBeats = l => { const a = melody.filter(n => n.layer === l).map(n => (n.duration || 1)).sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; };
     if (L.bass) { const d = medBeats('bass'); profile.__bassPattern = d >= 3 ? 'pedal' : d >= 1.8 ? 'rootfifth' : d >= 0.9 ? 'pulse' : 'eighths'; }
     if (L.harmony) {
@@ -8107,6 +9218,8 @@ function aiContinueSmart() {
     const mo = userG.length >= 3 ? { dur: userG } : null, dev = null;
     masterPass(out);
     if (!L.decoration) for (let i = out.length - 1; i >= 0; i--) if (out[i].layer === 'decoration') out.splice(i, 1);
+    if (profile.instruments.atmo && (melody.some(n => n.role === 'atmo') || manualInstFor('atmo')))
+        for (let b = 0; b < plan.length; b += 2) atmoBar(plan[b], start + b * 4 * beat, beat, 8, profile.instruments.atmo, 0.45, out);
     out.forEach(n => { n.aiLayer = 'cont'; n.origin = 'ai'; n.moodColor = profile.color; n.sectionLabel = 'Продолжение'; });
     melody = melody.concat(out).sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
     $('chordBadge').textContent = plan.map(c => c.label).join(' - ');
@@ -8298,7 +9411,8 @@ function fitG(g, ctx) {
     return s;
 }
 function evolve(ctx, seeds, pop, gens, log) {
-    let P = seeds.map(g => normG(g, ctx.L)); while (P.length < pop) P.push(normG(randGenome(ctx.c, ctx.S, ctx.L, ctx), ctx.L));
+    const top = ctx.S.length - 1;                                   // у другой тональности ступеней может быть меньше
+    let P = seeds.map(g => normG(g.map(e => ({ ...e, g: clampN(e.g, 0, top) })), ctx.L)); while (P.length < pop) P.push(normG(randGenome(ctx.c, ctx.S, ctx.L, ctx), ctx.L));
     let sc = P.map(g => ({ g, f: fitN(g, ctx) })), first = null;
     for (let gen = 0; gen < gens; gen++) {
         sc.sort((a, b) => b.f - a.f); if (gen === 0) first = sc[0].f;
@@ -8318,6 +9432,7 @@ function makeCtx(c, S, chordsByBar, end, extra) {
     return Object.assign({ c, S, L, end, perBar: c.density, pcsAt: b => pcsBeat[Math.min(L - 1, Math.floor(b))], hist: [], start: null }, extra || {});
 }
 function varyG(g, ctx, amt) {                                     // вариация: узнаваемая, но не копия; конец подгоняется под аккорды
+    g = g.map(e => ({ ...e, g: clampN(e.g, 0, ctx.S.length - 1) }));   // у разделов с другой тональностью диапазон ступеней может быть короче
     let v = g.map(e => ({ ...e })); for (let i = 0; i < amt; i++) { const cut = ctx.L * 0.3; const m = mutate(v, ctx); v = m.map((e, k) => (e.b < cut && v[k] ? v[k] : e)); v = normG(v, ctx.L); }
     return evolve(ctx, [v, g], 28, 7, { evals: 0, mel: [] }).g;
 }
@@ -8381,7 +9496,7 @@ function genomeToNotes(g, S, t0, beat, o) {
     return g.map(e => {
         const strong = e.b % 2 === 0, sw = (o.swing && e.b % 1 === 0.5) ? o.swing * beat * 0.5 : 0, ts = t0 + e.b * beat + sw;
         const vf = o.vol(ts) * (strong ? 1.06 : 0.92) * R(0.94, 1.04);
-        return { note: PR_PITCHES[S[e.g]], duration: e.d, durationSeconds: e.d * beat * o.art, startTimeOffsetSeconds: ts, instrument: o.inst, bpm: Math.round(60 / beat), layer: o.layer || 'melody',
+        return { note: PR_PITCHES[S[Math.min(e.g, S.length - 1)]], duration: e.d, durationSeconds: e.d * beat * o.art, startTimeOffsetSeconds: ts, instrument: o.inst, bpm: Math.round(60 / beat), layer: o.layer || 'melody',
                  octave: o.oct, echo: o.echo, volumeFactor: Math.min(1.4, vf) };
     });
 }
@@ -8406,7 +9521,7 @@ async function composeSongInner() {
     const profile = prepareAiProfile(false), moods = currentStyles.slice();
     setStatus('ИИ думает: придумываю концепцию…'); await ctlTick();
     const c = makeConcept(moods, H), beat = 60 / c.bpm, barT = 4 * beat, form = planForm(c, H), secs = form.secs;
-    const insts = { melody: profile.instruments.melody, harmony: profile.instruments.harmony, bass: profile.instruments.bass, deco: profile.instruments.decoration || profile.instruments.bell || profile.instruments.melody };
+    const insts = { atmo: profile.instruments.atmo, melody: profile.instruments.melody, harmony: profile.instruments.harmony, bass: profile.instruments.bass, deco: profile.instruments.decoration || profile.instruments.bell || profile.instruments.melody };
     const kit = drumKit(c), dstyle = drumStyle(c), art = clampN(0.75 + (1 - c.v.en) * 0.35 + c.v.spa * 0.1, 0.7, 1.15);
     profile.__trackDuration = form.bars * barT;
     const ef = t => energyFactorAt(profile, t) / 0.7;
@@ -8436,6 +9551,7 @@ async function composeSongInner() {
         const chordsBars = []; progs.forEach(P => P.forEach(sp => chordsBars.push(specChord(keyS, sp))));
         /* мелодия раздела */
         const pat = { ...pickPat(g, sec.energy) }, melPh = [];
+        if (insts.harmony === 'dawn_pad') pat.harm = 'pad';           // медленной атаке нужны долгие аккорды
         const L = { melody: true, harmony: true, bass: sec.energy >= 0.3, drums: sec.energy >= 0.52, deco: sec.energy >= 0.75 || ((sec.type === 'chorus' || sec.type === 'bridge') && chance(0.55)) };
         if (sec.type === 'intro' || sec.type === 'outro') { L.melody = chance(0.5); L.bass = chance(0.5); L.drums = sec.energy >= 0.5 && chance(0.5); }
         if (sec.type === 'breakdown') { L.drums = false; L.bass = chance(0.4); L.melody = chance(0.6); }
@@ -8472,6 +9588,12 @@ async function composeSongInner() {
         });
         for (let b = 0; b < nTot; b++) {
             const t0 = tCur + b * barT, chord = chordsBars[b], nx = chordsBars[b + 1] || (secs[i + 1] ? null : chord), bi = b;
+            if (insts.atmo && b % 2 === 0 && sec.type !== 'drop' && sec.energy < 0.85) atmoBar(chord, t0, beat, Math.min(8, (nTot - b) * 4), insts.atmo, 0.5 - sec.energy * 0.12, out);
+            if (isAtmo(insts.deco) && ctl.perm.deco && b % 2 === 1 && chance(0.55)) {          // ненавязчивые детали
+                const dn = choice(chord.notes.slice(1)) || chord.notes[0];
+                out.push({ note: dn, duration: 1, durationSeconds: beat, startTimeOffsetSeconds: t0 + choice([1.5, 2, 3, 3.5]) * beat, instrument: insts.deco, bpm: c.bpm, layer: 'decoration',
+                           octave: 1, echo: 'none', volumeFactor: R(0.25, 0.45) });
+            }
             if (L.harmony && bi >= entry.harmony) compBar(chord, cs, sec.energy, pat.harm, t0, beat, insts.harmony, profile.harmonyOctave, c.echo, vsec * ef(t0) * 0.9, out);
             if (L.bass && bi >= entry.bass) bassBar(chord, nx, cs, sec.energy, t0, beat, insts.bass, profile.bassOctave, vsec * ef(t0) * 0.95, out, pat.bass);
             if (L.drums && bi >= entry.drums) {
@@ -8512,7 +9634,10 @@ async function composeSongInner() {
     markDirty(); renderAnalysis();
     const eLog = log.mel, gain = eLog.length ? (eLog.reduce((a, x) => a + (x.last - x.first), 0) / eLog.length) : 0, MN = { melodyFirst: 'мелодия одна', padIntro: 'тихий пад', bassRiff: 'бас-рифф', drumsIn: 'ритм с первого такта', hookFirst: 'сразу припев', arpIntro: 'арпеджио', silenceLead: 'вступление после паузы' };
     const sim = sig ? Math.max(0, ...H.slice(0, -1).map(h => { if (!h.sig) return 0; const A = h.sig.iv.split(','), B = sig.iv.split(','); let m = 0; for (let k = 0; k < Math.min(A.length, B.length, 8); k++) if (A[k] === B[k]) m++; return m / 8; })) : 0;
+    const roleName = { melody: 'мелодия', harmony: 'гармония', bass: 'бас', deco: 'украшения', atmo: 'атмосфера' };
+    const newUsed = Object.keys(roleName).filter(k => isAtmo(insts[k]) && out.some(n => n.instrument === insts[k])).map(k => `${roleName[k]} — ${instLabel(insts[k])}`);
     const thoughts = [
+        ...(newUsed.length ? [`Новые тембры: ${newUsed.join(', ')}.`] : []),
         `${moodChosen ? 'Настроение, которое вы выбрали' : 'Настроение выбрал сам'}: «${moods.map(m => moodProfiles[m].label).join(' + ')}». Чувства → параметры: энергия ${Math.round(c.v.en * 100)}%, напряжение ${Math.round(c.v.ten * 100)}%, яркость ${Math.round(c.v.bri * 100)}%.`,
         `Придумал: ${keyName({ tonic: c.tonic, mode: c.mode, minor: c.key.minor })}${c.pent ? ' (мелодия на пентатонике)' : ''}, ${c.bpm} BPM${c.swing ? ', свинг' : ''}. Лад выбран по близости к настроению, а не из списка.`,
         `Форма «${form.fam === 'loop' ? 'электронная: нарастание и дроп' : form.fam === 'through' ? 'сквозная' : form.fam === 'twopart' ? 'двухчастная' : 'куплет-припев'}», ${form.bars} тактов: ${secs.map(s => SEC_RU[s.type]).join(' → ')}.`,
