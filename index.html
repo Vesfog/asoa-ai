@@ -1408,6 +1408,8 @@ I18N_X.forEach(r => I18N.push(r));
  ['Загружаю звуки инструментов…','Loading instrument sounds…','正在加载乐器音色…'],
  ['Записи инструментов: рояль — Salamander Grand Piano (Alexander Holm); остальные — FluidR3_GM (Frank Wen), конвертация gleitz/midi-js-soundfonts. Лицензия CC BY 3.0. Записи сокращены и выровнены по громкости.','Instrument recordings: grand piano from Salamander Grand Piano (Alexander Holm); others from FluidR3_GM (Frank Wen), converted by gleitz/midi-js-soundfonts. CC BY 3.0 license. Recordings are trimmed and loudness-matched.','乐器录音：三角钢琴来自 Salamander Grand Piano（Alexander Holm）；其他来自 FluidR3_GM（Frank Wen），由 gleitz/midi-js-soundfonts 转换。CC BY 3.0 许可。录音经过裁剪和响度调整。']
 ].forEach(r => I18N.push(r));
+[['Рок','Rock','摇滚'],['Электрогитары, мощные барабаны, соло','Electric guitars, punchy drums, solos','电吉他、强劲鼓点、独奏'],['Соло','Solo','独奏'],['Рифф','Riff','即兴段']
+].forEach(r => I18N.push(r));
 const I18N_MAP = new Map(); I18N.forEach(r => { if (!I18N_MAP.has(r[0])) I18N_MAP.set(r[0], r); });
 const I18N_RULES = [
     [/^Готово: «(.+)», (\d+) BPM\. Нажмите «Играть»\.$/, ['Done: "$1", $2 BPM. Press "Play".', '完成：“$1”，$2 BPM。请点击“播放”。']],
@@ -2110,6 +2112,27 @@ const moodProfiles = {
         dissonant: false, skipBass: false,
         /* стартовая кривая энергии этого настроения — медленный разгон к пику */
         defaultCurve: { start: 0.3, mid: 1.0, end: 0.9 }
+    },
+    rock: {
+        label: 'Рок',
+        description: 'Электрогитары, мощные барабаны, соло',
+        bpmLabel: '70 – 185 BPM',
+        color: '#8f8f8f',
+        bpmBase: 128, bpmVariance: 14,
+        chordProgression: [
+            { root: 'E', label: 'E5', notes: ['E3','B3','E4','B4'] },
+            { root: 'C', label: 'C5', notes: ['C3','G3','C4','G4'] },
+            { root: 'G', label: 'G5', notes: ['G3','D4','G4'] },
+            { root: 'D', label: 'D5', notes: ['D3','A3','D4','A4'] }
+        ],
+        rhythmWeights: { 0.5:5, 1:5, 2:2 },
+        harmonyDensity: 1,
+        melodyOctave: 1, bassOctave: -2, harmonyOctave: -1,
+        echoMode: 'short',
+        instruments: { bass:'rock_bass', harmony:'rock_rhythm_guitar', melody:'rock_lead_guitar', decoration:'rock_lead_guitar', bell:'rock_lead_guitar' },
+        bellFreq: 0.1, numCycles: 2,
+        useDrums: true,
+        endingStyle: 'abrupt'
     }
 };
 
@@ -2121,7 +2144,7 @@ const moodProfiles = {
    плюс добавляем лёгкую динамику акцентов всем стилям.
 ====================================================== */
 const ATMOSPHERIC_MOODS = ['sad', 'calm', 'nostalgic', 'mysterious', 'lullaby'];
-const ENERGETIC_MOODS   = ['crazy', 'drive', 'epic', 'scary'];
+const ENERGETIC_MOODS   = ['crazy', 'drive', 'epic', 'scary', 'rock'];
 Object.keys(moodProfiles).forEach(key => {
     const p = moodProfiles[key];
     const atmospheric = ATMOSPHERIC_MOODS.includes(key);
@@ -2882,6 +2905,7 @@ function realEnsure(list, limitMs) {
     return limitMs ? Promise.race([load, new Promise(r => setTimeout(r, limitMs))]) : load;
 }
 function realWarm(id, octave) {                      // клавиатура: заранее весь диапазон выбранного инструмента
+    if (ROCK[id]) { setTimeout(() => rockPrepare(PR_PITCHES.map(note => ({ instrument: id, note, octave: octave || 0 }))), 60); return; }
     if (REAL_MAP[id]) realEnsure(PR_PITCHES.map(note => ({ instrument: id, note, octave: octave || 0 })));
 }
 
@@ -2998,6 +3022,7 @@ function buildDrumNodes(ctx, id, startAt, vol, velocity, output, sources) {
 }
 /* сколько звука отправлять в общий «воздух» */
 function realAir(id) {
+    if (ROCK[id]) return ROCK[id].air;
     if (DRUMS[id]) return /kick/.test(id) ? 0 : 0.08;
     const c = instrumentCategory(id);
     if (/bass|tuba|didgeridoo/.test(id) || id === 'impact_hit') return /double_bass|tuba/.test(id) ? 0.05 : id === 'impact_hit' ? 0.1 : 0;
@@ -3286,6 +3311,585 @@ function buildAnyStudio(ctx, id, freq, startAt, durSec, vol, velocity, output, s
 }
 
 /* ======================================================
+   РОК: ЭЛЕКТРОГИТАРЫ И БАС
+   Физическая модель струны (Карплус–Стронг) → два каскада перегруза → «кабинет».
+   Ритм-гитара берёт пауэр-аккорд (тоника, квинта, октава) и искажает струны
+   вместе, как настоящий усилитель; записана двумя дублями — левый и правый.
+   Считается в браузере и кэшируется, сеть не нужна.
+====================================================== */
+const ROCK = {
+    rock_rhythm_guitar: { name: 'Rock Rhythm Guitar', strings: [[0, 1], [7, 0.85], [12, 0.6]], secs: 2.8, t60: 7, damp: 0.22, drive: 9, takes: 2, rel: 0.09, air: 0.04, level: 0.2 },
+    rock_mute_guitar:   { name: 'Rock Palm Mute',     strings: [[0, 1], [7, 0.8], [12, 0.35]], secs: 0.6, t60: 0.34, damp: 0.46, drive: 11, takes: 2, rel: 0.04, air: 0.02, level: 0.2 },
+    rock_lead_guitar:   { name: 'Rock Lead Guitar',   strings: [[0, 1]], secs: 4, t60: 9, damp: 0.18, drive: 14, takes: 1, rel: 0.16, air: 0.13, level: 0.2, vibrato: [5.6, 24], bend: 70 },
+    rock_bass:          { name: 'Rock Bass',          strings: [[0, 1]], secs: 2.8, t60: 6, damp: 0.42, drive: 2.2, takes: 1, rel: 0.07, air: 0, level: 0.2, bass: true }
+};
+const ROCK_LEVEL = {"rock_rhythm_guitar":0.161,"rock_mute_guitar":0.291,"rock_lead_guitar":0.143,"rock_bass":0.109};
+Object.keys(ROCK).forEach(id => addPreset('guitar', ROCK[id].name, id, { wave: 'sawtooth', attack: 0.004, decay: 0.3, sustain: 0.5, release: 0.15, filterType: 'lowpass', filterMul: 5, ampScale: 0.16 }));
+
+/* простые фильтры по всему буферу */
+function rockBiquad(x, sr, type, f, q, db) {
+    const w = 2 * Math.PI * f / sr, cs = Math.cos(w), al = Math.sin(w) / (2 * q), A = Math.pow(10, (db || 0) / 40);
+    let b0, b1, b2, a0, a1, a2;
+    if (type === 'lp') { b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = b0; a0 = 1 + al; a1 = -2 * cs; a2 = 1 - al; }
+    else if (type === 'hp') { b0 = (1 + cs) / 2; b1 = -1 - cs; b2 = b0; a0 = 1 + al; a1 = -2 * cs; a2 = 1 - al; }
+    else { b0 = 1 + al * A; b1 = -2 * cs; b2 = 1 - al * A; a0 = 1 + al / A; a1 = -2 * cs; a2 = 1 - al / A; }
+    b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) { const v = x[i], y = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = y; x[i] = y; }
+    return x;
+}
+function rockPeak(x) { let p = 0; for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (v > p) p = v; } return p || 1; }
+function rockString(out, sr, f, amp, t60, damp, bright, rnd, delay) {
+    const period = sr / f - damp, size = Math.floor(period) + 3, line = new Float32Array(size);
+    const n0 = Math.ceil(period), exc = new Float32Array(n0);
+    let lp = 0; for (let i = 0; i < n0; i++) { lp += bright * ((rnd() * 2 - 1) - lp); exc[i] = lp; }
+    const pick = Math.max(1, Math.floor(n0 * 0.14));           // место удара медиатором
+    const g = Math.pow(0.001, 1 / (f * t60)), start = Math.floor(delay * sr);
+    let w = 0, prev = 0;
+    for (let i = 0; i + start < out.length; i++) {
+        let r = w - period; while (r < 0) r += size;
+        const i0 = Math.floor(r), fr = r - i0, d = line[i0 % size] * (1 - fr) + line[(i0 + 1) % size] * fr;
+        let y = g * ((1 - damp) * d + damp * prev); prev = d;
+        if (i < n0) y += exc[i] - (i >= pick ? exc[i - pick] : 0);
+        line[w] = y; w = (w + 1) % size;
+        out[start + i] += y * amp;
+    }
+}
+function rockRender(id, midi, layer, take, sr) {
+    const P = ROCK[id], over = P.bass ? 1 : 2, osr = sr * over, len = Math.floor(P.secs * osr);
+    const rnd = atmoRng(midi * 131 + layer * 17 + take * 1009 + id.length), x = new Float32Array(len);
+    const f0 = 440 * Math.pow(2, (midi - 69) / 12), bright = [0.3, 0.55][layer] * (P.bass ? 0.7 : 1);
+    P.strings.forEach(([semi, amp], k) => rockString(x, osr, f0 * Math.pow(2, ((semi === 7 ? 7.02 : semi) + (rnd() - 0.5) * 0.035 + (take ? 0.04 : -0.02)) / 12), amp, P.t60, P.damp, bright, rnd, k * (0.004 + rnd() * 0.003) + take * 0.007));
+    let norm = 1 / rockPeak(x); for (let i = 0; i < len; i++) x[i] *= norm;
+    if (P.bass) {
+        let ph = 0; for (let i = 0; i < len; i++) { ph += 2 * Math.PI * f0 / osr; x[i] += 0.6 * Math.sin(ph) * Math.exp(-i / (osr * 1.6)); }
+        rockBiquad(x, osr, 'peak', 750, 0.9, 5);
+    } else {
+        rockBiquad(x, osr, 'hp', 130, 0.7);
+        rockBiquad(x, osr, 'peak', 780, 0.8, 7);
+    }
+    norm = 1 / rockPeak(x);
+    const bias = 0.18, off = Math.tanh(bias);
+    for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * norm * P.drive + bias) - off;       // первый каскад, чуть асимметричный
+    if (!P.bass) {
+        rockBiquad(x, osr, 'lp', 6500, 0.7); rockBiquad(x, osr, 'hp', 110, 0.7);
+        for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * 2.2);
+        rockBiquad(x, osr, 'hp', 85, 0.8); rockBiquad(x, osr, 'peak', 130, 1.1, 3); rockBiquad(x, osr, 'peak', 440, 1, -4);
+        rockBiquad(x, osr, 'peak', 2300, 1.2, 4); rockBiquad(x, osr, 'lp', 4600, 0.9); rockBiquad(x, osr, 'lp', 5600, 0.6);
+    } else { rockBiquad(x, osr, 'lp', 2600, 0.7); rockBiquad(x, osr, 'hp', 38, 0.7); }
+    const outLen = Math.floor(P.secs * sr), y = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) y[i] = over === 2 ? (x[2 * i] + x[2 * i + 1]) * 0.5 : x[i];
+    const tau = P.secs * (id === 'rock_mute_guitar' ? 0.22 : P.bass ? 0.55 : 0.85) * sr, fade = Math.floor(Math.min(0.3, P.secs * 0.2) * sr), att = Math.floor(0.0015 * sr);
+    let sum = 0; const probe = Math.min(outLen, Math.floor(sr * 0.25));
+    for (let i = 0; i < outLen; i++) { y[i] *= Math.exp(-i / tau) * (i < att ? i / att : 1) * (i > outLen - fade ? (outLen - i) / fade : 1); if (i < probe) sum += y[i] * y[i]; }
+    norm = Math.min(0.95 / rockPeak(y), 0.25 / (Math.sqrt(sum / probe) || 1));
+    for (let i = 0; i < outLen; i++) y[i] *= norm;
+    return y;
+}
+const rockCache = new Map();
+let rockSamples = 0;
+const rockKey = (id, midi, layer, sr) => id + '|' + midi + '|' + layer + '|' + sr;
+const rockLayer = vf => (vf === undefined ? 0.85 : vf) < 0.6 ? 0 : 1;
+function rockBuffer(ctx, id, midi, layer) {
+    const sr = ctx.sampleRate, key = rockKey(id, midi, layer, sr);
+    let buf = rockCache.get(key);
+    if (buf) { rockCache.delete(key); rockCache.set(key, buf); return buf; }
+    const takes = ROCK[id].takes, data = Array.from({ length: takes }, (_, t) => rockRender(id, midi, layer, t, sr));
+    buf = ctx.createBuffer(takes, data[0].length, sr);
+    data.forEach((d, c) => buf.getChannelData(c).set(d));
+    rockCache.set(key, buf); rockSamples += buf.length * takes;
+    while (rockSamples > 22e6 && rockCache.size > 1) { const [k, old] = rockCache.entries().next().value; rockCache.delete(k); rockSamples -= old.length * old.numberOfChannels; }
+    return buf;
+}
+const rockMidi = (name, octave) => atmoClamp(Math.round(69 + 12 * Math.log2((noteFrequencies[name] || 261.63) * Math.pow(2, octave || 0) / 440)), 23, 96);
+/* что ещё не посчитано; считаем порциями, чтобы телефон не замирал */
+function rockMissing(list) {
+    const sr = getAudioCtx().sampleRate, need = new Map();
+    list.forEach(n => { if (!ROCK[n.instrument]) return; const m = rockMidi(n.note, n.octave), l = rockLayer(n.volumeFactor), k = rockKey(n.instrument, m, l, sr); if (!rockCache.has(k)) need.set(k, [n.instrument, m, l]); });
+    return [...need.values()];
+}
+async function rockPrepare(list) {
+    const ctx = getAudioCtx(); let t = performance.now();
+    for (const [id, m, l] of rockMissing(list).slice(0, 90)) { rockBuffer(ctx, id, m, l); if (performance.now() - t > 40) { await new Promise(r => setTimeout(r, 0)); t = performance.now(); } }
+}
+function buildRockNodes(ctx, id, freq, startAt, durSec, vol, velocity, output, sources) {
+    const P = ROCK[id], midi = atmoClamp(Math.round(69 + 12 * Math.log2(freq / 440)), 23, 96);
+    const buf = rockBuffer(ctx, id, midi, rockLayer(velocity));
+    const end = startAt + Math.max(0.05, durSec), stop = end + P.rel * 2 + 0.03;
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; src.connect(g); g.connect(output);
+    g.gain.setValueAtTime(vol * (ROCK_LEVEL[id] || P.level), startAt);
+    g.gain.setTargetAtTime(0, end, P.rel / 4);
+    if (P.vibrato && src.detune && durSec > 0.3) {              // подтяжка к ноте и вибрато, как у гитариста
+        const kit = atmoKit(ctx, startAt, stop, sources), depth = kit.gain(0);
+        depth.gain.setValueAtTime(0, startAt); depth.gain.setValueAtTime(0, startAt + 0.22); depth.gain.linearRampToValueAtTime(P.vibrato[1], startAt + 0.5);
+        depth.connect(src.detune); kit.osc('sine', P.vibrato[0], depth);
+        if (durSec > 0.5) { src.detune.setValueAtTime(-P.bend, startAt); src.detune.linearRampToValueAtTime(0, startAt + 0.09); }
+    }
+    src.start(startAt); src.stop(stop);
+    sources.push(src);
+}
+
+/* ======================================================
+   РОК: КАК ИИ СОЧИНЯЕТ
+   1. Выбирается разновидность (классика, хард, панк, альтернатива, хэви, блюз-рок,
+      баллада) — не та, что в прошлые разы.
+   2. «Гитарная» тональность и лад; обороты пауэр-аккордов для каждой части.
+   3. Рифф придумывается заново: ИИ генерирует десятки вариантов ритма и нот,
+      оценивает их и берёт лучший. Бас и бочка играют вместе с риффом.
+   4. Форма: вступление — куплет — предприпев — припев — бридж — соло — финал.
+   5. Припев — открытые аккорды и запоминающийся мотив; соло — пентатоника с
+      блюзовой нотой, фразы «вопрос–ответ», разгон к кульминации.
+====================================================== */
+const ROCK_SUB = {
+    classic: { name: 'классический рок', bpm: [108, 132], tonics: [4, 9, 2, 7], mode: ['minor', 'mixolydian'], riff: ['stabs', 'single', 'chug'], drums: 'rock', swing: 0 },
+    hard:    { name: 'хард-рок', bpm: [118, 146], tonics: [4, 9, 2, 6], mode: ['minor', 'minor', 'mixolydian'], riff: ['chug', 'stabs', 'single'], drums: 'drive', swing: 0 },
+    punk:    { name: 'панк-рок', bpm: [164, 188], tonics: [4, 9, 2, 0, 7], mode: ['major', 'mixolydian', 'minor'], riff: ['punk'], drums: 'punk', swing: 0 },
+    alt:     { name: 'альтернативный рок', bpm: [92, 122], tonics: [4, 2, 11, 6, 1], mode: ['minor', 'dorian'], riff: ['open', 'chug', 'single'], drums: 'heavyrock', swing: 0, quietVerse: true },
+    heavy:   { name: 'хэви', bpm: [132, 168], tonics: [4, 2, 11, 9], mode: ['phrygian', 'minor'], riff: ['gallop', 'chug', 'single'], drums: 'metal', swing: 0 },
+    blues:   { name: 'блюз-рок', bpm: [96, 126], tonics: [4, 9, 7, 2], mode: ['mixolydian', 'minor'], riff: ['shuffle'], drums: 'shuffle', swing: 0.16 },
+    ballad:  { name: 'рок-баллада', bpm: [68, 84], tonics: [4, 9, 2, 7, 0], mode: ['minor', 'major'], riff: ['open'], drums: 'ballad', swing: 0, quietVerse: true }
+};
+/* обороты: полутоны от тоники, по аккорду на такт */
+const ROCK_PROG = {
+    minor: { verse: [[0,0,10,8],[0,0,3,5],[0,10,8,10],[0,0,0,5],[0,3,10,5],[0,8,3,10],[0,5,0,7]], pre: [[5,5,7,7],[8,8,10,10],[3,5,8,10],[5,7,8,10]], chorus: [[0,8,3,10],[0,10,8,8],[8,10,0,0],[3,10,0,8],[0,3,10,5],[8,3,10,0]], bridge: [[5,3,8,7],[8,5,8,10],[10,8,5,7],[3,5,3,7]] },
+    major: { verse: [[0,0,5,7],[0,7,5,5],[0,5,0,7],[9,5,0,7],[0,0,10,5]], pre: [[5,5,7,7],[9,5,7,7],[2,5,7,7]], chorus: [[0,7,9,5],[0,5,7,5],[5,0,7,9],[0,9,5,7]], bridge: [[9,4,5,0],[5,7,9,7],[2,4,5,7]] },
+    mixolydian: { verse: [[0,0,10,5],[0,5,10,5],[0,0,5,0],[0,10,0,3]], pre: [[5,5,10,10],[3,5,7,7],[10,10,5,7]], chorus: [[0,10,5,0],[10,5,0,0],[0,5,10,5],[3,10,5,0]], bridge: [[5,3,5,7],[10,3,10,5]] },
+    dorian: { verse: [[0,0,5,5],[0,3,5,3],[0,10,5,0]], pre: [[3,5,3,5],[10,10,5,7]], chorus: [[0,5,10,3],[3,10,5,0],[0,3,10,5]], bridge: [[5,7,3,10],[10,5,3,7]] },
+    phrygian: { verse: [[0,0,1,0],[0,0,3,1],[0,1,0,10]], pre: [[1,1,3,3],[8,8,10,10]], chorus: [[0,8,1,0],[0,10,8,1],[8,10,0,1]], bridge: [[5,1,5,3],[8,1,3,1]] }
+};
+const ROCK_SCALE = { minor: [0,3,5,7,10], dorian: [0,3,5,7,9,10], phrygian: [0,1,3,5,7,10], mixolydian: [0,2,4,7,9,10], major: [0,2,4,7,9] };
+const ROCK_RU = { intro: 'Вступление', verse: 'Куплет', prechorus: 'Предприпев', chorus: 'Припев', bridge: 'Бридж', breakdown: 'Брейк', solo: 'Соло', interlude: 'Рифф', outro: 'Концовка' };
+const ROCK_FORMS = [
+    ['intro','verse','chorus','verse','chorus','solo','chorus','outro'],
+    ['intro','verse','prechorus','chorus','verse','prechorus','chorus','bridge','solo','chorus','outro'],
+    ['intro','chorus','verse','chorus','interlude','verse','chorus','solo','chorus','outro'],
+    ['intro','interlude','verse','prechorus','chorus','solo','breakdown','chorus','outro'],
+    ['intro','verse','verse','chorus','verse','chorus','bridge','chorus','solo','outro']
+];
+const ROCK_HIST = 'asoa_rockhist';
+
+/* ---------- смешивание: что каждое настроение приносит в рок ----------
+   mel — чем поёт мелодию, pad — чем держит аккорды (по порядку: первый разрешённый),
+   sub — какие разновидности рока ему ближе, arp — перебор вместо длинных аккордов */
+const ROCK_MIX = {
+    happy:      { mel: ['bright_piano', 'marimba', 'trumpet'],        pad: ['rock_organ', 'acoustic_guitar'],      sub: { punk: 4, classic: 3 } },
+    sad:        { mel: ['cello', 'violin', 'warm_grand'],             pad: ['string_ensemble', 'synth_pad_warm'],  sub: { ballad: 6, alt: 4 } },
+    crazy:      { mel: ['chiptune_square', 'retro_sync_lead'],        pad: ['sequence_synth', 'arp_synth'],        sub: { punk: 5, heavy: 3 }, arp: true },
+    calm:       { mel: ['electric_piano_1', 'flute'],                 pad: ['warm_ambient', 'synth_pad_warm'],     sub: { ballad: 8, alt: 3 } },
+    epic:       { mel: ['french_horn', 'trumpet'],                    pad: ['string_ensemble', 'choir_ahh'],       sub: { heavy: 3, hard: 3 } },
+    nostalgic:  { mel: ['electric_piano_2', 'music_box'],             pad: ['vintage_synth', 'synth_pad_warm'],    sub: { classic: 4, ballad: 3 } },
+    mysterious: { mel: ['vibraphone', 'duduk'],                       pad: ['glass_pad', 'space_pad'],             sub: { alt: 5, heavy: 2 } },
+    romantic:   { mel: ['violin', 'warm_grand'],                      pad: ['string_ensemble', 'electric_piano_1'], sub: { ballad: 7, blues: 2 } },
+    scary:      { mel: ['music_box', 'church_organ'],                 pad: ['dark_ambient', 'choir_ohh'],          sub: { heavy: 6, alt: 2 } },
+    jazz:       { mel: ['saxophone', 'vibraphone'],                   pad: ['electric_piano_1', 'drawbar_organ'],  sub: { blues: 9, classic: 2 } },
+    lullaby:    { mel: ['celesta', 'music_box'],                      pad: ['warm_ambient', 'harp'],               sub: { ballad: 12 }, arp: true },
+    drive:      { mel: ['synth_lead', 'square_lead'],                 pad: ['pluck_synth', 'arp_synth'],           sub: { hard: 4, punk: 3, heavy: 2 }, arp: true },
+    folk:       { mel: ['solo_violin_2', 'banjo', 'pan_flute'],       pad: ['acoustic_guitar', '12_string_guitar'], sub: { classic: 4, ballad: 2 }, arp: true },
+    drive_epic: { mel: ['supersaw_lead', 'french_horn'],              pad: ['string_ensemble', 'supersaw_lead'],   sub: { heavy: 4, hard: 4 } }
+};
+
+/* ---------- рифф: генерация и отбор ----------
+   такт = 16 шестнадцатых; событие: [позиция, длина, полутоны от аккорда, глушёное, акцент] */
+const ROCK_CELLS = {
+    chug:    [[[0,2,'A'],[2,2,'m'],[4,2,'m'],[6,2,'A']], [[0,2,'m'],[2,2,'m'],[4,2,'A'],[6,2,'m']], [[0,3,'A'],[3,3,'A'],[6,2,'m']], [[0,2,'A'],[2,1,'m'],[3,1,'m'],[4,2,'m'],[6,2,'A']], [[0,4,'A'],[4,2,'m'],[6,2,'m']]],
+    gallop:  [[[0,2,'m'],[2,1,'m'],[3,1,'m'],[4,2,'m'],[6,1,'m'],[7,1,'m']], [[0,2,'A'],[2,1,'m'],[3,1,'m'],[4,2,'A'],[6,2,'A']], [[0,1,'m'],[1,1,'m'],[2,2,'m'],[4,4,'A']]],
+    stabs:   [[[0,3,'A'],[3,3,'A'],[6,2,'A']], [[0,2,'A'],[4,2,'A'],[6,2,'m']], [[0,6,'A'],[6,2,'A']], [[2,2,'A'],[4,4,'A']], [[0,2,'A'],[3,3,'A']]],
+    single:  [[[0,2,'m'],[2,2,'n'],[4,2,'m'],[6,2,'n']], [[0,2,'n'],[2,2,'n'],[4,3,'n'],[7,1,'n']], [[0,3,'A'],[3,1,'n'],[4,2,'n'],[6,2,'n']], [[0,2,'m'],[2,2,'m'],[4,1,'n'],[5,1,'n'],[6,2,'n']]],
+    punk:    [[[0,2,'A'],[2,2,'A'],[4,2,'A'],[6,2,'A']], [[0,2,'A'],[2,2,'m'],[4,2,'A'],[6,2,'m']], [[0,3,'A'],[3,3,'A'],[6,2,'A']]],
+    shuffle: [[[0,2,'s0'],[2,2,'s0'],[4,2,'s2'],[6,2,'s0']], [[0,2,'s0'],[2,2,'s2'],[4,2,'s3'],[6,2,'s2']], [[0,2,'s0'],[2,2,'s0'],[4,2,'s2'],[6,2,'s2']]],
+    open:    [[[0,8,'A']], [[0,6,'A'],[6,2,'A']], [[0,4,'A'],[4,4,'A']], [[0,3,'A'],[3,5,'A']]]
+};
+function rockRiff(style, scale, rnd) {
+    const cells = ROCK_CELLS[style], moves = [0, 0].concat(scale, [12, 6]);
+    const make = () => {
+        const bar = [], A = cells[Math.floor(rnd() * cells.length)], B = cells[Math.floor(rnd() * cells.length)];
+        [A, B].forEach((cell, half) => cell.forEach(([p, len, kind]) => {
+            let semi = 0, mute = kind === 'm';
+            if (kind === 'n') semi = moves[Math.floor(rnd() * moves.length)];
+            else if (kind === 'A' && half === 1 && rnd() < (style === 'punk' || style === 'open' ? 0.12 : 0.4)) semi = moves[Math.floor(rnd() * moves.length)];
+            else if (kind[0] === 's') semi = +kind[1];        // буги: квинта → секста → септима
+            bar.push([p + half * 8, len, semi, mute, kind === 'A' && p === 0]);
+        }));
+        for (let i = bar.length - 1; i >= 0; i--) {          // свои изменения в ритме: дробим, тянем, делаем паузы
+            const e = bar[i], r = rnd();
+            if (style === 'shuffle') continue;
+            if (r < 0.14 && e[1] >= 2) { const h = Math.floor(e[1] / 2); bar.splice(i, 1, [e[0], h, e[2], e[3], e[4]], [e[0] + h, e[1] - h, rnd() < 0.7 ? e[2] : moves[Math.floor(rnd() * moves.length)], true, false]); }
+            else if (r < 0.24 && i && !e[4]) bar.splice(i, 1);
+            else if (r < 0.32 && i && bar[i - 1][0] + bar[i - 1][1] === e[0] && e[0] % 16 !== 0) { bar[i - 1][1] += e[1]; bar.splice(i, 1); }
+        }
+        return bar;
+    };
+    const score = bar => {
+        const notes = new Set(bar.map(e => e[2])), sync = bar.filter(e => e[0] % 4 !== 0).length, last = bar[bar.length - 1];
+        let s = -Math.abs(notes.size - (style === 'single' ? 4 : style === 'open' || style === 'punk' ? 1.6 : 2.6));
+        s += Math.min(sync, 6) * 0.25 + (bar[0][0] === 0 ? 1 : 0) + (last[2] === 12 ? -1 : 0);
+        for (let i = 1; i < bar.length; i++) if (Math.abs(bar[i][2] - bar[i - 1][2]) > 7) s -= 0.5;
+        return s + rnd() * 1.4;
+    };
+    let best = null, bs = -1e9;
+    for (let i = 0; i < 40; i++) { const r = make(), s = score(r); if (s > bs) { bs = s; best = r; } }
+    return best;
+}
+
+/* ---------- мелодии: сочиняются нота за нотой, а не берутся из заготовок ----------
+   Ритм складывается из половинок такта, высоты идут за аккордами; из десятков
+   вариантов остаётся лучший по оценке и непохожий на прошлые песни. */
+const ROCK_HALF = [                                   // половина такта: [позиция, длина] в шестнадцатых
+    [[0,8]], [[0,4],[4,4]], [[0,2],[2,2],[4,4]], [[0,6],[6,2]], [[0,3],[3,3],[6,2]], [[0,2],[2,4],[6,2]], [[4,4]], [[0,4],[6,2]],
+    [[2,2],[4,2],[6,2]], [[0,2],[2,2],[4,2],[6,2]], [[0,1],[1,1],[2,2],[4,4]], [[0,5],[5,3]], [[2,6]], [[0,4],[4,2],[6,2]], [[0,3],[3,5]], [[2,4],[6,2]], []
+];
+const rockPick = a => a[Math.floor(Math.random() * a.length)];
+function rockRhythm(bars, busy) {
+    const out = [];
+    for (let h = 0; h < bars * 2; h++) {
+        let cell = null;
+        for (let t = 0; t < 8 && !cell; t++) {
+            const c = rockPick(ROCK_HALF);
+            if (!c.length && h === 0) continue;
+            if (Math.random() < Math.exp(-Math.abs(c.length - busy) * 0.8)) cell = c;
+        }
+        (cell || rockPick(ROCK_HALF.slice(0, 6))).forEach(([p, len]) => out.push([h * 8 + p, len]));
+    }
+    return out;
+}
+/* ladder — ступени лада в полутонах от тоники; chordAt(такт) — полутоны аккорда от тоники */
+function rockTones(ladder, chordSemi, third) {
+    const pcs = [chordSemi % 12, (chordSemi + 7) % 12, (chordSemi + third) % 12];
+    return ladder.map((v, i) => pcs.includes(((v % 12) + 12) % 12) ? i : -1).filter(i => i >= 0);
+}
+function rockPitches(rhythm, ladder, chordAt, third, start, shape, home) {
+    let pos = start;
+    const last = rhythm.length - 1, span = rhythm.length ? rhythm[last][0] + 1 : 1;
+    return rhythm.map(([p, len], i) => {
+        const x = p / span, aim = start + (shape === 'rise' ? x * 5 : shape === 'fall' ? -x * 4 : shape === 'arch' ? Math.sin(x * Math.PI) * 4 : shape === 'wave' ? Math.sin(x * Math.PI * 3) * 3 : 0);
+        if (i) {
+            const r = Math.random(), dir = Math.random() < 0.5 + (aim - pos) * 0.18 ? 1 : -1;
+            pos += r < 0.16 ? 0 : r < 0.72 ? dir : r < 0.9 ? dir * 2 : dir * rockPick([3, 4]);
+        }
+        pos = atmoClamp(pos, 0, ladder.length - 1);
+        if (p % 8 === 0 || len >= 5 || i === last) {       // опорные ноты — из аккорда
+            let tones = rockTones(ladder, chordAt(Math.floor(p / 16)), third);
+            if (i === last && home) tones = rockTones(ladder, 0, third).filter(t => ((ladder[t] % 12) + 12) % 12 === 0);
+            if (tones.length) { const near = tones.slice().sort((a, b) => Math.abs(a - pos) - Math.abs(b - pos)); pos = near[Math.random() < 0.75 || near.length < 2 ? 0 : 1]; }
+        }
+        return [p, len, ladder[pos], pos];
+    });
+}
+const rockSig = ph => ph.map((n, i) => n[0] + ':' + (i ? n[2] - ph[i - 1][2] : 0));
+const rockLike = (a, b) => { const B = new Set(b); let c = 0; a.forEach(v => B.has(v) && c++); return c / Math.max(a.length, b.length, 1); };
+function rockPhrase(o) {
+    const { bars, ladder, chordAt, third, busy, past = [], home = false, rhythm = null } = o;
+    let best = null, bs = -1e9;
+    for (let i = 0; i < 48; i++) {
+        const rh = rhythm || rockRhythm(bars, busy);
+        const start = o.start !== undefined ? o.start : 2 + Math.floor(Math.random() * Math.max(1, ladder.length - 6));
+        const ph = rockPitches(rh, ladder, chordAt, third, start, rockPick(['rise', 'fall', 'arch', 'wave', 'flat']), home);
+        const ps = ph.map(n => n[3]), range = Math.max(...ps) - Math.min(...ps), kinds = new Set(ps).size;
+        let steps = 0, same = 0, run = 0;
+        for (let k = 1; k < ps.length; k++) { const d = Math.abs(ps[k] - ps[k - 1]); if (d === 1) steps++; run = d ? 0 : run + 1; if (run > 1) same++; }
+        const sig = rockSig(ph);
+        let sc = -Math.abs(range - 5) * 0.25 + Math.min(kinds, 6) * 0.3 + steps / Math.max(1, ps.length - 1) - same * 0.8;
+        sc += (ph[ph.length - 1][1] >= 4 ? 0.5 : 0) - (past.length ? Math.max(...past.map(p => rockLike(sig, p))) * 4 : 0) + Math.random() * 1.6;
+        if (sc > bs) { bs = sc; best = ph; }
+    }
+    return best;
+}
+
+/* ---------- ударные: такт из 16 шестнадцатых ---------- */
+function rockBeat(style, part, rnd) {
+    const k = new Set([0]), sn = [4, 12], pickOf = a => a[Math.floor(rnd() * a.length)];
+    if (style === 'rock' || style === 'drive') { k.add(8); [pickOf([6, 10]), pickOf([7, 11, 14])].forEach(p => { if (rnd() < (style === 'drive' ? 0.8 : 0.55)) k.add(p); }); }
+    else if (style === 'heavyrock') { pickOf([[6, 10], [8, 11], [2, 10], [7, 8]]).forEach(p => k.add(p)); }
+    else if (style === 'punk') { pickOf([[2, 8, 10], [8, 10], [6, 8, 14]]).forEach(p => k.add(p)); }
+    else if (style === 'metal') { pickOf([[2, 3, 6, 8, 10, 11, 14], [2, 6, 8, 10, 14], [3, 6, 8, 11, 14]]).forEach(p => k.add(p)); }
+    else if (style === 'shuffle') { k.add(8); if (rnd() < 0.5) k.add(10); }
+    else if (style === 'ballad') { k.add(8); if (rnd() < 0.6) k.add(10); }
+    let hat = style === 'ballad' ? [0,2,4,6,8,10,12,14] : style === 'metal' && part === 'chorus' ? [0,4,8,12] : [0,2,4,6,8,10,12,14];
+    let hatId = part === 'chorus' ? pickOf(['ride', 'ohat', 'ohat']) : part === 'solo' ? 'ride' : part === 'intro' ? 'ohat' : 'hat';
+    if (hatId === 'ohat') hat = [0, 4, 8, 12];
+    if (style === 'ballad' && part === 'verse') return { kick: [0, 8], snare: [], rim: [12], hatId: 'hat', hat };
+    if (part === 'breakdown') return { kick: [0, 2, 10], snare: [8], rim: [], hatId: 'ohat', hat: [0, 4, 8, 12] };
+    return { kick: [...k], snare: sn, rim: [], hatId, hat };
+}
+
+/* ---------- сочинение ---------- */
+async function composeRock(cont) {
+    pushHistory();
+    const hist = ctlSeeded() ? [] : (() => { try { return JSON.parse(localStorage.getItem(ROCK_HIST) || '[]'); } catch (_) { return []; } })();
+    const rnd = () => Math.random();
+    const prevRock = cont ? melody.filter(n => n.rock).pop() : null;
+    const recent = hist.slice(-3).map(h => h.sub);
+    const others = currentStyles.filter(k => k !== 'rock' && ROCK_MIX[k]), mixKey = others.slice().sort().join(',');
+    const mixVec = k => others.reduce((a, m) => a + MOOD_VEC[m][k], 0) / others.length;
+    const calmMix = others.length ? mixVec('en') : 0.9;                 // насколько спокойна примесь
+    const same = prevRock && (prevRock.rock.mix || '') === mixKey;     // настроения не меняли — продолжаем в том же духе
+    let subKey = same && ROCK_SUB[prevRock.rock.sub] ? prevRock.rock.sub : null;
+    if (!subKey) {
+        const w = { classic: 3, hard: 3, punk: 2, alt: 2.5, heavy: 2, blues: 1.8, ballad: 1.2 };
+        if (others.length) for (const s in w) w[s] *= 0.15 + others.reduce((a, m) => a + (ROCK_MIX[m].sub[s] || 0), 0) / others.length;
+        recent.forEach((s, i) => { if (w[s]) w[s] *= i === recent.length - 1 ? 0.04 : 0.35; });
+        if (ctl.tempoManual) { const t = parseInt($('tempoSlider').value) || 120; for (const s in w) { const [a, b] = ROCK_SUB[s].bpm; w[s] *= Math.exp(-Math.pow((t - (a + b) / 2) / 30, 2)) + 0.03; } }
+        else if (currentEnergy < 0.45) { w.ballad *= 8; w.alt *= 2; w.punk *= 0.1; w.heavy *= 0.2; }
+        else if (currentEnergy > 0.85) { w.punk *= 2; w.heavy *= 2; w.ballad *= 0.1; }
+        subKey = pickW(w);
+    }
+    const S = ROCK_SUB[subKey];
+    let tonic = ctl.tonic !== 'auto' ? (+ctl.tonic) % 12 : prevRock ? prevRock.rock.tonic : choice(S.tonics.filter(t => !hist.length || t !== hist[hist.length - 1].tonic));
+    const mixMode = () => {                                               // лад — общий для рока и примесей
+        const w = sumW(others.map(m => MOOD_MODE[m])), own = {}; S.mode.forEach(m => { own[m] = (own[m] || 0) + 1; });
+        const total = Object.values(w).reduce((a, b) => a + b, 0);
+        for (const m in w) w[m] = w[m] / total * 3;
+        for (const m in own) w[m] = (w[m] || 0) + own[m] / S.mode.length;
+        const m = pickW(w); return m === 'lydian' ? 'major' : m === 'harmmin' ? 'minor' : m;
+    };
+    const mode = ctl.mode !== 'auto' && ROCK_PROG[ctl.mode] ? ctl.mode : same ? prevRock.rock.mode : others.length ? mixMode() : choice(S.mode);
+    const bpm = ctl.tempoManual ? clampN(parseInt($('tempoSlider').value) || 120, 40, 220) : same ? prevRock.bpm : Math.round(others.length ? R(S.bpm[0], S.bpm[1]) * 0.7 + others.reduce((a, m) => a + moodProfiles[m].bpmBase, 0) / others.length * 0.3 : R(S.bpm[0], S.bpm[1]));
+    const beat = 60 / bpm, six = beat / 4, barT = beat * 4, scale = ROCK_SCALE[mode], blue = scale.includes(3) ? 6 : 3;
+
+    /* инструменты: ваш выбор важнее, иначе — рок-набор */
+    const inst = (layer, want) => {
+        const mine = singleInstFor(layer) || manualInstFor(layer); if (mine) return mine;
+        return instAllowed(want, layer) ? want : pickAllowedFor('rock', layer);
+    };
+    const gOpen = inst('harmony', 'rock_rhythm_guitar'), gMute = inst('harmony', 'rock_mute_guitar'), gClean = inst('harmony', 'electric_clean');
+    const gLead = inst('melody', 'rock_lead_guitar'), gBass = inst('bass', 'rock_bass');
+    const forced = singleInstFor('drums') || manualInstFor('drums');
+    const KIT = { kick: 'kick_acoustic', snare: 'snare', rim: 'snare_rim', hat: 'hi_hat_closed', ohat: 'hi_hat_open', ride: 'ride_cymbal', crash: 'crash_cymbal', tomH: 'tom_high', tomM: 'tom_mid', tomL: 'tom_low' };
+    for (const p in KIT) KIT[p] = forced || (instAllowed(KIT[p], 'drums') ? KIT[p] : allowedDrumFor(p));
+
+    /* форма под нужную длину */
+    const range = targetSecRange(), target = Math.round(R(range[0], range[1]) / barT);
+    let form = cont ? choice([['interlude','verse','chorus','solo','chorus','outro'], ['bridge','solo','chorus','outro'], ['verse','prechorus','chorus','breakdown','chorus','outro']]) : choice(ROCK_FORMS.filter((f, i) => !hist.length || i !== hist[hist.length - 1].form));
+    const formIx = ROCK_FORMS.indexOf(form);
+    form = form.filter(t => !(STRUCT_KEY[t] && !ctl.struct[t]));
+    if (!form.length) form = ['verse', 'chorus'];
+    const BARS = { intro: 4, verse: 8, prechorus: 4, chorus: 8, bridge: 8, breakdown: 4, solo: 8, interlude: 4, outro: 4 };
+    let secs = form.map(t => ({ type: t, bars: BARS[t] }));
+    const total = () => secs.reduce((a, s) => a + s.bars, 0);
+    for (let g = 0; g < 40 && total() > target * 1.12; g++) {            // слишком длинно — укорачиваем, потом убираем лишнее
+        const long = secs.filter(s => s.bars > 4);
+        if (long.length) long[long.length - 1].bars = 4;
+        else { const i = ['interlude', 'breakdown', 'prechorus', 'bridge', 'intro', 'verse', 'chorus', 'solo'].map(t => secs.findIndex(s => s.type === t)).find(i => i >= 0); if (secs.length <= 3 || i === undefined) break; secs.splice(i, 1); }
+    }
+    for (let g = 0; g < 20 && total() < target * 0.88; g++) {
+        const at = secs.length && secs[secs.length - 1].type === 'outro' ? secs.length - 1 : secs.length;
+        secs.splice(at, 0, ...[['verse', 'chorus'], ['solo', 'chorus'], ['interlude', 'verse'], ['bridge', 'chorus']][g % 4].filter(t => !(STRUCT_KEY[t] && !ctl.struct[t])).map(t => ({ type: t, bars: total() > target * 0.7 ? 4 : 8 })));
+    }
+
+    /* материал: обороты и риффы — свои для каждой песни, повторяются в одинаковых частях */
+    const PR = ROCK_PROG[mode], swapPool = scale.includes(3) ? [3, 5, 7, 8, 10] : [5, 7, 9, 10, 2];
+    const vary = p => { const q = p.slice(); if (chance(0.45)) q[1 + RI(0, q.length - 2)] = choice(swapPool); return q; };   // не только готовые обороты
+    const progs = { verse: vary(choice(PR.verse)), prechorus: vary(choice(PR.pre)), chorus: vary(choice(PR.chorus)), bridge: vary(choice(PR.bridge)) };
+    progs.intro = progs.interlude = progs.breakdown = progs.verse; progs.outro = progs.chorus; progs.solo = chance(0.5) ? progs.verse : progs.chorus;
+    if (subKey === 'blues') progs.verse = progs.intro = progs.interlude = progs.solo = [0, 0, 0, 0, 5, 5, 0, 0, 7, 5, 0, 7];
+    const mainStyle = choice(S.riff), altStyle = choice(S.riff);
+    const riffs = {
+        verse: rockRiff(mainStyle, scale, rnd), verse2: rockRiff(mainStyle, scale, rnd),
+        chorus: rockRiff(subKey === 'punk' ? 'punk' : subKey === 'blues' ? 'shuffle' : chance(0.65) ? 'open' : 'stabs', scale, rnd),
+        prechorus: rockRiff(subKey === 'punk' ? 'punk' : 'chug', scale, rnd), bridge: rockRiff(chance(0.5) ? 'open' : altStyle, scale, rnd),
+        breakdown: rockRiff(subKey === 'ballad' ? 'open' : 'stabs', scale, rnd)
+    };
+    riffs.intro = riffs.interlude = riffs.verse; riffs.solo = riffs.verse; riffs.outro = riffs.chorus;
+    const beats = {};
+    const beatFor = part => beats[part] || (beats[part] = rockBeat(S.drums, part, rnd));
+
+    const out = [];
+    let tCur = cont ? melody.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), 0) : 0;
+    const t00 = tCur;
+    const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    const swing = ctl.perm.swing && others.includes('jazz') ? Math.max(S.swing, 0.14) : S.swing;
+    const swingAt = p => (swing && p % 4 === 2) ? p + 0.65 : p;       // шаффл: восьмая «с опозданием»
+    let label = '', sectionType = '';
+    const add = (midi, t, dur, instrument, layer, vf, echo) => {
+        if (!instrument) return;
+        const pc = ((midi % 12) + 12) % 12, vol = (layerVolumes[layer] !== undefined ? layerVolumes[layer] : 1);
+        out.push({ note: NAMES[pc] + '3', octave: Math.floor(midi / 12) - 4, instrument, layer, startTimeOffsetSeconds: t, durationSeconds: dur, duration: dur / beat, bpm,
+                   volumeFactor: clampN((vf + R(-0.04, 0.04)) * vol, 0.12, 1.4), echo: echo || 'none', sectionLabel: label, section: sectionType });
+    };
+    const drumMul = others.length ? clampN(0.62 + calmMix * 0.5, 0.65, 1.05) : 1;   // спокойная примесь смягчает барабаны
+    const hit = (id, t, vf, midi) => { if (id) add(midi || 55, t, id === KIT.crash ? beat * 2.5 : six, id, 'drums', vf * 0.8 * drumMul); };   // барабаны не должны заслонять гитары
+    const low = pc => 40 + ((pc - 4 + 12) % 12);                       // гитара: от открытой ми вверх
+    const bassNote = pc => 28 + ((pc - 4 + 12) % 12);
+    const leadBase = 64 + ((tonic - 4 + 12) % 12);
+
+    const third = scale.includes(3) ? 3 : 4;
+    /* мелодии этой песни: припев (8 тактов: тема — ответ — тема — финал) и куплет */
+    const solid = scale.concat(scale.includes(3) ? [2] : [11]);          // иногда добавляем «краску» вне пентатоники
+    const tune = chance(0.45) ? [...new Set(solid)].sort((a, b) => a - b) : scale.slice();
+    const ladderOf = (from, to) => { const l = []; for (let o = -1; o <= 2; o++) tune.forEach(v => { const x = v + 12 * o; if (x >= from && x <= to) l.push(x); }); return l; };
+    const register = leadBase > 70 ? choice([-12, -12, 0]) : choice([0, 0, -12, 0]);
+    const past = hist.flatMap(h => h.sig || []);
+    const chordsOf = (prog, from) => bar => prog[(from + bar) % prog.length];
+    const busy = bpm > 150 ? 1.4 : bpm > 110 ? 2 : 2.6;
+    const ladder = ladderOf(-3, 19);
+    const phA = rockPhrase({ bars: 2, ladder, chordAt: chordsOf(progs.chorus, 0), third, busy, past });
+    const phB = rockPhrase({ bars: 2, ladder, chordAt: chordsOf(progs.chorus, 2), third, busy, past, start: phA[phA.length - 1][3], rhythm: chance(0.4) ? phA.map(n => [n[0], n[1]]) : null });
+    const phA2 = rockPhrase({ bars: 2, ladder, chordAt: chordsOf(progs.chorus, 4), third, busy, start: phA[0][3], rhythm: phA.map(n => [n[0], n[1]]), past: [] });
+    const phEnd = rockPhrase({ bars: 2, ladder, chordAt: chordsOf(progs.chorus, 6), third, busy: busy * 0.7, start: phA[0][3], home: true });
+    const hook = [phA, phB, chance(0.65) ? phA : phA2, phEnd];
+    const verseMel = chance(0.6) ? [0, 1].map(() => rockPhrase({ bars: 2, ladder: ladderOf(-5, 12), chordAt: chordsOf(progs.verse, 2), third, busy: busy * 0.8, past })) : null;
+    const mainSig = rockSig(phA);
+
+    /* инструменты примесей: по очереди, чтобы за песню прозвучали все выбранные настроения */
+    const pickMix = list => list.find(id => instAllowed(id, 'decoration')) || null;
+    const colorsOn = ctl.perm.deco && !singleInstFor('decoration') && others.length > 0, ownDeco = manualInstFor('decoration');
+    const mixInst = (m, role) => ownDeco || pickMix(ROCK_MIX[m][role]);
+    const mixUsed = new Set();
+    let melTurn = Math.floor(rnd() * 8), padTurn = melTurn + 1;
+    const seventh = others.some(m => m === 'jazz' || m === 'romantic');
+    function mixBar(type, b, t0, ch, mood, padMood) {
+        const base = 52 + ((ch - 4 + 12) % 12);
+        const padId = mixInst(padMood, 'pad'), melId = mixInst(mood, 'mel');
+        if (padId && (type !== 'intro' || b >= 2)) {
+            const chord = [0, 7, 12 + third].concat(seventh ? [10] : []), vf = type === 'chorus' || type === 'solo' ? 0.36 : 0.44;
+            if (ROCK_MIX[padMood].arp) [0, 1, 2, 1, 0, 1, 2, 1].forEach((n, i) => add(base + chord[n] + 12, t0 + swingAt(i * 2) * six, six * 1.9, padId, 'decoration', vf + 0.06));
+            else chord.forEach(n => add(base + n, t0, barT * 0.97, padId, 'decoration', vf));
+            mixUsed.add(padMood);
+        }
+        const sings = ['verse', 'bridge', 'breakdown', 'interlude'].includes(type) || (type === 'intro' && b >= 2) || (type === 'chorus' && b % 2 === 1);
+        if (melId && sings) {
+            const top = leadBase + (type === 'chorus' ? 0 : -(leadBase > 71 ? 12 : 0));
+            const key = mood + ':' + (type === 'chorus' ? 'c' : 'v') + (b % 4) + ':' + ((ch - tonic + 24) % 12);   // своя фраза на каждое место и аккорд
+            if (!verseTune[key]) verseTune[key] = rockPhrase({ bars: 1, ladder: ladderOf(-3, 14), chordAt: () => (ch - tonic + 24) % 12, third, past: [],
+                busy: type === 'chorus' ? 1.4 : atmoClamp(1 + MOOD_VEC[mood].den * 2.2, 1, 3) });
+            const answer = type === 'chorus';
+            verseTune[key].forEach(([p, len, v]) => { if (!answer || p >= 8) add(top + v, t0 + swingAt(p) * six, len * six * 0.95, melId, 'decoration', answer ? 0.55 : 0.66); });
+            mixUsed.add(mood);
+        }
+    }
+    const verseTune = {};
+
+    secs.forEach((sec, si) => {
+        const type = sec.type, nxt = secs[si + 1], isLast = !nxt;
+        const lift = ctl.struct.keyChange && type === 'chorus' && !secs.slice(si + 1).some(s => s.type === 'chorus') && secs.filter(s => s.type === 'chorus').length > 1 && chance(0.35) ? 2 : 0;
+        label = ROCK_RU[type] + (lift ? ' ↑' : ''); sectionType = type;
+        const prog = progs[type] || progs.verse, quiet = type === 'verse' && (S.quietVerse || calmMix < 0.4) && gClean, riff = type === 'verse' && si > 3 && chance(0.35) ? riffs.verse2 : riffs[type] || riffs.verse;
+        const energy = { intro: 0.8, verse: 0.78, prechorus: 0.86, chorus: 1, bridge: 0.82, breakdown: 0.9, solo: 0.95, interlude: 0.85, outro: 1 }[type] * (type === 'verse' && S.quietVerse ? 0.85 : 1);
+        const part = type === 'interlude' || type === 'prechorus' || type === 'bridge' ? 'verse' : type === 'outro' ? 'chorus' : type;
+        const beatP = beatFor(part);
+        const introKind = si === 0 && type === 'intro' ? (S.quietVerse && chance(0.6) ? 'clean' : choice(['riffAlone', 'riffAlone', 'drumsFirst', 'full', 'bassFirst'])) : null;
+        for (let b = 0; b < sec.bars; b++) {
+            const t0 = tCur + b * barT, ch = (tonic + prog[b % prog.length] + lift) % 12, root = low(ch), at = p => t0 + swingAt(p) * six;
+            const lastBar = b === sec.bars - 1, half = b >= sec.bars / 2, ending = isLast && lastBar;
+            if (ending) {                                              // финал: общий удар и долгий аккорд
+                const r = low((tonic + lift) % 12), long = ctl.ending === 'abrupt' ? beat * 0.6 : barT * 1.4;
+                if (ctl.perm.harmony) add(r, t0, long, gOpen, 'harmony', 0.85);
+                if (ctl.perm.bass) add(bassNote((tonic + lift) % 12), t0, long, gBass, 'bass', 0.95);
+                if (ctl.perm.melody && ctl.ending !== 'abrupt') add(leadBase + lift + 12, t0, long, gLead, 'melody', 0.7, 'medium');
+                if (ctl.perm.drums) { hit(KIT.kick, t0, 1.2); hit(KIT.crash, t0, 1); }
+                continue;
+            }
+            const introDrums = introKind === 'drumsFirst' || introKind === 'full' ? true : introKind ? b >= 2 : true;
+            const introBass = introKind === 'riffAlone' ? b >= 2 : introKind === 'drumsFirst' ? b >= 1 : introKind === 'clean' ? b >= 2 : true;
+            const introGtr = introKind === 'drumsFirst' ? b >= 1 : introKind === 'bassFirst' ? b >= 2 : true;
+
+            /* ---- примеси других настроений ---- */
+            if (colorsOn) {
+                if (b % 4 === 0) { melTurn++; padTurn++; }
+                mixBar(type, b, t0, ch, others[melTurn % others.length], others[padTurn % others.length]);
+                if (b % 2 === 0 && type === 'chorus' && others.some(m => m === 'epic' || m === 'drive_epic') && instAllowed('timpani', 'decoration')) add(low(ch), t0, beat * 2, 'timpani', 'decoration', 0.8);
+                if (ctl.perm.drums && type === 'chorus' && others.some(m => m === 'drive' || m === 'drive_epic') && b < sec.bars - 1) [4, 12].forEach(p => hit(KIT.kick, at(p), 0.8));
+            }
+            /* ---- ритм-гитара ---- */
+            if (ctl.perm.harmony && introGtr) {
+                if (quiet || introKind === 'clean') {                  // чистые переборы
+                    const minor = scale.includes(3) && prog[b % prog.length] % 12 !== 8 && prog[b % prog.length] !== 3 && prog[b % prog.length] !== 10;
+                    const tones = [0, 7, 12, minor ? 15 : 16, 19, minor ? 15 : 16, 12, 7];
+                    tones.forEach((s, i) => add(root + s, at(i * 2), six * 4, gClean, 'harmony', 0.55 + (i === 0 ? 0.12 : 0)));
+                } else riff.forEach(([p, len, semi, mute, acc]) => {
+                    const g = mute ? gMute : gOpen, ring = type === 'chorus' && !mute;
+                    add(root + semi, at(p), Math.max(six * 0.8, len * six * (mute ? 0.7 : ring ? 0.98 : 0.86)), g, 'harmony', (mute ? 0.66 : 0.76) * energy + (acc ? 0.08 : 0));
+                });
+            }
+            /* ---- бас: вместе с риффом ---- */
+            if (ctl.perm.bass && introBass) {
+                const br = bassNote(ch);
+                if (quiet || introKind === 'clean') { add(br, at(0), barT * 0.48, gBass, 'bass', 0.7); add(br + 7, at(8), barT * 0.46, gBass, 'bass', 0.62); }
+                else if (type === 'chorus' || subKey === 'punk') for (let p = 0; p < 16; p += 2) add(br + (p === 14 && chance(0.4) ? choice([7, 12, 10]) : 0), at(p), six * 1.8, gBass, 'bass', (p % 4 ? 0.72 : 0.9) * energy);
+                else riff.forEach(([p, len, semi]) => add(br + semi % 12, at(p), len * six * 0.9, gBass, 'bass', (p % 4 ? 0.72 : 0.9) * energy));
+            }
+            /* ---- ударные ---- */
+            if (ctl.perm.drums && introDrums && introKind !== 'clean') {
+                const fillNow = ctl.perm.fills && lastBar && nxt ? (nxt.type === 'chorus' || nxt.type === 'solo' || chance(0.6) ? (chance(0.4) ? 8 : 12) : 16) : (ctl.perm.fills && b % 4 === 3 && chance(0.3) ? 12 : 16);
+                if (quiet && subKey !== 'ballad' && !half) { [0, 2, 4, 6, 8, 10, 12, 14].forEach(p => { if (p < fillNow) hit(KIT.hat, at(p), 0.32); }); [0, 8].forEach(p => hit(KIT.kick, at(p), 0.8)); if (fillNow > 12) hit(KIT.rim, at(12), 0.65); }
+                else {
+                    beatP.kick.forEach(p => { if (p < fillNow) hit(KIT.kick, at(p), (p % 8 ? 0.9 : 1.15) * energy); });
+                    beatP.snare.forEach(p => { if (p < fillNow) hit(KIT.snare, at(p), 1.05 * energy); });
+                    beatP.rim.forEach(p => { if (p < fillNow) hit(KIT.rim, at(p), 0.7); });
+                    beatP.hat.forEach(p => { if (p < fillNow) hit(KIT[beatP.hatId], at(p), (beatP.hatId === 'ohat' ? 0.55 : p % 4 ? 0.36 : 0.55) * energy); });
+                }
+                if (fillNow < 16) {                                    // сбивка: малый и томы по убыванию
+                    const toms = choice([['snare','snare','tomH','tomM','tomM','tomL','tomL','tomL'], ['snare','tomH','snare','tomM','snare','tomL','snare','tomL'], ['tomH','tomH','tomM','tomM','tomL','tomL','snare','snare']]);
+                    const stepP = fillNow === 8 ? 1 : chance(0.5) ? 1 : 2;
+                    for (let p = fillNow, i = 0; p < 16; p += stepP, i++) { hit(KIT[toms[i % toms.length]], at(p), 0.7 + 0.35 * (p - fillNow) / (16 - fillNow)); if (p % 4 === 0) hit(KIT.kick, at(p), 0.9); }
+                }
+                if (b === 0 && ['chorus', 'solo', 'outro', 'verse'].includes(type) && !(quiet && !half) && si) hit(KIT.crash, at(0), type === 'verse' ? 0.55 : 0.85);
+                if (b === 4 && type === 'chorus') hit(KIT.crash, at(0), 0.65);
+            }
+            if (introKind === 'riffAlone' && b === 1 && ctl.perm.drums && ctl.perm.fills) [12, 13, 14, 15].forEach((p, i) => hit(KIT.snare, at(p), 0.55 + i * 0.12));
+
+            /* ---- мелодия: тема припева и голос гитары в куплете ---- */
+            if (ctl.perm.melody && type === 'chorus' && b % 2 === 0) {
+                const lastCh = !secs.slice(si + 1).some(s => s.type === 'chorus');
+                const ph = sec.bars < 8 && b === 2 ? hook[3] : hook[(b / 2) % 4];
+                const up = lastCh && b >= 4 && sec.bars >= 8 && hist.length % 2 === 0 ? 12 : 0;
+                ph.forEach(([p, len, v], i) => {
+                    const bar = Math.floor(p / 16);
+                    if (b + bar < sec.bars && !(isLast && b + bar === sec.bars - 1)) add(leadBase + register + up + lift + v, t0 + bar * barT + swingAt(p % 16) * six, len * six * 0.95, gLead, 'melody', i === 0 ? 0.82 : 0.72, 'short');
+                });
+            }
+            if (ctl.perm.melody && type === 'verse' && !quiet && b % 4 === 2 && verseMel && b + 1 < sec.bars && !(isLast && b + 2 >= sec.bars)) {
+                verseMel[Math.floor(b / 4) % 2].forEach(([p, len, v]) => add(leadBase + register + v, t0 + Math.floor(p / 16) * barT + swingAt(p % 16) * six, len * six * 0.92, gLead, 'melody', 0.62, 'short'));
+            }
+        }
+        /* ---- соло ---- */
+        if (ctl.perm.melody && type === 'solo') {            // соло сочиняется фразами по два такта с разгоном
+            const soloScale = [...new Set(tune.concat(scale.includes(blue) ? [] : [blue]))].sort((a, b) => a - b);
+            const wide = []; for (let o = 0; o < 3; o++) soloScale.forEach(v => { if (v + 12 * o <= 26) wide.push(v + 12 * o); });
+            const total = Math.max(1, Math.floor((sec.bars - (isLast ? 1 : 0)) / 2));
+            let at2 = 1 + RI(0, 3), first = null;
+            for (let k = 0; k < total; k++) {
+                const heat = total > 1 ? k / (total - 1) : 0.5, final = k === total - 1;
+                const reuse = first && k === 2 && chance(0.6);                 // начальная фраза может вернуться — выше
+                let ph = rockPhrase({ bars: 2, ladder: wide, chordAt: chordsOf(prog, k * 2), third, home: final,
+                    busy: atmoClamp((bpm > 150 ? 1 : 1.6) + heat * 2 + R(-0.6, 0.6), 1, 4), start: atmoClamp(at2 + Math.round(heat * 3), 0, wide.length - 2),
+                    rhythm: reuse ? first.map(n => [n[0], n[1]]) : null, past: first ? [rockSig(first)] : [] });
+                if (heat > 0.6 && !final && chance(0.35)) {                    // кульминация: повторяющаяся быстрая фигура
+                    const top = atmoClamp(ph[0][3] + 2, 2, wide.length - 1), fig = choice([[0, -1, -2], [0, -2, -1], [-2, -1, 0], [0, -1, 0]]), step = bpm > 140 ? 2 : 1;
+                    ph = Array.from({ length: 32 / step }, (_, i) => [i * step, step, wide[atmoClamp(top + fig[i % fig.length] + (i >= 16 / step ? choice([0, 0, 1]) : 0), 0, wide.length - 1)], top]);
+                }
+                if (!first) first = ph;
+                ph.forEach(([p, len, v]) => add(leadBase + register + v, tCur + (k * 2 + Math.floor(p / 16)) * barT + swingAt(p % 16) * six, len * six * (len > 2 ? 0.97 : 0.92), gLead, 'melody', 0.74 + heat * 0.14, 'medium'));
+                at2 = ph[ph.length - 1][3];
+            }
+        }
+        tCur += sec.bars * barT;
+    });
+
+    if (!out.length) { setStatus('ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».'); return; }
+    const meta = { sub: subKey, tonic, mode, mix: mixKey };
+    masterPass(out);
+    out.forEach(n => { n.moodColor = STYLE_COLORS.rock; n.origin = 'ai'; n.rock = meta; });
+    melody = (cont ? melody.concat(out) : out).sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    lastEndingNoteRefs = [];
+    $('tempoSlider').value = bpm; $('bpmValue').textContent = bpm; $('tempoSlider').dispatchEvent(new Event('input'));
+    const keyLabel = n => NAMES[(tonic + n) % 12] + '5';
+    $('chordBadge').textContent = progs.verse.slice(0, 4).map(keyLabel).join(' - ');
+    hist.push({ sub: subKey, tonic, form: formIx, sig: [mainSig].concat(verseMel ? [rockSig(verseMel[0])] : []) }); if (!ctlSeeded()) { try { localStorage.setItem(ROCK_HIST, JSON.stringify(hist.slice(-12))); } catch (_) {} }
+    markDirty(); updateMelodyDisplay(); renderAnalysis();
+    const len = tCur - t00;
+    aiThoughts([...(others.length ? [`Смешал: ${['rock', ...others].map(k => moodProfiles[k].label).join(' + ')}.`] : []),
+        `Рок: ${S.name}, ${NAMES[tonic]}, ${MODE_RU[mode]}, ${bpm} BPM.`,
+        `Форма: ${secs.map(s => ROCK_RU[s.type]).join(' → ')}.`,
+        `Куплет: ${progs.verse.slice(0, 4).map(keyLabel).join(' → ')}; припев: ${progs.chorus.map(keyLabel).join(' → ')}.`,
+        `Готово: ${out.length} нот, ${Math.floor(len / 60)}:${String(Math.floor(len % 60)).padStart(2, '0')}. Нажмите «Играть». Следующий рок будет другим.`]);
+    setStatus(`Готово: «${['rock', ...others].map(k => moodProfiles[k].label).join(' + ')}», ${bpm} BPM. Нажмите «Играть».`);
+}
+/* рок ли сейчас: выбран вами или вы продолжаете рок-трек */
+const rockContext = () => currentStyles.includes('rock') || (!moodChosen && melody.some(n => n.rock));
+
+/* ======================================================
    V2.0 — INSTRUMENT_MAPPING
    Для каждого настроения — предпочтительные инструменты по слоям
    (минимум 3-4 варианта), в основном из новой библиотеки V5.0,
@@ -3293,6 +3897,13 @@ function buildAnyStudio(ctx, id, freq, startAt, durSec, vol, velocity, output, s
    Если для стиля нет записи — используется happy как fallback.
 ====================================================== */
 const INSTRUMENT_MAPPING = {
+    rock: {
+        bass:       ['rock_bass', 'synth_bass', 'double_bass'],
+        harmony:    ['rock_rhythm_guitar', 'rock_mute_guitar', 'distortion_guitar', 'electric_clean'],
+        melody:     ['rock_lead_guitar', 'distortion_guitar', 'electric_clean'],
+        decoration: ['rock_lead_guitar', 'electric_clean', 'rock_organ'],
+        drums:      ['kick_acoustic', 'snare', 'hi_hat_closed']
+    },
     happy: {
         bass:       ['synth_bass', 'electric_piano_1', 'realpiano'],
         harmony:    ['synth_pad_warm', 'electric_piano_2', 'realpiano'],
@@ -3484,7 +4095,7 @@ function enforceInst(id, layer) {
 }
 
 /* ---------- новые тембры: выбор по музыкальной роли и характеру ---------- */
-const ATMO_CALM = { calm:1, lullaby:1, sad:0.9, nostalgic:0.9, mysterious:0.9, romantic:0.85, folk:0.55, scary:0.45, jazz:0.35, happy:0.3, epic:0.15, drive:0.04, crazy:0.04, drive_epic:0.04 };
+const ATMO_CALM = { calm:1, lullaby:1, sad:0.9, nostalgic:0.9, mysterious:0.9, romantic:0.85, folk:0.55, scary:0.45, jazz:0.35, happy:0.3, epic:0.15, drive:0.04, crazy:0.04, drive_epic:0.04, rock:0 };
 const ATMO_CHANCE = { melody:0.75, harmony:0.75, bass:0.7, decoration:0.7 };
 const atmoFit = (id, moods) => moods.filter(m => ATMO[id].moods.includes(m)).length / Math.max(1, moods.length);
 function atmoWeighted(list, moods) {
@@ -4143,6 +4754,9 @@ function buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol, velocity) {
     } else if (DRUMS[inst]) {
         buildDrumNodes(ctx, inst, startAt, vol, velocity, output, sources);
 
+    } else if (ROCK[inst]) {
+        buildRockNodes(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources);
+
     } else if (isStudio(inst)) {
         buildAnyStudio(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources);
 
@@ -4361,7 +4975,7 @@ function scheduleNoteOnBus(ctx, bus, note, startAt) {
        гармония и украшения — по краям), ширина эффекта regulируется
        ползунком currentStereoWidth (0 = всё по центру, 1 = максимальный разброс). */
     const layerPan = { bass:0, harmony:-0.4, melody:0, decoration:0.45, drums:0 };
-    const basePan  = layerPan[note.layer] !== undefined ? layerPan[note.layer] : 0;
+    const basePan  = ROCK[inst] && ROCK[inst].takes > 1 ? 0 : layerPan[note.layer] !== undefined ? layerPan[note.layer] : 0;   // два дубля уже разведены по сторонам
     let panNode = null;
     if (basePan !== 0 && ctx.createStereoPanner) {
         panNode = ctx.createStereoPanner();
@@ -4487,11 +5101,11 @@ function playMelody(mel, ready) {
         return;
     }
     stopAllMusic();
-    if (!ready && realMissing(mel).length) {
+    if (!ready && (realMissing(mel).length || rockMissing(mel).length)) {
         const token = playToken;
         getAudioCtx().resume();
         setStatus('Загружаю реалистичные звуки…');
-        realEnsure(mel, 12000).then(() => { if (token === playToken) playMelody(mel, true); });
+        Promise.all([realEnsure(mel, 12000), new Promise(r => setTimeout(r, 30)).then(() => rockPrepare(mel))]).then(() => { if (token === playToken) playMelody(mel, true); });
         return;
     }
     const ctx = getAudioCtx();
@@ -5161,6 +5775,7 @@ function aiGenerateFull() {
         adoptMood(refNotes);
     }
     if (mode === 'normal' && !moodChosen) pickFreshMoods();
+    if (mode === 'normal' && currentStyles.includes('rock')) { composeRock(melody.length > 0); return; }
     const profile = prepareAiProfile(mode === 'normal');
 
     /* Реплика для каждого режима */
@@ -5474,7 +6089,7 @@ function createKeyboard() {
 /* ======================================================
    MOOD GRID
 ====================================================== */
-const STYLE_COLORS = { happy: '#f2c200', sad: '#78909c', crazy: '#e0218a', calm: '#43b581', epic: '#7b3fc4', nostalgic: '#ee8a1c', mysterious: '#2f5bd0', romantic: '#f06f9b', scary: '#5d1212', jazz: '#a8672a', lullaby: '#a78bda', drive: '#f4511e', folk: '#8bb83a', drive_epic: '#b71c1c' };
+const STYLE_COLORS = { happy: '#f2c200', sad: '#78909c', crazy: '#e0218a', calm: '#43b581', epic: '#7b3fc4', nostalgic: '#ee8a1c', mysterious: '#2f5bd0', romantic: '#f06f9b', scary: '#5d1212', jazz: '#a8672a', lullaby: '#a78bda', drive: '#f4511e', folk: '#8bb83a', drive_epic: '#b71c1c', rock: '#e53935' };
 function buildMoodGrid() {
     const grid = document.getElementById('moodGrid');
     grid.innerHTML = '';
@@ -9008,12 +9623,12 @@ const MODE_PROG = {
 const MOOD_MODE = { happy: { major: 6, mixolydian: 2, lydian: 1 }, sad: { minor: 7, dorian: 2, phrygian: 1 }, crazy: { lydian: 3, phrygian: 2, major: 2, minor: 2 }, calm: { major: 4, lydian: 3, dorian: 2, mixolydian: 1 },
     epic: { minor: 5, dorian: 3, phrygian: 2, lydian: 1 }, nostalgic: { major: 3, mixolydian: 3, lydian: 2, minor: 1, dorian: 1 }, mysterious: { phrygian: 4, minor: 3, dorian: 2, lydian: 1 },
     romantic: { major: 4, lydian: 2, minor: 2, dorian: 1 }, scary: { phrygian: 4, minor: 4 }, jazz: { dorian: 4, mixolydian: 3, major: 2, minor: 2 }, lullaby: { major: 5, lydian: 3, mixolydian: 1 },
-    drive: { minor: 5, dorian: 3, phrygian: 1 }, folk: { major: 4, mixolydian: 4, dorian: 2 }, drive_epic: { minor: 5, phrygian: 2, dorian: 3 } };
+    drive: { minor: 5, dorian: 3, phrygian: 1 }, folk: { major: 4, mixolydian: 4, dorian: 2 }, drive_epic: { minor: 5, phrygian: 2, dorian: 3 }, rock: { minor: 5, mixolydian: 3, dorian: 1 } };
 const MOOD_BASS = { calm: { pedal: 3, rootfifth: 3 }, lullaby: { pedal: 4, rootfifth: 2 }, sad: { pedal: 3, rootfifth: 3, walk: 1 }, romantic: { rootfifth: 3, walk: 2, pedal: 2 }, happy: { rootfifth: 2, pulse: 2, sync: 3, eighths: 1 },
-    folk: { rootfifth: 3, pulse: 2, sync: 2 }, drive: { pulse: 3, eighths: 4, sync: 2 }, drive_epic: { eighths: 4, pulse: 3 }, crazy: { eighths: 3, sync: 3, pulse: 2 }, epic: { pedal: 1, eighths: 3, pulse: 3, rootfifth: 1 },
+    folk: { rootfifth: 3, pulse: 2, sync: 2 }, drive: { pulse: 3, eighths: 4, sync: 2 }, drive_epic: { eighths: 4, pulse: 3 }, rock: { eighths: 5, pulse: 2 }, crazy: { eighths: 3, sync: 3, pulse: 2 }, epic: { pedal: 1, eighths: 3, pulse: 3, rootfifth: 1 },
     jazz: { walk: 6, sync: 1 }, nostalgic: { rootfifth: 3, walk: 2, sync: 2 }, mysterious: { pedal: 4, rootfifth: 2, pulse: 1 }, scary: { pedal: 4, pulse: 2, rootfifth: 1 } };
 const MOOD_HARM = { calm: { arpUp: 3, arpDown: 2, alberti: 2, block: 2 }, lullaby: { arpUp: 3, alberti: 3, arpDown: 2 }, sad: { block: 3, arpUp: 2, random: 1 }, romantic: { arpUp: 3, block: 2, alberti: 2 },
-    happy: { random: 2, alberti: 3, arpUp: 2 }, folk: { alberti: 3, arpUp: 2, random: 1 }, drive: { block: 3, random: 2 }, drive_epic: { block: 4, arpUp: 2 }, crazy: { random: 3, arpDown: 2, alberti: 1 },
+    happy: { random: 2, alberti: 3, arpUp: 2 }, folk: { alberti: 3, arpUp: 2, random: 1 }, drive: { block: 3, random: 2 }, drive_epic: { block: 4, arpUp: 2 }, rock: { block: 5 }, crazy: { random: 3, arpDown: 2, alberti: 1 },
     epic: { block: 4, arpUp: 2 }, jazz: { block: 3, arpUp: 2, random: 2 }, nostalgic: { arpUp: 2, alberti: 2, block: 2 }, mysterious: { arpDown: 3, arpUp: 2, block: 2 }, scary: { arpDown: 3, block: 2, random: 1 } };
 const SEVENTH_MOODS = ['jazz', 'romantic', 'nostalgic', 'calm', 'mysterious'];
 const pickW = w => { let t = 0; for (const k in w) t += w[k]; let r = Math.random() * t; for (const k in w) { r -= w[k]; if (r <= 0) return k; } return Object.keys(w)[0]; };
@@ -9162,6 +9777,7 @@ const DEV_RU = { diminish: 'ускорение мотива', fragment: 'пов�
 
 /* ---------- Продолжить в стиле написанной музыки (и заодно улучшить ваши ноты) ---------- */
 function aiContinueSmart() {
+    if (rockContext()) { composeRock(true); return; }
     const mel = melody.filter(n => n.layer === 'melody' || !n.layer);
     if (mel.length < 3) { aiGenerateFull(); return; }
     pushHistory();
@@ -9253,7 +9869,8 @@ const MOOD_VEC = {                      // валентность, энерги�
     mysterious: { val: -.35, en: .3, ten: .75, bri: .3, den: .35, spa: .85 }, romantic: { val: .55, en: .3, ten: .25, bri: .55, den: .4, spa: .6 },
     scary: { val: -.8, en: .5, ten: 1, bri: .2, den: .5, spa: .8 }, jazz: { val: .3, en: .5, ten: .55, bri: .55, den: .65, spa: .4 },
     lullaby: { val: .6, en: .08, ten: .05, bri: .55, den: .2, spa: .5 }, drive: { val: 0, en: .9, ten: .6, bri: .6, den: .8, spa: .2 },
-    folk: { val: .5, en: .5, ten: .2, bri: .6, den: .55, spa: .3 }, drive_epic: { val: .1, en: .95, ten: .8, bri: .65, den: .85, spa: .6 }
+    folk: { val: .5, en: .5, ten: .2, bri: .6, den: .55, spa: .3 }, drive_epic: { val: .1, en: .95, ten: .8, bri: .65, den: .85, spa: .6 },
+    rock: { val: .1, en: .9, ten: .6, bri: .65, den: .7, spa: .35 }
 };
 const MODE_POS = { lydian: [.7, .1], major: [.6, .2], mixolydian: [.3, .3], dorian: [0, .4], minor: [-.5, .35], phrygian: [-.6, .7], harmmin: [-.5, .8] };
 const SEC_RU = { intro: 'Вступление', verse: 'Куплет', prechorus: 'Предприпев', chorus: 'Припев', bridge: 'Бридж', breakdown: 'Брейк', drop: 'Кульминация', interlude: 'Проигрыш', outro: 'Концовка', A: 'Часть A', B: 'Часть B', C: 'Часть C', D: 'Часть D' };
@@ -9515,9 +10132,10 @@ function styleAnchor(notes, beat) {
    СОЧИНИТЬ С НУЛЯ
 ====================================================== */
 async function composeSongInner() {
+    if (!moodChosen && ctl.perm.autoMood) pickFreshMoods();
+    if (currentStyles.includes('rock')) return composeRock(false);
     pushHistory();
     const H = ctlSeeded() ? [] : histLoad(), log = { progTried: 0, progBest: null, evals: 0, mel: [] };
-    if (!moodChosen && ctl.perm.autoMood) pickFreshMoods();
     const profile = prepareAiProfile(false), moods = currentStyles.slice();
     setStatus('ИИ думает: придумываю концепцию…'); await ctlTick();
     const c = makeConcept(moods, H), beat = 60 / c.bpm, barT = 4 * beat, form = planForm(c, H), secs = form.secs;
