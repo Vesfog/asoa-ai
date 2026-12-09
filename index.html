@@ -1410,6 +1410,21 @@ I18N_X.forEach(r => I18N.push(r));
 ].forEach(r => I18N.push(r));
 [['Рок','Rock','摇滚'],['Электрогитары, мощные барабаны, соло','Electric guitars, punchy drums, solos','电吉他、强劲鼓点、独奏'],['Соло','Solo','独奏'],['Рифф','Riff','即兴段']
 ].forEach(r => I18N.push(r));
+[['Фонк','Phonk','Phonk 重低音'],['Каубелл, мощный 808, дрифт для эдитов','Cowbell, heavy 808, drift for edits','牛铃、重 808、漂移混剪风'],
+ ['Нарастание','Build-up','铺垫'],['Дроп','Drop','Drop 高潮'],['Вариация','Variation','变奏'],['Второй дроп','Second drop','第二次 Drop'],['Брейк','Break','间奏'],
+ ['Фонк: ','Phonk: ','Phonk：'],['дрифт-фонк','drift phonk','漂移 Phonk'],['агрессивный фонк','aggressive phonk','激进 Phonk'],['бразильский фонк','Brazilian phonk','巴西 Phonk'],['мемфис-фонк','Memphis phonk','孟菲斯 Phonk'],['мелодичный фонк','melodic phonk','旋律 Phonk']
+].forEach(r => I18N.push(r));
+[['Даль','Far','远方'],['Тихое пианино, воздух и долгие паузы','Quiet piano, air and long pauses','安静的钢琴、空气感与长长的停顿'],['Даль: ','Far: ','远方：'],
+ ['Тишина','Silence','静默'],['Затухание','Fade-out','渐弱'],['Раскрытие','Bloom','绽放'],['Следующая «Даль» будет другой.','The next Far will be different.','下一首「远方」会不一样。']
+].forEach(r => I18N.push(r));
+[['Дымка','Haze','薄雾'],['Тёплые тихие мотивы, как воспоминание','Warm quiet motifs, like a memory','温暖安静的小旋律，像一段回忆'],['Дымка: ','Haze: ','薄雾：'],
+ ['Из тишины','Out of silence','从寂静中'],['Мотив','Motif','动机'],['Возвращение','Return','回归'],['Ответ','Answer','应答'],['Почти тишина','Near silence','近乎寂静'],['Последний раз','One last time','最后一次'],['Растворение','Dissolving','消散'],
+ ['Тихо, редко, как воспоминание.','Quiet, sparse, like a memory.','安静、稀疏，像一段回忆。'],['Следующая «Дымка» будет другой.','The next Haze will be different.','下一首「薄雾」会不一样。']
+].forEach(r => I18N.push(r));
+[['Напев','Tune','旋律'],['Простая мелодия, которую хочется напевать','A simple melody you want to hum','简单、让人想哼唱的旋律'],['Напев: ','Tune: ','旋律：'],
+ ['Напев ярче','Tune, brighter','旋律更明亮'],['Контраст','Contrast','对比'],['Напев возвращается','The tune returns','旋律回归'],['Хвост','Tail','尾声'],
+ ['Следующий «Напев» будет другой.','The next Tune will be different.','下一首「旋律」会不一样。']
+].forEach(r => I18N.push(r));
 const I18N_MAP = new Map(); I18N.forEach(r => { if (!I18N_MAP.has(r[0])) I18N_MAP.set(r[0], r); });
 const I18N_RULES = [
     [/^Готово: «(.+)», (\d+) BPM\. Нажмите «Играть»\.$/, ['Done: "$1", $2 BPM. Press "Play".', '完成：“$1”，$2 BPM。请点击“播放”。']],
@@ -2133,6 +2148,93 @@ const moodProfiles = {
         bellFreq: 0.1, numCycles: 2,
         useDrums: true,
         endingStyle: 'abrupt'
+    },
+    phonk: {
+        label: 'Фонк',
+        description: 'Каубелл, мощный 808, дрифт для эдитов',
+        bpmLabel: '90 – 170 BPM',
+        color: '#9a9a9a',
+        bpmBase: 148, bpmVariance: 18,
+        chordProgression: [
+            { root: 'C',  label: 'Cm',  notes: ['C3','D#3','G3','C4','D#4'] },
+            { root: 'G#', label: 'G#',  notes: ['G#2','C3','D#3','G#3','C4'] },
+            { root: 'A#', label: 'A#',  notes: ['A#2','D3','F3','A#3','D4'] },
+            { root: 'C',  label: 'Cm',  notes: ['C3','D#3','G3','C4','D#4'] }
+        ],
+        rhythmWeights: { 0.25:3, 0.5:5, 1:3 },
+        harmonyDensity: 1,
+        melodyOctave: 1, bassOctave: -2, harmonyOctave: -1,
+        echoMode: 'short',
+        instruments: { bass:'phonk_808', harmony:'dark_ambient', melody:'phonk_cowbell', decoration:'phonk_vocal_chop', bell:'phonk_vocal_chop' },
+        bellFreq: 0.1, numCycles: 2,
+        useDrums: true,
+        endingStyle: 'abrupt'
+    },
+    far: {
+        label: 'Даль',
+        description: 'Тихое пианино, воздух и долгие паузы',
+        bpmLabel: '56 – 84 BPM',
+        color: '#8fb8ad',
+        bpmBase: 68, bpmVariance: 8,
+        chordProgression: [
+            { root: 'C',  label: 'C',  notes: ['C3','E3','G3','C4','E4'] },
+            { root: 'F',  label: 'F',  notes: ['F3','A3','C4','F4']      },
+            { root: 'G',  label: 'G',  notes: ['G3','B3','D4','G4']      },
+            { root: 'Am', label: 'Am', notes: ['A3','C4','E4','A4']      }
+        ],
+        rhythmWeights: { 2:3, 4:6 },
+        harmonyDensity: 3,
+        melodyOctave: 0, bassOctave: -1, harmonyOctave: 0,
+        echoMode: 'space',
+        instruments: { bass:'far_felt_piano', harmony:'far_sine_pad', melody:'far_felt_piano', decoration:'far_pluck', bell:'far_hush' },
+        bellFreq: 0.1, numCycles: 2,
+        defaultCurve: { start: 0.25, mid: 0.5, end: 0.2 },
+        useDrums: false,
+        endingStyle: 'fade'
+    },
+    haze: {
+        label: 'Дымка',
+        description: 'Тёплые тихие мотивы, как воспоминание',
+        bpmLabel: '52 – 80 BPM',
+        color: '#c4a77d',
+        bpmBase: 64, bpmVariance: 8,
+        chordProgression: [
+            { root: 'C',  label: 'C',     notes: ['C3','E3','G3','D4','E4'] },
+            { root: 'C',  label: 'Cmaj7', notes: ['C3','E3','G3','B3','E4'] },
+            { root: 'F',  label: 'F',     notes: ['F3','A3','C4','F4']      },
+            { root: 'C',  label: 'Csus2', notes: ['C3','D3','G3','C4']      }
+        ],
+        rhythmWeights: { 2:3, 4:6 },
+        harmonyDensity: 2,
+        melodyOctave: 0, bassOctave: -1, harmonyOctave: 0,
+        echoMode: 'short',
+        instruments: { bass:'haze_sub', harmony:'haze_pad', melody:'haze_piano', decoration:'haze_pluck', bell:'haze_bell' },
+        bellFreq: 0.1, numCycles: 2,
+        defaultCurve: { start: 0.2, mid: 0.4, end: 0.15 },
+        useDrums: false,
+        endingStyle: 'fade'
+    },
+    hook: {
+        label: 'Напев',
+        description: 'Простая мелодия, которую хочется напевать',
+        bpmLabel: '76 – 128 BPM',
+        color: '#f0a63c',
+        bpmBase: 104, bpmVariance: 14,
+        chordProgression: [
+            { root: 'C',  label: 'C',  notes: ['C3','E3','G3','C4','E4'] },
+            { root: 'G',  label: 'G',  notes: ['G3','B3','D4','G4']      },
+            { root: 'Am', label: 'Am', notes: ['A3','C4','E4','A4']      },
+            { root: 'F',  label: 'F',  notes: ['F3','A3','C4','F4']      }
+        ],
+        rhythmWeights: { 1:3, 2:5, 4:3 },
+        harmonyDensity: 3,
+        melodyOctave: 0, bassOctave: -1, harmonyOctave: 0,
+        echoMode: 'short',
+        instruments: { bass:'velvet_bass', harmony:'acoustic_guitar', melody:'marimba', decoration:'music_box', bell:'celesta' },
+        bellFreq: 0.15, numCycles: 2,
+        defaultCurve: { start: 0.45, mid: 0.65, end: 0.4 },
+        useDrums: false,
+        endingStyle: 'fade'
     }
 };
 
@@ -2144,7 +2246,7 @@ const moodProfiles = {
    плюс добавляем лёгкую динамику акцентов всем стилям.
 ====================================================== */
 const ATMOSPHERIC_MOODS = ['sad', 'calm', 'nostalgic', 'mysterious', 'lullaby'];
-const ENERGETIC_MOODS   = ['crazy', 'drive', 'epic', 'scary', 'rock'];
+const ENERGETIC_MOODS   = ['crazy', 'drive', 'epic', 'scary', 'rock', 'phonk'];
 Object.keys(moodProfiles).forEach(key => {
     const p = moodProfiles[key];
     const atmospheric = ATMOSPHERIC_MOODS.includes(key);
@@ -2905,6 +3007,7 @@ function realEnsure(list, limitMs) {
     return limitMs ? Promise.race([load, new Promise(r => setTimeout(r, limitMs))]) : load;
 }
 function realWarm(id, octave) {                      // клавиатура: заранее весь диапазон выбранного инструмента
+    if (PHONK[id]) { setTimeout(() => phonkPrepare(PR_PITCHES.map(note => ({ instrument: id, note, octave: octave || 0 }))), 60); return; }
     if (ROCK[id]) { setTimeout(() => rockPrepare(PR_PITCHES.map(note => ({ instrument: id, note, octave: octave || 0 }))), 60); return; }
     if (REAL_MAP[id]) realEnsure(PR_PITCHES.map(note => ({ instrument: id, note, octave: octave || 0 })));
 }
@@ -3023,6 +3126,9 @@ function buildDrumNodes(ctx, id, startAt, vol, velocity, output, sources) {
 /* сколько звука отправлять в общий «воздух» */
 function realAir(id) {
     if (ROCK[id]) return ROCK[id].air;
+    if (PHONK[id]) return PHONK[id].air;
+    if (/^haze_/.test(id)) return ({ haze_piano: 0.05, haze_pad: 0.1, haze_pluck: 0.05, haze_bell: 0.09, haze_sub: 0, haze_dust: 0 })[id] || 0.06;   // тесная комната: сухо и близко
+    if (/^far_/.test(id)) return ({ far_felt_piano: 0.17, far_sine_pad: 0.22, far_pluck: 0.16, far_hush: 0.26 })[id] || 0.15;
     if (DRUMS[id]) return /kick/.test(id) ? 0 : 0.08;
     const c = instrumentCategory(id);
     if (/bass|tuba|didgeridoo/.test(id) || id === 'impact_hit') return /double_bass|tuba/.test(id) ? 0.05 : id === 'impact_hit' ? 0.1 : 0;
@@ -3094,10 +3200,31 @@ const STUDIO = {
     /* голос синтезатором */
     vocoder_synth:   { osc: [...spread('saw', 3, 8, 0.5), ['pulse25', 0.5, 0, 0.3, 0]], formants: [[[730, 1090, 2440], [400, 800, 2600], [300, 2200, 2900]], [1, 0.6, 0.35], 9, 1.7], env: [0.025, 0.2, 0.8, 0.28], vib: [5, 7, 0.3] },
     /* этнические */
-    didgeridoo:      { osc: [['didge', 1, 0, 0.9, 0], ['sine', 1, 4, 0.4, 0]], formants: [[[380, 900, 1700], [260, 1400, 2100], [520, 1000, 1800]], [1, 0.75, 0.3], 7, 0.9], dryMix: 0.55, env: [0.09, 0.2, 0.9, 0.4], vib: [3.2, 12, 0.2], nz: ['bandpass', 700, 1.5, 0.22, 0], trem: [3.4, 0.22], drive: 1.4 }
+    didgeridoo:      { osc: [['didge', 1, 0, 0.9, 0], ['sine', 1, 4, 0.4, 0]], formants: [[[380, 900, 1700], [260, 1400, 2100], [520, 1000, 1800]], [1, 0.75, 0.3], 7, 0.9], dryMix: 0.55, env: [0.09, 0.2, 0.9, 0.4], vib: [3.2, 12, 0.2], nz: ['bandpass', 700, 1.5, 0.22, 0], trem: [3.4, 0.22], drive: 1.4 },
+    /* Даль: мягкие тихие тембры, всё считается на лету, без записей и сети */
+    far_felt_piano:  { osc: [['sine', 1, -2, 0.8, -0.12], ['tri', 1, 3, 0.3, 0.12], ['sine', 2, 0, 0.15, 0], ['sine', 3, 1, 0.04, 0]], f: ['lowpass', 3, 380, 0.5, 2.4, 0.45], env: [0.014, 1.5, 0.04, 0.75], nz: ['lowpass', 0, 0.7, 0.06, 0.04], drift: 3 },
+    far_sine_pad:    { osc: [...spread('sine', 3, 6, 0.6), ['sine', 0.5, 0, 0.28, 0], ['sine', 2, 3, 0.08, 0.4]], f: ['lowpass', 2, 300, 0.5, 1.3, 2.5], env: [1.5, 1, 0.9, 2.8], lfo: [0.08, 180], chorus: true, drift: 4 },
+    far_pluck:       { osc: [['tri', 1, -3, 0.65, -0.3], ['sine', 1, 3, 0.4, 0.3], ['sine', 2, 0, 0.12, 0]], f: ['lowpass', 4, 450, 0.7, 3, 0.14], env: [0.003, 0.7, 0.03, 0.5] },
+    far_hush:        { osc: [['sine', 1, -2, 0.16, -0.3], ['sine', 1.5, 3, 0.07, 0.3]], env: [1.8, 1, 0.85, 2.6], nz: ['bandpass', 2400, 0.9, 0.34, 0], surf: 0.1 }
 };
 const STUDIO_LEVEL = {"synth_lead":0.069,"square_lead":0.061,"supersaw_lead":0.1,"soft_synth_lead":0.094,"synth_pad_warm":0.061,"synth_pad_bright":0.092,"synth_bass":0.052,"synth_bass_deep":0.042,"fm_bass":0.066,"wobble_bass":0.047,"pluck_synth":0.246,"arp_synth":0.473,"sequence_synth":0.072,"crystal_synth":0.094,"vintage_synth":0.091,"fm_e_piano":0.106,"chiptune_square":0.038,"chiptune_triangle":0.055,"vaporwave_pad":0.099,"retro_sync_lead":0.136,"glitch_pluck":0.095,"digital_bell":0.059,"bitcrushed_bass":0.064,"ambient_drone":0.053,"glass_pad":0.103,"warm_ambient":0.058,"dark_ambient":0.061,"ethereal_pad":0.07,"space_pad":0.075,"ocean_pad":0.069,"wind_pad":0.062,"vocoder_synth":0.168,"didgeridoo":0.063,"reverse_swell":0.155,"riser":0.144,"wind_sweep":0.142,"noise_sweep":0.064,"toy_piano":0.062,"impact_hit":0.106,"bell_tree":0.118};   // подбирается по замерам, чтобы громкость тембров не изменилась
 
+Object.assign(STUDIO_LEVEL, { far_felt_piano: 0.24, far_sine_pad: 0.085, far_pluck: 0.19, far_hush: 0.12 });
+[['keys', 'Felt Piano', 'far_felt_piano'], ['pad', 'Sine Pad', 'far_sine_pad'], ['keys', 'Soft Pluck', 'far_pluck'], ['pad', 'Air Hush', 'far_hush']]
+    .forEach(([cat, name, id]) => addPreset(cat, name, id, { wave: 'sine', attack: 0.01, decay: 0.5, sustain: 0.3, release: 0.8, filterType: 'lowpass', filterMul: 3, ampScale: 0.15 }));
+
+/* Дымка: тёплые домашние тембры — лёгкие патчи общего движка, без записей и сети */
+Object.assign(STUDIO, {
+    haze_piano: { osc: [['tri', 1, -5, 0.55, -0.15], ['tri', 1, 4, 0.55, 0.15], ['sine', 1, 0, 0.45, 0], ['sine', 2, 0, 0.1, 0], ['sine', 3, 0, 0.025, 0]], f: ['lowpass', 3.2, 300, 0.6, 3.2, 0.5], env: [0.008, 1.6, 0.06, 1.0], vib: [0.55, 6, 0], nz: ['lowpass', 0, 0.7, 0.07, 0.04], drift: 3 },
+    haze_pad:   { osc: [...spread('softsaw', 3, 7, 0.55), ['tri', 1, -6, 0.3, -0.4], ['sine', 0.5, 0, 0.25, 0]], f: ['lowpass', 1.6, 260, 0.6, 1.4, 2.0], env: [1.1, 0.9, 0.85, 2.2], lfo: [0.1, 160], vib: [0.35, 5, 0.2], chorus: true, drift: 5 },
+    haze_pluck: { osc: [['tri', 1, -4, 0.7, -0.2], ['sine', 1, 3, 0.35, 0.2], ['sine', 2, 0, 0.1, 0]], f: ['lowpass', 3, 280, 0.8, 3.2, 0.16], env: [0.003, 0.5, 0.04, 0.4], drift: 3 },
+    haze_bell:  { osc: [['sine', 1, -2, 0.6, -0.25], ['sine', 1, 2, 0.6, 0.25], ['sine', 2.76, 0, 0.07, 0.1], ['sine', 5.4, 0, 0.025, -0.1]], f: ['lowpass', 5, 500, 0.6, 2, 0.4], env: [0.002, 1.8, 0.0, 1.2] },
+    haze_sub:   { osc: [['sine', 1, 0, 0.9, 0], ['sine', 2, 0, 0.1, 0], ['tri', 1, 2, 0.15, 0]], f: ['lowpass', 2.2, 60, 0.6, 1.1, 0.3], env: [0.08, 0.6, 0.85, 1.0] },
+    haze_dust:  { osc: [['sine', 1, 0, 0.02, 0]], env: [0.9, 0.6, 0.8, 1.4], nz: ['bandpass', 2800, 0.55, 0.9, 0], surf: 0.05 }
+});
+Object.assign(STUDIO_LEVEL, { haze_piano: 0.88, haze_pad: 0.17, haze_pluck: 0.62, haze_bell: 0.38, haze_sub: 0.145, haze_dust: 0.02 });
+[['keys', 'Haze Piano', 'haze_piano'], ['pad', 'Haze Pad', 'haze_pad'], ['keys', 'Haze Pluck', 'haze_pluck'], ['keys', 'Haze Bell', 'haze_bell'], ['synth', 'Haze Sub', 'haze_sub'], ['pad', 'Haze Dust', 'haze_dust']]
+    .forEach(([cat, name, id]) => addPreset(cat, name, id, { wave: 'sine', attack: 0.01, decay: 0.5, sustain: 0.3, release: 0.8, filterType: 'lowpass', filterMul: 3, ampScale: 0.15 }));
 const studioCurves = new Map();
 function studioCurve(kind, amount) {
     const key = kind + amount;
@@ -3431,6 +3558,197 @@ function buildRockNodes(ctx, id, freq, startAt, durSec, vol, velocity, output, s
 }
 
 /* ======================================================
+   ФОНК: СВОИ ТЕМБРЫ (синтез в коде, без сэмплов и сети)
+   808 Bass — глубокий синус с перегрузом, умеет скользить к другой ноте.
+   Phonk Cowbell — настроенный колокольчик в духе TR-808 (два квадрата, полосовой фильтр).
+   Phonk Kick / Phonk Clap — клипованная бочка и яркий клэп с «комнатой».
+   Phonk Vocal Chop — гласные из формант, «нарезка» с подтяжкой вниз.
+   Phonk Tape Stop — торможение плёнки: тон падает до нуля.
+   Тяжёлое считается один раз на ноту/слой, порциями, и кэшируется;
+   на звук приходится один узел громкости, а не пачка автоматизации.
+====================================================== */
+const PHONK = {
+    phonk_808:        { name: '808 Bass',         cat: 'electro', secs: 1.9, rel: 0.05, air: 0,    level: 0.17, glide: true },
+    phonk_cowbell:    { name: 'Phonk Cowbell',    cat: 'electro', secs: 0.8, rel: 0.03, air: 0.05, level: 0.45 },
+    phonk_kick:       { name: 'Phonk Kick',       cat: 'drums',   secs: 0.55, rel: 0.02, air: 0,   level: 0.2, hit: true },
+    phonk_clap:       { name: 'Phonk Clap',       cat: 'drums',   secs: 0.6, rel: 0.02, air: 0.12, level: 0.30, hit: true },
+    phonk_vocal_chop: { name: 'Phonk Vocal Chop', cat: 'choir',   secs: 0.9, rel: 0.05, air: 0.14, level: 0.26 },
+    phonk_tape_stop:  { name: 'Phonk Tape Stop',  cat: 'fx',      secs: 1.4, rel: 0.04, air: 0.1,  level: 0.22, hit: true, fit: true }
+};
+const PHONK_LEVEL = {};      // калибруется замером; пусто — берётся level из описания
+Object.keys(PHONK).forEach(id => addPreset(PHONK[id].cat, PHONK[id].name, id, { wave: 'sine', attack: 0.004, decay: 0.3, sustain: 0.5, release: 0.15, filterType: 'lowpass', filterMul: 5, ampScale: 0.16 }));
+
+/* двухполюсный полосовой фильтр на весь буфер (формант) */
+function phonkBand(x, sr, f, q) {
+    const w = 2 * Math.PI * f / sr, cs = Math.cos(w), al = Math.sin(w) / (2 * q);
+    const b0 = al, b2 = -al, a0 = 1 + al, a1 = -2 * cs, a2 = 1 - al, y = new Float32Array(x.length);
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) { const v = x[i], o = (b0 * v + b2 * x2 - a1 * y1 - a2 * y2) / a0; x2 = x1; x1 = v; y2 = y1; y1 = o; y[i] = o; }
+    return y;
+}
+const phonkNorm = (y, peak) => { const k = (peak || 0.95) / rockPeak(y); for (let i = 0; i < y.length; i++) y[i] *= k; return y; };
+const phonkFade = (y, sr, sec) => { const n = Math.min(y.length, Math.floor(sec * sr)); for (let i = 0; i < n; i++) y[y.length - 1 - i] *= i / n; return y; };
+
+function phonkRender808(midi, layer, sr) {
+    const P = PHONK.phonk_808, len = Math.floor(P.secs * sr), x = new Float32Array(len), f0 = 440 * Math.pow(2, (midi - 69) / 12);
+    const tau = atmoClamp(2.2 - (midi - 28) * 0.03, 0.7, 2.2), drive = layer ? 5.2 : 3.4;
+    let ph = 0;
+    for (let i = 0; i < len; i++) {
+        const t = i / sr, f = f0 * (1 + 1.7 * Math.exp(-t / 0.011));       // «щелчок» подъезда высоты в начале
+        ph += 2 * Math.PI * f / sr;
+        const env = (t < 0.004 ? t / 0.004 : 1) * Math.exp(-t / tau);
+        x[i] = (Math.sin(ph) + 0.18 * Math.sin(2 * ph + 0.6)) * env;
+    }
+    for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * drive);               // перегруз: нечётные гармоники слышны и на маленьком динамике
+    rockBiquad(x, sr, 'hp', 27, 0.7); rockBiquad(x, sr, 'lp', 4200, 0.7); rockBiquad(x, sr, 'peak', 90, 0.9, 2);
+    for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * 1.25);
+    return phonkFade(phonkNorm(x), sr, 0.06);
+}
+function phonkRenderCowbell(midi, layer, sr) {
+    const P = PHONK.phonk_cowbell, len = Math.floor(P.secs * sr), x = new Float32Array(len), f1 = 440 * Math.pow(2, (midi - 69) / 12), f2 = f1 * 1.4815;
+    const lim = Math.min(11000, sr * 0.45), hs = f => { const o = []; for (let k = 1; k * f < lim; k += 2) o.push(k); return o; };
+    const h1 = hs(f1), h2 = hs(f2);
+    let p1 = 0, p2 = 0;
+    for (let i = 0; i < len; i++) {
+        p1 += 2 * Math.PI * f1 / sr; p2 += 2 * Math.PI * f2 * 1.0035 / sr;
+        let s = 0; for (let j = 0; j < h1.length; j++) s += Math.sin(h1[j] * p1) / h1[j]; for (let j = 0; j < h2.length; j++) s += Math.sin(h2[j] * p2) / h2[j];
+        const t = i / sr; x[i] = s * (0.6 * Math.exp(-t / 0.0045) + 0.4 * Math.exp(-t / (layer ? 0.17 : 0.12)));
+    }
+    const c = atmoClamp(f1 * 4.4, 1800, 6200);
+    const b = phonkBand(x, sr, c, 1.3);
+    for (let i = 0; i < len; i++) x[i] = Math.tanh((b[i] * 2.4 + x[i] * 0.25) * (layer ? 1.7 : 1.2));
+    rockBiquad(x, sr, 'hp', 420, 0.7);
+    return phonkFade(phonkNorm(x), sr, 0.05);
+}
+function phonkRenderKick(midi, layer, sr) {
+    const P = PHONK.phonk_kick, len = Math.floor(P.secs * sr), x = new Float32Array(len), rnd = atmoRng(4711);
+    let ph = 0;
+    for (let i = 0; i < len; i++) {
+        const t = i / sr, f = 46 + 170 * Math.exp(-t / 0.021) + 40 * Math.exp(-t / 0.004);
+        ph += 2 * Math.PI * f / sr;
+        const body = Math.sin(ph) * (0.8 * Math.exp(-t / 0.16) + 0.25 * Math.exp(-t / 0.45)), click = (rnd() * 2 - 1) * Math.exp(-t / 0.0022) * 0.7;
+        x[i] = body + click;
+    }
+    const drive = layer ? 4.6 : 3.2;
+    for (let i = 0; i < len; i++) { let y = Math.tanh(x[i] * drive); y = Math.max(-0.82, Math.min(0.82, y * 1.35)); x[i] = y; }   // мягкий, потом жёсткий клип
+    rockBiquad(x, sr, 'hp', 30, 0.7); rockBiquad(x, sr, 'lp', 8500, 0.7); rockBiquad(x, sr, 'peak', 3200, 1, 3);
+    return phonkFade(phonkNorm(x), sr, 0.05);
+}
+function phonkRenderClap(midi, layer, sr) {
+    const P = PHONK.phonk_clap, len = Math.floor(P.secs * sr), x = new Float32Array(len), rnd = atmoRng(9173);
+    [[0, 1], [0.0095, 0.9], [0.019, 0.85], [0.0295, 0.8]].forEach(([at, a]) => {
+        const s = Math.floor(at * sr); for (let i = 0; s + i < len && i < 0.012 * sr; i++) x[s + i] += (rnd() * 2 - 1) * Math.exp(-i / (0.0035 * sr)) * a;
+    });
+    const tailS = Math.floor(0.035 * sr); for (let i = 0; tailS + i < len; i++) { const t = i / sr; x[tailS + i] += (rnd() * 2 - 1) * (0.55 * Math.exp(-t / 0.05) + 0.16 * Math.exp(-t / 0.2)); }
+    rockBiquad(x, sr, 'hp', 650, 0.7); rockBiquad(x, sr, 'peak', 1750, 0.9, 7); rockBiquad(x, sr, 'lp', 7500, 0.7);
+    for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * (layer ? 1.8 : 1.2));
+    return phonkFade(phonkNorm(x), sr, 0.06);
+}
+const PHONK_VOWELS = [[800, 1150, 2900], [500, 900, 2700], [600, 1900, 2600], [330, 2250, 2950], [350, 700, 2550]];   // ах, ох, эх, иии, ууу
+function phonkRenderChop(midi, layer, sr) {
+    const P = PHONK.phonk_vocal_chop, len = Math.floor(P.secs * sr), src = new Float32Array(len), f0 = 440 * Math.pow(2, (midi - 69) / 12), rnd = atmoRng(midi * 53 + 7);
+    const V = PHONK_VOWELS[(midi * 5 + 3) % PHONK_VOWELS.length], harm = Math.max(3, Math.min(40, Math.floor(7000 / f0)));
+    let ph = 0;
+    for (let i = 0; i < len; i++) {
+        const t = i / sr, bend = t > 0.2 ? Math.pow(2, -(t - 0.2) * 5 / 12) : 1, f = f0 * bend * (1 + 0.006 * Math.sin(2 * Math.PI * 5.2 * t));
+        ph += 2 * Math.PI * f / sr;
+        let s = 0; for (let k = 1; k <= harm; k++) s += Math.sin(k * ph) / k;            // пила = голосовые связки
+        src[i] = s + (rnd() * 2 - 1) * 0.12;
+    }
+    const x = new Float32Array(len);
+    V.forEach((fr, j) => { const b = phonkBand(src, sr, fr, 4.5 + j), g = [1, 0.7, 0.35][j]; for (let i = 0; i < len; i++) x[i] += b[i] * g; });
+    for (let i = 0; i < len; i++) { const t = i / sr, env = Math.min(1, t / 0.008) * (t < 0.3 ? 1 : Math.exp(-(t - 0.3) / 0.11)); x[i] = Math.tanh(x[i] * env * 0.9 * (layer ? 2 : 1.4)); }
+    rockBiquad(x, sr, 'hp', 140, 0.7); rockBiquad(x, sr, 'lp', 6200, 0.7);
+    return phonkFade(phonkNorm(x), sr, 0.06);
+}
+function phonkRenderTape(midi, layer, sr) {
+    const P = PHONK.phonk_tape_stop, len = Math.floor(P.secs * sr), x = new Float32Array(len), f0 = 261.63, T = P.secs * 0.9;
+    let ph = 0;
+    for (let i = 0; i < len; i++) {
+        const t = i / sr, f = f0 * Math.max(0.015, 1 - Math.pow(Math.min(1, t / T), 1.5)), harm = Math.max(1, Math.min(10, Math.floor(5000 / f)));
+        ph += 2 * Math.PI * f / sr;
+        let s = 0; for (let k = 1; k <= harm; k++) s += Math.sin(k * ph) / k;
+        x[i] = (s * 0.6 + Math.sin(ph * 0.5) * 0.6) * (t < 0.01 ? t / 0.01 : 1) * Math.pow(Math.max(0, 1 - t / P.secs), 0.7);
+    }
+    rockBiquad(x, sr, 'lp', 2800, 0.7);
+    for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * 1.4);
+    return phonkFade(phonkNorm(x), sr, 0.05);
+}
+const PHONK_RENDER = { phonk_808: phonkRender808, phonk_cowbell: phonkRenderCowbell, phonk_kick: phonkRenderKick, phonk_clap: phonkRenderClap, phonk_vocal_chop: phonkRenderChop, phonk_tape_stop: phonkRenderTape };
+const phonkCache = new Map();
+let phonkSamples = 0;
+const phonkLayer = vf => (vf === undefined ? 0.85 : vf) < 0.6 ? 0 : 1;
+const phonkMidiOf = (id, midi) => PHONK[id].hit ? 60 : id === 'phonk_808' ? atmoClamp(midi, 16, 60) : id === 'phonk_cowbell' ? atmoClamp(midi, 48, 96) : atmoClamp(midi, 36, 96);
+const phonkKey = (id, midi, layer, sr) => id + '|' + midi + '|' + (id === 'phonk_tape_stop' ? 0 : layer) + '|' + sr;
+function phonkBuffer(ctx, id, midi, layer) {
+    const sr = ctx.sampleRate, m = phonkMidiOf(id, midi), key = phonkKey(id, m, layer, sr);
+    let buf = phonkCache.get(key);
+    if (buf) { phonkCache.delete(key); phonkCache.set(key, buf); return buf; }
+    const d = PHONK_RENDER[id](m, id === 'phonk_tape_stop' ? 0 : layer, sr);
+    buf = ctx.createBuffer(1, d.length, sr); buf.getChannelData(0).set(d);
+    phonkCache.set(key, buf); phonkSamples += d.length;
+    while (phonkSamples > 12e6 && phonkCache.size > 1) { const [k, old] = phonkCache.entries().next().value; phonkCache.delete(k); phonkSamples -= old.length; }
+    return buf;
+}
+function phonkMissing(list) {
+    const sr = getAudioCtx().sampleRate, need = new Map();
+    list.forEach(n => {
+        if (!PHONK[n.instrument]) return;
+        const m = phonkMidiOf(n.instrument, rockMidi(n.note, n.octave)), l = phonkLayer(n.volumeFactor), k = phonkKey(n.instrument, m, l, sr);
+        if (!phonkCache.has(k)) need.set(k, [n.instrument, m, l]);
+    });
+    return [...need.values()];
+}
+async function phonkPrepare(list) {
+    const ctx = getAudioCtx(); let t = performance.now();
+    for (const [id, m, l] of phonkMissing(list)) { phonkBuffer(ctx, id, m, l); if (performance.now() - t > 40) { await new Promise(r => setTimeout(r, 0)); t = performance.now(); } }
+}
+
+/* «насос» от бочки: время ударов бочки в треке (в секундах трека) */
+let phonkKicks = [];
+function phonkIndexKicks(mel) {
+    phonkKicks = (mel || []).filter(n => n.layer === 'drums' && /kick/.test(n.instrument || '')).map(n => n.startTimeOffsetSeconds).filter(Number.isFinite).sort((a, b) => a - b);
+}
+/* сдвиг громкости под удары бочки: один узел громкости, несколько точек автоматизации */
+function phonkDuck(ctx, gain, from, to, dt, depth) {
+    if (!phonkKicks.length) return;
+    const a = from - dt, b = to - dt; let lo = 0, hi = phonkKicks.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (phonkKicks[m] < a - 0.05) lo = m + 1; else hi = m; }
+    let cnt = 0;
+    for (let i = lo; i < phonkKicks.length && phonkKicks[i] < b && cnt < 24; i++, cnt++) {
+        const tk = phonkKicks[i] + dt;
+        if (tk < from - 0.002) continue;
+        gain.gain.setTargetAtTime(depth, tk - 0.002, 0.004);
+        gain.gain.setTargetAtTime(1, tk + 0.035, 0.07);
+    }
+}
+let phonkNoteCtx = null;      // нота, которую сейчас строит scheduleNoteOnBus (нужна для скольжения 808)
+function buildPhonkNodes(ctx, id, freq, startAt, durSec, vol, velocity, output, sources) {
+    const P = PHONK[id], midi = atmoClamp(Math.round(69 + 12 * Math.log2(freq / 440)), 12, 108), note = phonkNoteCtx && phonkNoteCtx.note; phonkNoteCtx = null;
+    const buf = phonkBuffer(ctx, id, midi, phonkLayer(velocity));
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; src.connect(g);
+    const lvl = vol * (PHONK_LEVEL[id] || P.level);
+    let tail = g;
+    if (P.hit) {
+        if (P.fit && src.playbackRate) src.playbackRate.value = atmoClamp(buf.duration / Math.max(0.3, durSec), 0.5, 3);
+        g.gain.setValueAtTime(lvl, startAt); g.connect(output);
+        src.start(startAt); src.stop(startAt + buf.duration / (P.fit ? src.playbackRate.value : 1) + 0.02);
+    } else {
+        const end = startAt + Math.max(0.05, durSec), stop = Math.min(end + P.rel * 2 + 0.03, startAt + buf.duration - 0.01);
+        g.gain.setValueAtTime(lvl, startAt); g.gain.setTargetAtTime(0, Math.min(end, stop - P.rel * 2), P.rel / 4);
+        if (P.glide && src.playbackRate && note) {                                    // 808: подъезд к ноте и скольжение к следующей
+            const slideIn = atmoClamp(+note.slideIn || 0, -24, 24), glide = atmoClamp(+note.glide || 0, -24, 24), r = s => Math.pow(2, s / 12);
+            if (slideIn) { src.playbackRate.setValueAtTime(r(slideIn), startAt); src.playbackRate.exponentialRampToValueAtTime(1, startAt + 0.075); }
+            if (glide) { const g0 = startAt + Math.max(0.09, (end - startAt) * 0.35); src.playbackRate.setValueAtTime(1, g0); src.playbackRate.exponentialRampToValueAtTime(r(glide), Math.max(g0 + 0.02, end)); }
+        }
+        g.connect(output);
+        src.start(startAt); src.stop(stop);
+    }
+    sources.push(src);
+}
+
+/* ======================================================
    РОК: КАК ИИ СОЧИНЯЕТ
    1. Выбирается разновидность (классика, хард, панк, альтернатива, хэви, блюз-рок,
       баллада) — не та, что в прошлые разы.
@@ -3486,7 +3804,11 @@ const ROCK_MIX = {
     lullaby:    { mel: ['celesta', 'music_box'],                      pad: ['warm_ambient', 'harp'],               sub: { ballad: 12 }, arp: true },
     drive:      { mel: ['synth_lead', 'square_lead'],                 pad: ['pluck_synth', 'arp_synth'],           sub: { hard: 4, punk: 3, heavy: 2 }, arp: true },
     folk:       { mel: ['solo_violin_2', 'banjo', 'pan_flute'],       pad: ['acoustic_guitar', '12_string_guitar'], sub: { classic: 4, ballad: 2 }, arp: true },
-    drive_epic: { mel: ['supersaw_lead', 'french_horn'],              pad: ['string_ensemble', 'supersaw_lead'],   sub: { heavy: 4, hard: 4 } }
+    drive_epic: { mel: ['supersaw_lead', 'french_horn'],              pad: ['string_ensemble', 'supersaw_lead'],   sub: { heavy: 4, hard: 4 } },
+    phonk:      { mel: ['phonk_cowbell', 'phonk_vocal_chop'],         pad: ['dark_ambient', 'space_pad'],          sub: { heavy: 4, hard: 3, alt: 2 } },
+    haze:       { mel: ['haze_piano', 'haze_pluck', 'haze_bell'],     pad: ['haze_pad', 'haze_sub'],             sub: { ballad: 12, alt: 3 }, arp: true },
+    hook:       { mel: ['marimba', 'music_box', 'celesta'],           pad: ['warm_ambient', 'synth_pad_warm'],      sub: { alt: 8, ballad: 4 }, arp: true },
+    far:        { mel: ['far_felt_piano', 'far_pluck'],               pad: ['far_sine_pad', 'far_hush'],           sub: { ballad: 12, alt: 3 }, arp: true }
 };
 
 /* ---------- рифф: генерация и отбор ----------
@@ -3887,7 +4209,1246 @@ async function composeRock(cont) {
     setStatus(`Готово: «${['rock', ...others].map(k => moodProfiles[k].label).join(' + ')}», ${bpm} BPM. Нажмите «Играть».`);
 }
 /* рок ли сейчас: выбран вами или вы продолжаете рок-трек */
-const rockContext = () => currentStyles.includes('rock') || (!moodChosen && melody.some(n => n.rock));
+/* ======================================================
+   ФОНК: КАК ИИ СОЧИНЯЕТ
+   1. Разновидность (дрифт, агрессивный, бразильский, мемфис, мелодичный) — не та, что была.
+   2. Тональность, лад (минор / фригийский, при смешении — общий с другими настроениями), темп.
+   3. Каубелл-крючок на 1–2 такта, бас 808 со скольжением, бочка, хэты с дробями
+      сочиняются нота за нотой: ИИ делает десятки вариантов, оценивает и берёт лучший,
+      штрафуя похожие на прошлые треки.
+   4. Форма под эдит: фильтрованное вступление → нарастание или пауза → дроп → вариация →
+      брейк → второй дроп сильнее → резкий конец. Первый дроп — в первые 15 секунд.
+   5. Другие выбранные настроения дают темп, лад и свои инструменты (пэд, мелодия, арпеджио);
+      рок добавляет гитарный рифф. Кривая энергии меняет громкость и плотность.
+====================================================== */
+const PHONK_HIST = 'asoa_phonkhist';
+const PHONK_SUB = {
+    drift:      { name: 'дрифт-фонк',        bpm: [132, 166], mode: { phrygian: 3, minor: 3, dorian: 0.4 }, kick: 'drift', hats: 'trap16', busy: 5.6, bass: 0.5,  glide: 0.5,  w: 3 },
+    aggressive: { name: 'агрессивный фонк',  bpm: [140, 172], mode: { phrygian: 4, minor: 2 },              kick: 'hard',  hats: 'trap32', busy: 6.6, bass: 0.7,  glide: 0.35, w: 2 },
+    brazil:     { name: 'бразильский фонк',  bpm: [126, 134], mode: { minor: 3, dorian: 2, phrygian: 1 },   kick: 'funk',  hats: 'funk',   busy: 6.0, bass: 0.6,  glide: 0.3,  w: 2 },
+    memphis:    { name: 'мемфис-фонк',       bpm: [92, 120],  mode: { phrygian: 3, minor: 3 },              kick: 'slow',  hats: 'trip',   busy: 3.8, bass: 0.35, glide: 0.6,  w: 2 },
+    melodic:    { name: 'мелодичный фонк',   bpm: [126, 150], mode: { minor: 3, dorian: 2, phrygian: 1 },   kick: 'soft',  hats: 'trap8',  busy: 4.2, bass: 0.4,  glide: 0.55, w: 2 }
+};
+const PHONK_RU = { intro: 'Вступление', build: 'Нарастание', drop: 'Дроп', var: 'Вариация', break: 'Брейк', drop2: 'Второй дроп', end: 'Концовка' };
+const PHONK_STRUCT = { intro: 'intro', build: 'prechorus', drop: 'drop', drop2: 'drop', var: 'interlude', break: 'breakdown', end: 'outro' };
+const phMod = (a, n) => ((a % n) + n) % n;
+const phSet = x => new Set(x);
+const phLike = (a, b) => { const B = new Set(b); let c = 0; a.forEach(v => B.has(v) && c++); return c / Math.max(a.length, b.length, 1); };
+const phHist = () => { try { return JSON.parse(localStorage.getItem(PHONK_HIST) || '[]'); } catch (_) { return []; } };
+
+/* ---------- каубелл-крючок: ритм → высоты → оценка ---------- */
+const PH_STEP_W = [1, .2, .55, .8, .72, .2, .62, .68, .92, .2, .64, .72, .7, .2, .6, .5];
+function phHookBar(busy, first) {
+    const n = clampN(Math.round(busy + R(-1.6, 1.6)), 3, 11), steps = new Set(first || chance(0.55) ? [0] : []);
+    let guard = 0;
+    while (steps.size < n && guard++ < 80) {
+        let tot = 0; for (let s = 0; s < 16; s++) if (!steps.has(s)) tot += PH_STEP_W[s];
+        let r = Math.random() * tot, pick = 15; for (let s = 0; s < 16; s++) { if (steps.has(s)) continue; r -= PH_STEP_W[s]; if (r <= 0) { pick = s; break; } }
+        steps.add(pick);
+    }
+    const arr = [...steps].sort((a, b) => a - b);
+    for (let i = 2; i < arr.length; i++) if (arr[i] - arr[i - 2] === 2 && chance(0.7)) { arr.splice(i, 1); i--; }   // не больше двух подряд, кроме рваных повторов
+    return arr.map((s, i) => [s, Math.min(4, (i + 1 < arr.length ? arr[i + 1] : 16) - s)]);
+}
+function phHook(o) {
+    const { bars, ladder, chordAt, busy, past = [], start } = o;
+    const stableAt = (i, bar) => { const pc = phMod(ladder[i], 12), r = chordAt(bar); return pc === phMod(r, 12) || pc === phMod(r + 7, 12); };
+    let best = null, bs = -1e9;
+    for (let it = 0; it < 110; it++) {
+        const copy = bars > 1 && chance(0.62), bar1 = phHookBar(busy, true), rh = [];
+        for (let b = 0; b < bars; b++) { const bb = b === 0 || copy ? bar1 : phHookBar(busy, chance(0.6)); bb.forEach(([s, l]) => rh.push([b * 16 + s, l])); }
+        let pos = start !== undefined ? start : choice(ladder.map((v, i) => (v === 0 || v === 7 || v === 12) ? i : -1).filter(i => i >= 0));
+        const first = pos, notes = [], n1 = rh.filter(x => x[0] < 16).length;
+        rh.forEach(([p, len], i) => {
+            const bar = Math.floor(p / 16);
+            if (copy && bar > 0) {                                                // второй такт повторяет первый, меняется только хвост
+                const src = notes[i - n1];
+                if (src && i < rh.length - 2) { notes.push({ p, len, i: src.i, v: src.v }); pos = src.i; return; }
+            }
+            if (i) { const r = Math.random(), dir = chance(0.5 + (first - pos) * 0.08) ? 1 : -1; pos += r < 0.3 ? 0 : r < 0.64 ? dir : r < 0.82 ? dir * 2 : dir * choice([3, 4]); }
+            pos = atmoClamp(pos, 0, ladder.length - 1);
+            if (p % 8 === 0 && chance(0.55)) { const st = ladder.map((v, k) => k).filter(k => stableAt(k, bar)); if (st.length) pos = st.sort((a, b) => Math.abs(a - pos) - Math.abs(b - pos))[chance(0.7) ? 0 : Math.min(1, st.length - 1)]; }
+            const chrom = p % 4 && chance(0.07) && !o.noChrom ? choice([-1, 1]) : 0;
+            notes.push({ p, len, i: pos, v: ladder[pos] + chrom });
+        });
+        if (!notes.length) continue;
+        const last = notes[notes.length - 1], tail = phMod(ladder[last.i], 12);
+        if (chance(0.6) && !(tail === 0 || tail === 7)) { const st = ladder.map((v, k) => k).filter(k => { const pc = phMod(ladder[k], 12); return pc === 0 || pc === 7; }); if (st.length) { last.i = st.sort((a, b) => Math.abs(a - last.i) - Math.abs(b - last.i))[0]; last.v = ladder[last.i]; } }
+        const vals = notes.map(n => n.v), range = Math.max(...vals) - Math.min(...vals), kinds = new Set(vals).size;
+        let leaps = 0, run = 0, runBad = 0, sync = 0;
+        for (let k = 1; k < notes.length; k++) { const d = Math.abs(vals[k] - vals[k - 1]); if (d >= 3) leaps++; run = d ? 0 : run + 1; if (run > 2) runBad++; }
+        notes.forEach(n => { if (n.p % 4) sync++; });
+        const sig = phSig(notes);
+        let sc = -Math.abs(range - 7) * 0.35 + Math.min(kinds, 5) * 0.5 - (kinds < 3 ? 3 : 0) - Math.abs(leaps - 2) * 0.4 - runBad * 1.5;
+        sc += (notes[0].p === 0 ? 1 : 0) + (sync >= 2 && sync <= 5 * bars ? 0.6 : 0) - Math.abs(notes.length / bars - busy) * 0.25 + (copy ? 0.9 : 0);
+        sc += (stableAt(first, 0) ? 0.5 : 0) + ((phMod(vals[vals.length - 1], 12) === 0 || phMod(vals[vals.length - 1], 12) === 7) ? 0.7 : 0);
+        sc -= (past.length ? Math.max(...past.map(p => phLike(sig, p))) * 7 : 0);
+        sc += Math.random() * 1.5;
+        if (sc > bs) { bs = sc; best = notes; }
+    }
+    return best;
+}
+const phSig = notes => { const bar0 = notes.filter(n => n.p < 16); return bar0.map((n, i) => n.p + ':' + (i ? n.v - bar0[i - 1].v : 0)); };
+
+/* ---------- бас 808: ритм под бочку, ходы, скольжения, подъезды ---------- */
+function phBass(o) {
+    const { kicks, busy, glide, moves, past = [], long } = o;
+    let best = null, bs = -1e9;
+    for (let it = 0; it < 70; it++) {
+        const on = new Set(); if (chance(0.9)) on.add(0);
+        const n = clampN(Math.round(2 + busy * 5 + R(-1, 1.2)), 2, 8);
+        const kk = [...kicks].filter(s => s !== 0);
+        let guard = 0;
+        while (on.size < n && guard++ < 50) { const s = chance(0.6) && kk.length ? choice(kk) : RI(1, 15); if (!on.has(s - 1) && !on.has(s + 1) || chance(0.15)) on.add(s); }
+        const arr = [...on].sort((a, b) => a - b);
+        const evs = arr.map((s, i) => ({ s, len: Math.max(1, Math.min(i + 1 < arr.length ? arr[i + 1] - s : 16 - s, long ? 12 : 8)), m: 0, g: 0, si: 0 }));
+        evs.forEach((e, i) => { e.m = i === 0 ? 0 : choice(moves); });
+        evs.forEach((e, i) => {
+            const nx = evs[i + 1];
+            if (nx && e.s + e.len === nx.s && nx.m !== e.m && Math.abs(nx.m - e.m) <= 12 && chance(glide * 0.7)) e.g = nx.m - e.m;        // скольжение к следующей ноте
+            if (e.s > 0 && !e.g && chance(0.3)) e.si = choice([-5, -3, -2, 2, 3, 5]);                                                    // подъезд
+        });
+        const hit = evs.filter(e => kicks.has(e.s)).length, offK = evs.filter(e => kicks.has(e.s + 1) && !kicks.has(e.s)).length;
+        const sig = evs.filter(e => e.s < 16).map(e => e.s + ':' + e.m);
+        let sc = (hit / evs.length) * 2 - offK * 0.6 + (evs[0].s === 0 ? 1 : 0) + new Set(evs.map(e => e.m)).size * 0.3 + evs.filter(e => e.g).length * 0.4 - Math.abs(evs.length - (2 + busy * 5)) * 0.2;
+        sc -= (past.length ? Math.max(...past.map(p => phLike(sig, p))) * 7 : 0) - Math.random() * 1.4;
+        if (sc > bs) { bs = sc; best = evs; }
+    }
+    return best;
+}
+const phBassSig = evs => evs.filter(e => e.s < 16).map(e => e.s + ':' + e.m);
+
+/* ---------- ударные ---------- */
+const PH_KICK_POOL = { drift: [3, 6, 7, 10, 11, 14, 15], hard: [2, 3, 6, 7, 10, 11, 14, 15], funk: [3, 6, 10, 12, 15], slow: [7, 10, 11, 14], soft: [6, 7, 10, 11] };
+const PH_KICK_N = { drift: [3, 5], hard: [4, 7], funk: [3, 5], slow: [1, 3], soft: [2, 3] };
+function phKick(style, past) {
+    const pool = PH_KICK_POOL[style], [lo, hi] = PH_KICK_N[style];
+    let best = null, bs = -1e9;
+    for (let it = 0; it < 40; it++) {
+        const k = new Set([0]), n = RI(lo, hi);
+        let guard = 0; while (k.size < n + 1 && guard++ < 30) k.add(choice(pool));
+        const arr = [...k].sort((a, b) => a - b);
+        let adj = 0; for (let i = 1; i < arr.length; i++) if (arr[i] - arr[i - 1] === 1) adj++;
+        const str = arr.join(',');
+        let sc = -adj * 0.8 + (arr.some(s => s >= 8 && s < 12) ? 0.5 : 0) + Math.random() * 1.2 - (past.length ? Math.max(...past.map(p => phLike(arr.map(String), p.split(',')))) * 5 : 0);
+        if (sc > bs) { bs = sc; best = arr; }
+    }
+    return best;
+}
+function phHatPlan(style, e) {
+    const base = { trap16: [0, 2, 4, 6, 8, 10, 12, 14], trap32: [0, 2, 4, 6, 8, 10, 12, 14], funk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], trip: [0, 1.333, 2.667, 4, 5.333, 6.667, 8, 9.333, 10.667, 12, 13.333, 14.667], trap8: [0, 2, 4, 6, 8, 10, 12, 14] }[style];
+    const skipP = style === 'funk' ? 0.2 : 0.06;
+    return base.filter((s, i) => i === 0 || Math.random() > skipP).map(s => ({ s, v: s % 4 === 0 ? 0.62 : 0.4, open: false }));
+}
+function phHatBar(plan, style, e, endOfPhrase, big) {
+    const out = plan.map(h => ({ ...h }));
+    if (style !== 'trap8' && Math.random() < 0.34 * e) { const p = choice([6, 7, 10]); out.push({ s: p, v: 0.38, open: false }, { s: p + 0.5, v: 0.34, open: false }); }       // быстрая дробь
+    if (endOfPhrase && (style === 'trap32' || chance(0.55 * e))) [14, 14.5, 15, 15.5].forEach((s, i) => out.push({ s, v: 0.4 + i * 0.08, open: false }));
+    if (chance(0.5)) { const p = choice([10, 14]); const k = out.findIndex(h => h.s === p); if (k >= 0) out[k].open = true; }
+    if (big) [2, 6, 10, 14].forEach(s => { if (chance(0.5 * e)) out.push({ s: s + 0.5, v: 0.34, open: false }); });
+    return out;
+}
+
+/* ---------- форма ---------- */
+function phForm(cont, target, introB, buildB, ctlStruct) {
+    const S = (type, bars) => ({ type, bars });
+    const head = cont ? [S('build', 1), S('drop', 8)] : [S('intro', introB), S('build', buildB), S('drop', 8)];
+    let mid = [], tail = [S('break', 4), S('build', buildB), S('drop2', 8), S('end', 1)];
+    const sum = l => l.reduce((a, s) => a + s.bars, 0), tot = () => sum(head) + sum(mid) + sum(tail);
+    if (tot() > target * 1.12) tail = [S('build', 1), S('drop2', 8), S('end', 1)];
+    if (tot() > target * 1.12) tail = [S('drop2', 8), S('end', 1)];
+    if (tot() > target * 1.12) { tail = [S('drop2', 4), S('end', 1)]; head[head.length - 1] = S('drop', 4); }
+    if (tot() < target * 0.92 && tail.length > 3) mid.push(S('var', 8));
+    let g = 0;
+    while (tot() < target * 0.92 && g++ < 30) {
+        const d2 = tail.findIndex(s => s.type === 'drop2');
+        if (g === 1 && d2 >= 0) tail[d2].bars = 12;
+        else if (g === 2 && d2 >= 0) tail[d2].bars = 16;
+        else mid.push(S('break', 4), S('build', g % 2 ? 1 : 2), S('drop', 8), S('var', g % 3 ? 8 : 4));
+    }
+    const secs = head.concat(mid, tail);
+    const off = t => ctlStruct && PHONK_STRUCT[t] && ctlStruct[PHONK_STRUCT[t]] === false;
+    const conv = secs.map(x => (x.type === 'drop' || x.type === 'drop2') && off(x.type) ? { ...S('var', x.bars), keep: true } : x);
+    const res = conv.filter(x => x.keep || x.type === 'end' || !off(x.type)).map(x => S(x.type, x.bars));
+    return res.some(x => x.type !== 'end') ? res : [S('var', 8)].concat(res);
+}
+const phMetaStr = m => [m.sub, m.tonic, m.mode, m.bpm, m.mix.join('+'), m.rock ? 1 : 0, m.t0.toFixed(3), m.secs.map(s => s.type + ':' + s.bars).join(','), m.pa.join('.'), m.pb.join('.')].join('|');
+function phMetaParse(str) {
+    const p = String(str || '').split('|'); if (p.length < 10 || !PHONK_SUB[p[0]]) return null;
+    return { sub: p[0], tonic: +p[1], mode: p[2], bpm: +p[3], mix: p[4] ? p[4].split('+') : [], rock: p[5] === '1', t0: +p[6], secs: p[7].split(',').map(x => { const [type, bars] = x.split(':'); return { type, bars: +bars }; }), pa: p[8].split('.').map(Number), pb: p[9].split('.').map(Number) };
+}
+
+/* ---------- главное: сочинить фонк ----------
+   cfg: cont, prev (мета прошлого куска), others (смешиваемые настроения), rock, hist, fixed (мета: пересборка слоёв), t0 */
+function phonkBuild(cfg) {
+    const others = (cfg.others || []).filter(m => moodProfiles[m] && m !== 'phonk' && m !== 'rock'), rockGuest = !!cfg.rock, hist = cfg.hist || [], prev = cfg.prev || null, fx0 = cfg.fixed || null;
+    const mixKey = others.concat(rockGuest ? ['rock'] : []);
+    const recentSubs = hist.slice(-3).map(h => h.sub);
+    const manualT = ctl.tempoManual ? clampN(parseInt($('tempoSlider').value) || 120, 40, 220) : 0;
+
+    /* разновидность */
+    let subKey = fx0 ? fx0.sub : prev ? prev.sub : null;
+    if (!subKey) {
+        const w = {}; for (const k in PHONK_SUB) w[k] = PHONK_SUB[k].w;
+        recentSubs.forEach((s, i) => { if (w[s]) w[s] *= i === recentSubs.length - 1 ? 0.05 : 0.4; });
+        if (manualT) for (const k in PHONK_SUB) { const [a, b] = PHONK_SUB[k].bpm; w[k] *= Math.exp(-Math.pow((manualT - (a + b) / 2) / 25, 2)) + 0.03; }
+        else if (currentEnergy < 0.4) { w.memphis *= 4; w.melodic *= 3; w.aggressive *= 0.2; }
+        else if (currentEnergy > 0.85) { w.aggressive *= 2.5; w.drift *= 1.5; w.memphis *= 0.3; }
+        subKey = pickW(w);
+    }
+    const S = PHONK_SUB[subKey];
+
+    /* темп и лад: каждое выбранное настроение имеет равный голос */
+    const voices = [S].concat(others.map(m => moodProfiles[m])).concat(rockGuest ? [moodProfiles.rock] : []);
+    const lastTonic = hist.length ? hist[hist.length - 1].tonic : -1;
+    const tonic = fx0 ? fx0.tonic : ctl.tonic !== 'auto' ? phMod(+ctl.tonic, 12) : prev ? prev.tonic : choice([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(t => t !== lastTonic));
+    const modeW = {}; const addW = (m, w) => { modeW[m] = (modeW[m] || 0) + w; };
+    { const tot = Object.values(S.mode).reduce((a, b) => a + b, 0); for (const m in S.mode) addW(m, S.mode[m] / tot); }
+    others.forEach(m => { const mm = MOOD_MODE[m] || MOOD_MODE.happy, tot = Object.values(mm).reduce((a, b) => a + b, 0); for (const k in mm) addW(k === 'harmmin' ? 'minor' : k, mm[k] / tot); });
+    if (rockGuest) { const mm = MOOD_MODE.rock, tot = Object.values(mm).reduce((a, b) => a + b, 0); for (const k in mm) addW(k, mm[k] / tot); }
+    const mode = fx0 ? fx0.mode : ctl.mode !== 'auto' && MODE_SC[ctl.mode] ? ctl.mode : prev ? prev.mode : pickW(modeW);
+    const bpmOwn = R(S.bpm[0], S.bpm[1]), bpmAll = voices.length > 1 ? (bpmOwn + others.reduce((a, m) => a + moodProfiles[m].bpmBase, 0) + (rockGuest ? moodProfiles.rock.bpmBase : 0)) / voices.length : bpmOwn;
+    const bpm = fx0 ? fx0.bpm : manualT || (prev ? prev.bpm : clampN(Math.round(bpmAll), 84, 180));
+    const beat = 60 / bpm, six = beat / 4, barT = beat * 4, scale = MODE_SC[mode] || MODE_SC.minor, third = scale.includes(3) ? 3 : 4;
+
+    /* инструменты: ваш выбор важнее, иначе — фонк-набор */
+    const inst = (layer, want) => { const mine = singleInstFor(layer) || manualInstFor(layer); if (mine) return mine; return instAllowed(want, layer) ? want : pickAllowedFor('phonk', layer); };
+    const forcedDrum = singleInstFor('drums') || manualInstFor('drums');
+    const KIT = { kick: 'phonk_kick', clap: 'phonk_clap', snare: 'snare', rim: 'snare_rim', hat: 'hi_hat_closed', ohat: 'hi_hat_open', crash: 'crash_cymbal', tomH: 'tom_high', tomM: 'tom_mid', tomL: 'tom_low' };
+    for (const p in KIT) KIT[p] = forcedDrum || (instAllowed(KIT[p], 'drums') ? KIT[p] : allowedDrumFor(p));
+    const gBass = inst('bass', 'phonk_808'), gHook = inst('melody', 'phonk_cowbell'), gPad = inst('harmony', 'dark_ambient'), gChop = inst('decoration', 'phonk_vocal_chop');
+    const fxOk = id => ctl.perm.fx && !ctl.single && INSTRUMENT_LIBRARY[id] && instAllowed(id, 'decoration') ? id : null;
+
+    /* лады и обороты */
+    const PR = ROCK_PROG[mode === 'lydian' ? 'major' : mode] || ROCK_PROG.minor;
+    const swapPool = scale.includes(3) ? [3, 5, 7, 8, 10] : [5, 7, 9, 10, 2];
+    const vary = p => { const q = p.slice(); if (chance(0.4)) q[1 + RI(0, q.length - 2)] = choice(swapPool); return q; };
+    const progMain = (mode === 'phrygian' ? choice([[0, 0, 1, 0], [0, 1, 0, 10], [0, 0, 0, 1], [0, 8, 1, 0], [0, 0, 8, 7]]) : choice([[0, 0, 0, 0], [0, 0, 8, 7], [0, 8, 7, 0], [0, 0, 10, 8], [0, 0, 5, 7], [0, 3, 8, 7]].concat(PR.chorus.map(p => p.slice(0, 4)))));
+    const progA = fx0 ? fx0.pa : vary(progMain), progB = fx0 ? fx0.pb : vary(progMain);
+    const ladderOf = (from, to) => { const l = []; for (let o = -1; o <= 2; o++) scale.forEach(v => { const x = v + 12 * o; if (x >= from && x <= to) l.push(x); }); return l.sort((a, b) => a - b); };
+    const past = hist.slice(-30);
+    const pastHook = past.map(h => h.hook).filter(Boolean), pastBass = past.map(h => h.bass).filter(Boolean), pastKick = past.map(h => h.kick).filter(Boolean);
+    const progAt = (p, bar) => p[phMod(bar, p.length)];
+
+    /* крючок, бас, бочка этого трека */
+    const hookBars = chance(0.32) ? 1 : 2, register = (S === PHONK_SUB.memphis || chance(0.22)) ? -12 : 0;
+    const ladder = ladderOf(-2, 14), noChrom = mode === 'phrygian';
+    const hookA = phHook({ bars: hookBars, ladder, chordAt: bar => progAt(progA, bar), busy: S.busy * (hookBars === 1 ? 0.8 : 1), past: pastHook, noChrom });
+    const hookB = phHook({ bars: hookBars, ladder, chordAt: bar => progAt(progB, bar), busy: S.busy, past: [phSig(hookA)].concat(pastHook), start: hookA[hookA.length - 1].i, noChrom });
+    const kickPat = phKick(S.kick, pastKick), kickSet = phSet(kickPat);
+    const kickAlt = (() => { const k = kickPat.slice(); const free = PH_KICK_POOL[S.kick].filter(s => !kickSet.has(s)); if (free.length) k.push(choice(free)); if (k.length > 3 && chance(0.5)) k.splice(1 + RI(0, k.length - 2), 1); return [...new Set(k)].sort((a, b) => a - b); })();
+    const clapSteps = S === PHONK_SUB.memphis && chance(0.6) ? [8] : [4, 12];
+    const bmoves = [0, 0, 0, 12, 7, 5, 10, 3, 8].concat(scale.includes(1) ? [1, 1] : []).concat([-2, -5]);
+    const bassA = phBass({ kicks: kickSet, busy: S.bass, glide: S.glide, moves: bmoves, past: pastBass });
+    const bassB = phBass({ kicks: phSet(kickAlt), busy: S.bass + 0.2, glide: Math.min(1, S.glide + 0.25), moves: bmoves, past: [phBassSig(bassA)].concat(pastBass), long: true });
+    const hatPlan = phHatPlan(S.hats, 1);
+    const chopA = phHook({ bars: 2, ladder: ladderOf(-9, 5), chordAt: bar => progAt(progA, bar), busy: 2.4, past: [], noChrom: true });
+    const rockStyle = choice(['chug', 'stabs', 'gallop']);
+    const rockRf = rockGuest ? rockRiff(rockStyle, ROCK_SCALE[mode === 'lydian' ? 'major' : mode] || ROCK_SCALE.minor, () => Math.random()) : null;
+
+    /* форма: первый дроп в первые ~15 секунд */
+    const range = targetSecRange(), target = Math.round(R(range[0], range[1]) / barT);
+    let introB = chance(0.5) ? 8 : 4, buildB = chance(0.45) ? 2 : 1;
+    while (introB > 4 && (introB + buildB) * barT > 14.4) introB = 4;
+    if ((introB + buildB) * barT > 14.4) buildB = 1;
+    const secs = fx0 ? fx0.secs : phForm(!!cfg.cont, target, introB, buildB, ctl.struct);
+
+    /* энергия: кривая энергии, ползунок и характер части */
+    const out = [], t00 = cfg.t0 || 0, NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const totBars = secs.reduce((a, s) => a + s.bars, 0), trackEnd = t00 + totBars * barT, glob = clampN(0.78 + currentEnergy * 0.45, 0.8, 1.2);
+    const E = t => clampN(energyFactorAt({ __trackDuration: trackEnd }, t) / 0.7, 0.55, 1.35) * glob;
+    const mixMul = others.length ? clampN(1 - others.reduce((a, m) => a + (ATMO_CALM[m] || 0.3), 0) / others.length * 0.2, 0.84, 1) : 1;     // спокойные примеси чуть смягчают ударные
+    let label = '', sectionType = '';
+    const add = (midi, t, dur, instrument, layer, vf, echo, lp) => {
+        if (!instrument || !Number.isFinite(t)) return;
+        const vol = layerVolumes[layer] !== undefined ? layerVolumes[layer] : 1, e = clampN(0.72 + 0.28 * E(t), 0.62, 1.12);
+        const nt = { note: NAMES[phMod(midi, 12)] + '3', octave: Math.floor(midi / 12) - 4, instrument, layer, startTimeOffsetSeconds: t, durationSeconds: dur, duration: dur / beat, bpm,
+            volumeFactor: clampN((vf + R(-0.03, 0.03)) * vol * e, 0.12, 1.4), echo: echo || 'none', sectionLabel: label, section: sectionType };
+        if (lp) nt.lp = Math.round(lp);
+        out.push(nt); return nt;
+    };
+    const hit = (id, t, vf, lp) => { if (id && ctl.perm.drums) { const e = id === KIT.crash ? beat * 2.5 : six; add(55, t, e, id, 'drums', vf * mixMul, 'none', lp); } };
+    const bassMidi = pc => 30 + phMod(pc - 6, 12), hookBase = (register ? 54 : 66) + phMod(tonic - 6, 12), chopBase = 55 + phMod(tonic - 7, 12), padBase = 46 + phMod(tonic - 4, 12), guitarLow = pc => 40 + phMod(pc - 4, 12);
+
+    /* примеси: по очереди, чтобы за трек прозвучали все выбранные настроения */
+    const colorsOn = ctl.perm.deco && !singleInstFor('decoration') && others.length > 0, ownDeco = manualInstFor('decoration');
+    const pickMix = list => list.find(id => instAllowed(id, 'decoration')) || null, mixInst = (m, role) => ownDeco || pickMix(ROCK_MIX[m][role] || []);
+    const mixUsed = new Set(), mixTune = {}; let melTurn = RI(0, 7), padTurn = melTurn + 1, arpTurn = melTurn + 2;
+    const seventh = others.some(m => m === 'jazz' || m === 'romantic');
+    const ladderMix = ladderOf(-3, 12);
+    const mixBar = (type, b, t0, ch, big) => {
+        if (!colorsOn || type === 'end') return;
+        if (b % 2 === 0) { melTurn++; arpTurn++; } if (b % 4 === 0) padTurn++;
+        const pm = others[padTurn % others.length], mm = others[melTurn % others.length], am = others[arpTurn % others.length];
+        const padId = mixInst(pm, 'pad'), melId = mixInst(mm, 'mel');
+        if (padId && (type !== 'intro' || b >= 1) && (b % 2 === 0)) {
+            const chord = [0, 7, 12 + third].concat(seventh ? [10] : []), lpv = type === 'intro' ? 900 + b * 500 : 0;
+            chord.forEach(n => add(padBase + 12 + ch + n, t0, barT * 1.95, padId, 'decoration', 0.34, 'none', lpv));
+            mixUsed.add(pm);
+        }
+        const sings = type === 'break' || type === 'var' || (type === 'intro' && b >= 2) || (type === 'drop2' && b % 2 === 1) || (type === 'drop' && b % 4 === 3);
+        if (melId && sings) {
+            const key = mm + ':' + (type === 'break' ? 'b' : 'v') + (b % 4) + ':' + phMod(ch, 12);
+            if (!mixTune[key]) mixTune[key] = phHook({ bars: 1, ladder: ladderMix, chordAt: () => ch, busy: clampN(1.2 + MOOD_VEC[mm].den * 2.6, 1.2, 3.6), past: [], noChrom: true });
+            mixTune[key].forEach(n => add(hookBase + 12 * (register ? 1 : 0) + n.v - 5, t0 + n.p * six, n.len * six * 0.95, melId, 'decoration', type === 'break' ? 0.6 : 0.5, 'short'));
+            mixUsed.add(mm);
+        }
+        if (ROCK_MIX[am].arp && type !== 'intro' && type !== 'break' && big) {
+            const aid = mixInst(am, 'pad');
+            if (aid) { [0, 1, 2, 1, 0, 1, 2, 1].forEach((n, i) => add(padBase + 24 + ch + [0, 7, 12 + third][n], t0 + i * 2 * six, six * 1.9, aid, 'decoration', 0.3)); mixUsed.add(am); }
+        }
+        if (others.some(m => m === 'epic' || m === 'drive_epic') && b === 0 && (type === 'drop' || type === 'drop2') && instAllowed('timpani', 'decoration')) { add(bassMidi((tonic + ch) % 12) + 12, t0, beat * 2, 'timpani', 'decoration', 0.8); mixUsed.add(others.find(m => m === 'epic' || m === 'drive_epic')); }
+    };
+
+    /* ---- рендер частей ---- */
+    const hookNotes = (hk, t0, bar, vfMul, up, lp) => {
+        if (!ctl.perm.melody) return;
+        const want = hookBars === 2 ? bar % 2 : 0;
+        hk.forEach(n => { if (Math.floor(n.p / 16) !== want) return;
+            add(hookBase + n.v + up, t0 + (n.p % 16) * six, Math.max(six * 0.9, n.len * six * 0.9), gHook, 'melody', 0.92 * vfMul, 'short', lp); });
+    };
+    const bassNotes = (evs, t0, ch, big, lastBarOfPhrase, lp) => {
+        if (!ctl.perm.bass) return;
+        const base = bassMidi((tonic + ch) % 12);
+        evs.forEach((e, i) => {
+            const nt = add(base + e.m, t0 + e.s * six, e.len * six * 0.96, gBass, 'bass', e.s === 0 ? 1 : 0.9, 'none', lp);
+            if (nt) { if (e.g) nt.glide = e.g; if (e.si) nt.slideIn = e.si; if (lastBarOfPhrase && big && i === evs.length - 1 && !e.g) nt.glide = choice([-12, -7, 7, 12]); }
+        });
+    };
+    const drumBar = (t0, e, kicks, hats, fillFrom, claps, lp) => {
+        if (!ctl.perm.drums) return;
+        kicks.forEach(s => { if (s < fillFrom) hit(KIT.kick, t0 + s * six, (s === 0 ? 1.18 : 0.98) * Math.min(1.05, 0.9 + e * 0.15), lp); });
+        claps.forEach(s => { if (s < fillFrom) { hit(KIT.clap, t0 + s * six, 1.05, lp); if (S === PHONK_SUB.aggressive && chance(0.3)) hit(KIT.snare, t0 + s * six, 0.55, lp); } });
+        hats.forEach(h => { if (h.s < fillFrom) hit(h.open ? KIT.ohat : KIT.hat, t0 + h.s * six, h.v * (0.8 + e * 0.25), lp); });
+    };
+    const rollTo = (t0, from, steps, vfA, vfB, id) => { for (let k = 0; k < steps; k++) { const s = from + k * (16 - from) / steps; hit(id, t0 + s * six, vfA + (vfB - vfA) * k / steps); } };
+
+    let tCur = t00, gb = 0; const secStarts = [];
+    const dropAt = secs.findIndex(s => s.type === 'drop' || s.type === 'drop2');
+    const chopHist = [];
+    secs.forEach((sec, si) => {
+        const type = sec.type, nxt = secs[si + 1], isLast = !nxt; secStarts.push(tCur);
+        label = PHONK_RU[type]; sectionType = type;
+        const baseE = { intro: 0.6, build: 0.8, drop: 1, var: 0.92, break: 0.55, drop2: 1.12, end: 1.1 }[type];
+        const introKind = type === 'intro' ? (si === 0 ? choice(['hookFirst', 'padFirst', 'hookFirst']) : 'hookFirst') : null;
+        const buildKind = type === 'build' ? choice(['riser', 'riser', 'riser', 'pause', 'tape']) : null;
+        for (let b = 0; b < sec.bars; b++) {
+            const t0 = tCur + b * barT, ch = progAt(chordsOf(type), gb), e = baseE * E(t0), at = s => t0 + s * six, lastBar = b === sec.bars - 1, phraseEnd = b % 4 === 3;
+            const lpIntro = type === 'intro' ? 520 * Math.pow(2, 2.5 * (b + 1) / sec.bars) : type === 'build' ? 3500 + 5000 * (b + 1) / sec.bars : 0;
+            if (type === 'end') {                                                     // резкий конец: общий удар и тишина
+                if (ctl.perm.drums) { hit(KIT.kick, t0, 1.25); hit(KIT.crash, t0, 1); }
+                if (ctl.perm.bass) { const nt = add(bassMidi(tonic), t0, beat * (ctl.ending === 'ritard' ? 3 : 1.2), gBass, 'bass', 1); if (nt && ctl.ending === 'ritard') nt.glide = -12; }
+                if (ctl.perm.melody) add(hookBase + 0, t0, beat * 0.9, gHook, 'melody', 0.95, 'short');
+                if (fxOk('impact_hit')) add(48, t0, beat * 2, 'impact_hit', 'decoration', 0.85, 'space');
+                if (ctl.ending === 'ritard' && PHONK.phonk_tape_stop && fxOk('phonk_tape_stop')) add(60, t0, beat * 3, 'phonk_tape_stop', 'decoration', 0.7, 'space');
+                continue;
+            }
+            /* пэд и примеси */
+            if (ctl.perm.harmony && (type !== 'intro' || introKind === 'padFirst' || b >= 1) && !(type === 'build' && buildKind === 'pause' && lastBar)) {
+                const chord = [0, 7, 12 + third].concat(seventh ? [10] : []), lvl = type === 'break' ? 0.46 : type === 'intro' ? 0.4 : 0.3;
+                if (type === 'break' || type === 'intro' || b % 2 === 0) chord.forEach(n => add(padBase + ch + n, t0, barT * (type === 'break' || type === 'intro' ? 0.98 : 1.95), gPad, 'harmony', lvl, 'cathedral', lpIntro));
+            }
+            mixBar(type, b, t0, ch, type === 'drop2' || type === 'drop');
+            /* ---- вступление ---- */
+            if (type === 'intro') {
+                if (introKind === 'hookFirst' || b >= 2) hookNotes(hookA, t0, b, 0.72, 0, lpIntro);
+                if (b >= sec.bars / 2 && ctl.perm.drums) { hatPlan.filter(h => h.s % 4 === 2 || S.hats === 'funk').forEach(h => hit(KIT.hat, at(h.s), h.v * 0.7, lpIntro)); if (lastBar) hit(KIT.kick, at(0), 0.9, lpIntro); }
+            }
+            /* ---- нарастание ---- */
+            else if (type === 'build') {
+                const stut = hookBase + hookA[0].v;
+                if (ctl.perm.melody) { const nStep = lastBar ? (buildKind === 'pause' ? 8 : 16) : 8; for (let k = 0; k < nStep; k++) add(stut, at(k * (lastBar ? 1 : 2)), six * 0.9, gHook, 'melody', 0.6 + 0.3 * (k / nStep), 'short', lpIntro); }
+                if (ctl.perm.drums) {
+                    if (lastBar) { rollTo(t0, 0, buildKind === 'pause' ? 8 : 16, 0.5, 1.1, KIT.clap); }
+                    else { [0, 4, 8, 12].forEach(s => hit(KIT.clap, at(s), 0.6 + s * 0.02, lpIntro)); [0, 8].forEach(s => hit(KIT.kick, at(s), 0.9, lpIntro)); }
+                    if (lastBar && ctl.perm.fills && buildKind !== 'pause') [0, 8, 12].forEach(s => hit(KIT.kick, at(s), 0.9));
+                }
+                if (b === 0 && fxOk('riser')) add(60, t0, barT * sec.bars, 'riser', 'decoration', 0.7, 'space');
+                if (lastBar && buildKind === 'tape' && fxOk('phonk_tape_stop')) add(60, at(8), beat * 2, 'phonk_tape_stop', 'decoration', 0.75, 'space');
+                if (lastBar && buildKind === 'pause' && fxOk('reverse_swell')) add(60, at(0), beat * 3, 'reverse_swell', 'decoration', 0.6, 'space');
+            }
+            /* ---- дропы, вариация, брейк ---- */
+            else {
+                const big = type === 'drop2', isVar = type === 'var', isBreak = type === 'break';
+                const kicks = isVar ? (b % 2 ? kickAlt : kickPat) : big && phraseEnd ? kickAlt : (phraseEnd && chance(0.4) ? kickAlt : kickPat);
+                const fillNow = ctl.perm.fills && lastBar && nxt ? 12 : 16;
+                const hats = phHatBar(hatPlan, S.hats, e, phraseEnd, big);
+                if (!isBreak) {
+                    drumBar(t0, e, kicks, isVar && b % 2 ? hats.filter(h => h.s % 2 === 0) : hats, fillNow, clapSteps, 0);
+                    if (fillNow < 16 && ctl.perm.drums) { rollTo(t0, 12, nxt.type === 'break' ? 4 : 8, 0.55, 1.1, chance(0.5) ? KIT.snare : KIT.clap); [12, 14].forEach(s => hit(KIT.kick, at(s), 0.9)); }
+                    if (b === 0 && type !== 'var') { hit(KIT.crash, t0, 0.85); if (fxOk('impact_hit')) add(48, t0, beat * 2, 'impact_hit', 'decoration', 0.8, 'space'); }
+                    if (big && b % 4 === 0 && b > 0) hit(KIT.crash, t0, 0.6);
+                    bassNotes(isVar || big ? bassB : bassA, t0, ch, big || isVar, phraseEnd, 0);
+                }
+                /* крючок: каубелл слышен всегда */
+                if (isBreak) { if (b % 2 === 0) hookNotes(hookA, t0, b, 0.6, 0, 2400 + b * 900); }
+                else hookNotes(isVar && b >= 2 ? hookB : hookA, t0, b, 1, 0, 0);
+                if (big && ctl.perm.melody) hookNotes(hookA, t0, b, 0.45, 12, 0);                      // второй дроп: тот же крючок октавой выше
+                /* вокальные нарезки: ответ крючку */
+                if (ctl.perm.deco && gChop && (isBreak || isVar || big || (type === 'drop' && phraseEnd && chance(0.6 * e)))) {
+                    const bar = b % 2;
+                    if (!(type === 'drop' && b < 3)) chopA.forEach(n => { if (Math.floor(n.p / 16) === bar && (isBreak || n.p % 16 >= 6)) add(chopBase + n.v, t0 + (n.p % 16) * six, Math.max(six * 1.2, n.len * six * 0.95), gChop, 'decoration', big ? 0.9 : 0.8, 'short'); });
+                }
+                if (isBreak && lastBar && fxOk('reverse_swell')) add(60, at(0), barT, 'reverse_swell', 'decoration', 0.6, 'space');
+                /* рок-гость: гитарный рифф на басовом ритме */
+                if (rockGuest && !isBreak && (big || isVar || type === 'drop' && b >= 4)) {
+                    const gOpen = inst('harmony', 'rock_rhythm_guitar'), gMute = inst('harmony', 'rock_mute_guitar');
+                    if (ctl.perm.harmony && rockRf) rockRf.forEach(([p, len, semi, mute, acc]) => add(guitarLow((tonic + ch) % 12) + semi, at(p), Math.max(six * 0.8, len * six * (mute ? 0.7 : 0.9)), mute ? gMute : gOpen, 'harmony', (mute ? 0.55 : 0.64) + (acc ? 0.08 : 0)));
+                    if (big && ctl.perm.melody && b % 2 === 1) { const gLead = inst('melody', 'rock_lead_guitar'); hookA.forEach(n => { if (Math.floor(n.p / 16) === (hookBars === 2 ? 1 : 0)) add(hookBase + n.v - 12, at(n.p % 16), n.len * six * 0.95, gLead, 'melody', 0.62, 'short'); }); }
+                }
+            }
+            gb++;
+        }
+        tCur += sec.bars * barT;
+    });
+    function chordsOf(type) { return type === 'var' || type === 'break' ? progB : progA; }
+
+    /* торможение плёнки перед первым дропом: последние доли нарастания тянутся */
+    if (secs.some(s => s.type === 'build') && dropAt > 0 && !fx0) {
+        const bi = secs.map((s, i) => [s, i]).filter(([s, i]) => s.type === 'build' && i < dropAt).pop();
+        if (bi && chance(0.35)) { const endT = secStarts[bi[1]] + bi[0].bars * barT, T0 = endT - 2 * beat; out.forEach(n => { if (n.startTimeOffsetSeconds >= T0 && n.startTimeOffsetSeconds < endT && n.layer !== 'decoration') { const x = (n.startTimeOffsetSeconds - T0) / (2 * beat); n.startTimeOffsetSeconds = T0 + (n.startTimeOffsetSeconds - T0) * (1 + 0.5 * x); n.durationSeconds *= 1 + 0.5 * x; } }); }
+    }
+    masterPass(out);
+    const meta = { sub: subKey, tonic, mode, bpm, mix: mixKey.filter(m => m !== 'rock'), rock: rockGuest, t0: t00, secs, pa: progA, pb: progB };
+    const hookSigNow = phSig(hookA), bassSigNow = phBassSig(bassA), kickStr = kickPat.join(',');
+    const keyLabel = n => NAMES[phMod(tonic + n, 12)];
+    return { notes: out, meta, dur: tCur - t00, secStarts,
+        info: { hookSig: hookSigNow, bassSig: bassSigNow, kick: kickStr, hookNotes: hookA.filter(n => n.p < 16).map(n => [n.p, n.v]), bassNotes: bassA.filter(e => e.s < 16).map(e => [e.s, e.m]), mixUsed: [...mixUsed], hookBars, glides: bassA.filter(e => e.g).length + bassB.filter(e => e.g).length, prog: progA },
+        thoughts: [...(mixKey.length ? [`Смешал: ${['phonk'].concat(mixKey).map(k => moodProfiles[k].label).join(' + ')}.`] : []),
+            `Фонк: ${S.name}, ${NAMES[tonic]}, ${MODE_RU[mode]}, ${bpm} BPM.`,
+            `Форма: ${secs.map(s => PHONK_RU[s.type]).join(' → ')}.`,
+            `Крючок каубеллом: ${hookBars} ${hookBars === 1 ? 'такт' : 'такта'}, выбран из ${110} вариантов, не похож на прошлые треки. Оборот: ${progA.slice(0, 4).map(keyLabel).join(' → ')}.`,
+            `808 скользит между нотами (${bassA.filter(e => e.g).length + bassB.filter(e => e.g).length} скольжений), бочка: ${kickStr}.`] };
+}
+
+/* ======================================================
+   ДАЛЬ: тихая атмосферная музыка — мягкое пианино, воздух, паузы.
+   ИИ сочиняет заново каждую фразу: пробует десятки вариантов (3–9 нот на два такта,
+   потом пауза 2–6 долей), выбирает самый певучий и непохожий на прошлые песни.
+   Ударных нет. Паузы — часть музыки. Остальные выбранные настроения подмешиваются.
+====================================================== */
+const FAR_HIST = 'asoa_farhist';
+const FAR_RU = { intro: 'Вступление', theme: 'Тема', dev: 'Развитие', bridge: 'Тишина', bloom: 'Раскрытие', outro: 'Затухание' };
+const FAR_SCALE = { major: [0,2,4,5,7,9,11], lydian: [0,2,4,6,7,9,11], dorian: [0,2,3,5,7,9,10], mixolydian: [0,2,4,5,7,9,10], minor: [0,2,3,5,7,8,10] };
+const FAR_PROG = [[0,3,4,0],[0,5,3,4],[0,4,5,3],[0,2,3,0],[0,3,0,4],[0,5,2,4],[0,3,5,4],[5,3,0,4]];   // ступени, по аккорду на два такта
+/* одна фраза: pos — индекс в «лестнице» нот лада; слот — шестнадцатая внутри двух тактов */
+function farPhrase(o) {
+    const { ladder, past = [], endDegs, start } = o, mid = 7;                    // ladder: три октавы лада, середина — с индекса 7
+    let best = null, bs = -1e9;
+    const pauseBeats = o.bloom ? choice([2, 2, 3, 3, 4]) : choice([2, 3, 3, 4, 4, 5, 6]), units = (32 - pauseBeats * 4) / 2, count = Math.min(o.bloom ? choice([5, 6, 6, 7, 7, 8, 9]) : choice([3, 4, 5, 5, 6, 6, 7, 7, 8, 9]), units);   // фраза занимает 8..24 шестнадцатых
+    for (let it = 0; it < 60; it++) {
+        const starts = new Set(chance(0.75) ? [0] : []);
+        while (starts.size < count) starts.add(Math.floor(Math.random() * units));
+        const st = [...starts].sort((a, b) => a - b);
+        let pos = start !== undefined ? start : mid + choice([0, 2, 4, -1, 1]);
+        const ph = st.map((u, i) => {
+            if (i) { const r = Math.random(), dir = chance(0.5) ? 1 : -1; pos += r < 0.22 ? 0 : r < 0.86 ? dir : dir * choice([2, 3]); }
+            pos = atmoClamp(pos, o.bloom ? mid : mid - 4, o.bloom ? mid + 11 : mid + 7);
+            const len = ((i < st.length - 1 ? st[i + 1] : units) - u) * 2;
+            return [u * 2, i < st.length - 1 && chance(0.25) ? Math.max(2, len - 2) : len, pos];
+        });
+        const lastN = ph[ph.length - 1];                                           // заканчиваем на звуке аккорда
+        const okIdx = []; for (let i = o.bloom ? mid : mid - 4; i <= (o.bloom ? mid + 11 : mid + 7); i++) if (endDegs.includes(((i % 7) + 7) % 7)) okIdx.push(i);
+        lastN[2] = okIdx.sort((a, b) => Math.abs(a - lastN[2]) - Math.abs(b - lastN[2]))[0];
+        const ps = ph.map(n => n[2]), kinds = new Set(ps).size, rng = Math.max(...ps) - Math.min(...ps);
+        let leaps = 0, steps = 0; for (let k = 1; k < ps.length; k++) { const d = Math.abs(ps[k] - ps[k - 1]); if (d >= 3) leaps++; if (d === 1) steps++; }
+        const sig = ph.map((n, i) => n[0] + ':' + (i ? n[2] - ph[i - 1][2] : 0));
+        let like = 0; for (const s of past) { const B = new Set(s); let c = 0; sig.forEach(v => B.has(v) && c++); like = Math.max(like, c / Math.max(sig.length, s.length)); }
+        const sc = -Math.abs(rng - 4) * 0.3 + Math.min(kinds, 4) * 0.5 - leaps * 0.8 + steps * 0.35 - like * 6 + Math.random() * 1.2;
+        if (sc > bs) { bs = sc; best = ph; best.sig = sig; }
+    }
+    return best;
+}
+async function composeFar(cont) {
+    pushHistory();
+    const hist = ctlSeeded() ? [] : (() => { try { return JSON.parse(localStorage.getItem(FAR_HIST) || '[]'); } catch (_) { return []; } })();
+    const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    const prevN = cont ? melody.filter(n => n.far).pop() : null;
+    let prev = prevN ? String(prevN.far).split('|') : null;
+    if (cont && !prev && melody.length) { try { const k = detectKey(melody.filter(n => n.layer !== 'drums').slice(0, 600)); prev = [k.tonic, k.minor ? 'minor' : 'major', (melody[0] && melody[0].bpm) || 70, '']; } catch (_) { prev = null; } }
+    const guestOf = s => (s ? s.split('+').filter(k => ROCK_MIX[k] && k !== 'far' && k !== 'rock' && k !== 'phonk' && moodProfiles[k]) : []);
+    const guests = prev && !moodChosen ? guestOf(prev[3]) : currentStyles.filter(k => k !== 'far' && ROCK_MIX[k] && k !== 'rock' && k !== 'phonk');
+    const mixKey = guests.slice().sort().join('+');
+    /* лад: светлый и открытый; примеси добавляют свой */
+    const w = { major: 3, lydian: 3, dorian: 2, mixolydian: 2, minor: 0.7 };
+    guests.forEach(m => { const mm = MOOD_MODE[m] || {}, tot = Object.values(mm).reduce((a, b) => a + b, 0) || 1; for (const k in mm) { const kk = k === 'phrygian' || k === 'harmmin' ? 'minor' : k; if (FAR_SCALE[kk]) w[kk] += mm[k] / tot * 4 / guests.length; } });
+    const mode = ctl.mode !== 'auto' && FAR_SCALE[ctl.mode] ? ctl.mode : prev && FAR_SCALE[prev[1]] ? prev[1] : pickW(w);
+    const lastT = hist.length ? hist[hist.length - 1].tonic : -1;
+    const tonic = ctl.tonic !== 'auto' ? (+ctl.tonic) % 12 : prev ? (+prev[0]) % 12 : choice([0, 2, 3, 5, 7, 8, 9, 10].filter(t => t !== lastT));
+    const gb = guests.length ? guests.reduce((a, m) => a + (moodProfiles[m].bpmBase || 70), 0) / guests.length : 70;
+    const bpm = ctl.tempoManual ? clampN(parseInt($('tempoSlider').value) || 70, 40, 140) : prev ? clampN(Math.round(+prev[2]) || 70, 40, 140) : Math.round(guests.length ? clampN(R(56, 84) * 0.65 + gb * 0.35, 50, 120) : R(56, 84));
+    const beat = 60 / bpm, six = beat / 4, barT = beat * 4, scale = FAR_SCALE[mode];
+    const sd = d => scale[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);             // ступень → полутоны
+    const inst = (layer, want) => { const mine = singleInstFor(layer) || manualInstFor(layer); if (mine) return mine; return instAllowed(want, layer) ? want : pickAllowedFor('far', layer); };
+    const gPiano = inst('melody', 'far_felt_piano'), gLow = inst('bass', 'far_felt_piano'), gPad = inst('harmony', 'far_sine_pad'), gPluck = inst('decoration', 'far_pluck'), gHush = inst('decoration', 'far_hush');
+    const decoLocked = !!(singleInstFor('decoration') || manualInstFor('decoration'));
+    const gMel = m => decoLocked ? null : (ROCK_MIX[m].mel.find(id => instAllowed(id, 'decoration')) || null);
+    const gPd = m => decoLocked ? null : (ROCK_MIX[m].pad.find(id => instAllowed(id, 'decoration')) || null);
+    /* форма: набирается ступенями, пока помещается в нужную длину */
+    const range = targetSecRange(), target = Math.round(R(range[0], range[1]) / barT), limit = Math.max(target * 1.08, 6);
+    const total = a => a.reduce((s, x) => s + x[1], 0);
+    let secs = cont ? [['dev', 4], ['bloom', 4], ['outro', 2]] : [['theme', 4], ['bloom', 4], ['outro', 2]];
+    const before = (a, type, ent) => { const k = a.findIndex(x => x[0] === type); const b = a.slice(); b.splice(k < 0 ? a.length - 1 : k, 0, ent); return b; };
+    const grow = (a, type, n) => a.map(x => x[0] === type ? [type, n] : x);
+    const steps = cont ? [
+        s => before(s, 'bloom', ['bridge', 4]), s => grow(s, 'dev', 8), s => grow(s, 'bloom', 8), s => grow(s, 'outro', 4), s => grow(s, 'bloom', 16)
+    ] : [
+        s => [['intro', 4]].concat(s), s => before(s, 'bloom', ['dev', 4]), s => before(s, 'bloom', ['bridge', 4]), s => grow(s, 'theme', 8), s => grow(s, 'bloom', 8),
+        s => grow(s, 'outro', 4), s => grow(s, 'dev', 8), s => grow(s, 'bloom', 16), s => grow(s, 'bloom', 24)
+    ];
+    steps.forEach(st => { const n = st(secs); if (total(n) <= limit) secs = n; });
+    for (let g = 0; g < 6 && total(secs) < target * 0.9 && total(secs) + 4 <= limit + 4; g++) { const k = secs.findIndex(x => x[0] === 'bloom'); if (secs[k][1] < 56) secs[k][1] += 4; }
+    const cut = chance(0.35);                                                    // конец: затухание или обрыв
+    const prog = choice(FAR_PROG), tonesOf = d => [sd(d), sd(d + 2), sd(d + 4)];
+    /* мелодия: вопрос — ответ — возвращение; развитие меняет ту же мысль */
+    const ladder = []; for (let o = -1; o <= 1; o++) scale.forEach(v => ladder.push(v + 12 * o));
+    const past = hist.flatMap(h => h.sig || []), degs = d => [0, 2, 4].map(k => ((d + k) % 7 + 7) % 7);
+    const phQ = farPhrase({ ladder, past, endDegs: degs(prog[0]) });
+    const phA = farPhrase({ ladder, past, endDegs: degs(prog[1]), start: phQ[phQ.length - 1][2] + choice([-1, 1]) });
+    const prog2 = choice(FAR_PROG.filter(p => p.join() !== prog.join()));
+    const phB = [0, 1, 2].map(k => farPhrase({ ladder, past, endDegs: degs(prog2[k]), start: 7 + choice([3, 4, 5]) + (k === 1 ? 1 : 0), bloom: true }));
+    const phE = farPhrase({ ladder, past, endDegs: [0], start: phQ[0][2] });
+    const vary = ph => ph.map(([p, len, pos], i) => [p, len, atmoClamp(pos + (i === ph.length - 1 ? 0 : choice([-2, -1, 1, 2])), 3, 14)]);
+    const phV1 = vary(phQ), phV2 = vary(phA);
+    const leadBase = 60 + tonic, lowBase = 36 + tonic, energy = currentEnergy, out = [];
+    let tCur = cont ? melody.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), 0) : 0;
+    const t00 = tCur;
+    let label = '', sectionType = '';
+    const add = (midi, t, dur, instrument, layer, vf, echo) => {
+        if (!instrument || !(dur > 0)) return;
+        const pc = ((midi % 12) + 12) % 12, vol = layerVolumes[layer] !== undefined ? layerVolumes[layer] : 1;
+        out.push({ note: NAMES[pc] + '3', octave: Math.floor(midi / 12) - 4, instrument, layer, startTimeOffsetSeconds: Math.max(0, t + R(-0.015, 0.015)), durationSeconds: dur, duration: dur / beat, bpm,
+                   volumeFactor: clampN(Math.max(vf, 0.3) * vol * R(0.95, 1.05), 0.12, 0.85), echo: echo || 'space', sectionLabel: label, section: sectionType });
+    };
+    const play = (ph, t0, shift, gain, ins, echo, cap) => ph.forEach(([p, len, pos], i) => (!cap || p * six + len * six < cap) && add(leadBase + shift + ladder[pos], t0 + p * six, len * six * 1.08, ins, 'melody', clampN((0.4 + energy * 0.2 + (i === 0 ? 0.05 : 0)) * gain, 0.3, 0.7), echo || 'space'));
+    secs.forEach(([type, bars], si) => {
+        label = FAR_RU[type]; sectionType = type;
+        const isLast = si === secs.length - 1, gm = guests.length ? guests[si % guests.length] : null, gp = guests.length ? guests[(si + 1) % guests.length] : null;
+        for (let b = 0; b < bars; b++) {
+            const bl = type === 'bloom', pr = bl ? prog2 : prog, t0 = tCur + b * barT, g2 = Math.floor(b / 2), d = pr[g2 % 4], last = isLast && b === bars - 1, lastOfSec = b === bars - 1;
+            const root = sd(d), tones = tonesOf(d), fade = type === 'outro' && !cut ? 1 - b / bars * 0.5 : 1, even = b % 2 === 0;
+            if (even) {
+                if (ctl.perm.harmony && type !== 'bridge') tones.forEach((t, k) => add(leadBase - 12 + t, t0, barT * 2 * 0.98, gPad, 'harmony', ((type === 'intro' ? 0.34 : 0.42) - k * 0.03) * fade, 'cathedral'));
+                if (ctl.perm.bass && type !== 'intro' && type !== 'bridge') add(lowBase + root, t0 + (type === 'theme' && chance(0.4) ? beat : 0), barT * 1.7, gLow, 'bass', 0.46 * fade, 'space');
+                if (ctl.perm.bass && type === 'bridge' && b === 0) add(lowBase + root, t0, barT * 3.5, gLow, 'bass', 0.34, 'cathedral');
+                if (ctl.perm.deco && b === 0 && (type === 'intro' || type === 'bridge' || type === 'outro')) add(leadBase - 12 + root, t0, barT * 2, gHush, 'decoration', 0.4, 'cathedral');
+                if (ctl.perm.deco && type === 'theme' && b === 0 && chance(0.5)) add(leadBase + 12 + root, t0, barT * 2, gHush, 'decoration', 0.32, 'cathedral');
+            }
+            if (bl) {
+                if (even && ctl.perm.harmony) tones.forEach((t, k) => add(leadBase + t, t0, barT * 1.95, gPad, 'harmony', 0.3 - k * 0.02, 'cathedral'));
+                if (ctl.perm.bass && !even) add(lowBase + sd(d + 4), t0 + 2 * beat, barT * 0.9, gLow, 'bass', 0.4, 'space');
+                if (ctl.perm.deco && b % 8 === 0) add(leadBase + 12 + root, t0, barT * 3, gHush, 'decoration', 0.42, 'cathedral');
+                if (ctl.perm.deco && gPluck && chance(even ? 0.7 : 0.9)) { const st = choice([0, 0, 2]); [0, 1, 2, 1, 2, 1, 2, 1].forEach((k, i) => st + i * 2 < 16 && add(leadBase + tones[k], t0 + (st + i * 2) * six, six * 4, gPluck, 'decoration', 0.38 + (i % 3) * 0.02 + energy * 0.06, 'space')); }
+            }
+            if (!ctl.perm.melody) continue;
+            if (bl && even && !last) {
+                const ph = phB[g2 % 4 === 3 ? 1 : g2 % 4];
+                play(ph, t0, 0, 1.2, gPiano);
+                play(ph, t0, -12, 0.62, gPiano);
+            }
+            if (bl && !even && !last && chance(0.35 + energy * 0.5)) { const ph = phB[(g2 + 1) % 3], tail = ph.slice(-3), b0 = tail[0][0]; play(tail.map(([p, l, q]) => [p - b0, l, q]), t0 + beat * 0.5, 0, 1, gPiano, 'cathedral', barT - beat * 0.5 - 0.1); }
+            if (even && !last && (type === 'theme' || type === 'dev')) {
+                const grp = g2 % 4;
+                const ph = type === 'theme' ? (grp === 0 ? phQ : grp === 1 ? phA : grp === 2 ? phQ : phE) : (grp === 0 ? phV1 : grp === 1 ? phV2 : grp === 2 ? phQ : phE);
+                play(ph, t0, 0, type === 'dev' ? 1.05 : 1, gPiano);
+            }
+            if (type === 'outro' && b === 0) play(phE, t0, 0, 0.8, gPiano, 'cathedral');
+            if (type === 'intro' && b === bars - 2 && chance(0.7)) play(phE.slice(0, Math.min(3, phE.length)), t0, 0, 0.7, gPiano, 'space', barT * 2 - 0.1);
+            if (type === 'bridge' && lastOfSec) add(leadBase + sd(4), t0 + beat * 2, barT * 2, gPiano, 'melody', 0.32, 'cathedral');
+            if (last) add(leadBase + root, t0, cut ? barT * 0.8 : barT * 2.4, gPiano, 'melody', cut ? 0.4 : 0.32, 'cathedral');
+            /* ответное эхо фрагмента: чем выше энергия, тем чаще */
+            if ((type === 'theme' || type === 'dev') && !even && chance(0.08 + energy * 0.45)) { const tail = phQ.slice(-3), b0 = tail[0][0]; play(tail.map(([p, l, q]) => [p - b0, l, q]), t0 + beat * 0.5, 12, 0.7, gPiano, 'cathedral', barT - beat * 0.5 - 0.1); }
+            /* редкие щипки-арпеджио: тоже зависят от энергии */
+            if (ctl.perm.deco && gPluck && (type === 'dev' || (type === 'theme' && b >= 4)) && !even && chance(0.12 + energy * 0.55)) {
+                const st = choice([0, 2]); [0, 1, 2, 1, 2, 1].forEach((k, i) => add(leadBase + tones[k], t0 + (st + i * 2) * six, six * 4, gPluck, 'decoration', 0.36 + i * 0.012, 'space'));
+            }
+            /* гости: инструменты других выбранных настроений */
+            if (ctl.perm.deco && gm && !last && (type === 'dev' || type === 'theme' || bl) && !even && gMel(gm)) phQ.forEach(([p, len, pos]) => add(leadBase + 12 + ladder[pos], t0 + p * six * 0.5, Math.max(len * six * 0.7, six * 2), gMel(gm), 'decoration', 0.36, 'space'));
+            if (ctl.perm.deco && gp && even && type !== 'outro' && type !== 'bridge' && gPd(gp)) tones.forEach(t => add(leadBase - 12 + t, t0, barT * 1.9, gPd(gp), 'decoration', 0.3, 'space'));
+        }
+        tCur += bars * barT;
+    });
+    if (!out.length) { setStatus('ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».'); return; }
+    const meta = [tonic, mode, bpm, mixKey].join('|');
+    masterPass(out);
+    out.forEach(n => { if ((layerVolumes[n.layer] === undefined ? 1 : layerVolumes[n.layer]) === 1) n.volumeFactor = clampN(n.volumeFactor, 0.3, 0.7); });
+    out.forEach(n => { n.moodColor = STYLE_COLORS.far; n.origin = 'ai'; n.far = meta; });
+    melody = (cont ? melody.concat(out) : out).sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    lastEndingNoteRefs = [];
+    $('tempoSlider').value = bpm; $('bpmValue').textContent = bpm; $('tempoSlider').dispatchEvent(new Event('input'));
+    const kl = d => NAMES[(tonic + sd(d)) % 12] + '5';
+    $('chordBadge').textContent = prog.map(kl).join(' - ');
+    hist.push({ tonic, mode, sig: [phQ.sig, phA.sig] }); if (!ctlSeeded()) { try { localStorage.setItem(FAR_HIST, JSON.stringify(hist.slice(-30))); } catch (_) {} }
+    markDirty(); updateMelodyDisplay(); renderAnalysis();
+    const len = tCur - t00, lab = ['far'].concat(guests).map(k => moodProfiles[k].label).join(' + ');
+    aiThoughts([...(guests.length ? [`Смешал: ${lab}.`] : []), `Даль: ${NAMES[tonic]}, ${MODE_RU[mode] || mode}, ${bpm} BPM.`, `Форма: ${secs.map(s => FAR_RU[s[0]]).join(' → ')}.`,
+        `Готово: ${out.length} нот, ${Math.floor(len / 60)}:${String(Math.floor(len % 60)).padStart(2, '0')}. Нажмите «Играть». Следующая «Даль» будет другой.`]);
+    setStatus(`Готово: «${lab}», ${bpm} BPM. Нажмите «Играть».`);
+}
+
+/* ======================================================
+   ДЫМКА: тихие домашние мотивы, как воспоминание.
+   Не «красивая мелодия», а маленький неяркий мотив из 2–7 нот, который выплывает из тишины,
+   пропадает на 2–8 долей и возвращается, меняясь на одну ноту. Ударных нет.
+   Что из спецификации где живёт в коде:
+   · простота: hazeMotif — шаги по ладу, опора на пентатонику, диапазон до сексты+, число нот выбирается ОДИН раз;
+   · тишина: паузы между мотивами hazeGaps (2–8 долей, иногда целый такт), слой тишины H;
+   · тёплая двусмысленность: аккорды maj7/add9/sus2 и один заимствованный минорный iv (HAZE_FAM);
+   · медленная гармония: аккорд держится 2–4 такта (cb);
+   · повтор с изменением: hazeVary — одна нота, одна длительность или сдвиг паузы;
+   · звук: тесная комната (эхо short/none), тембры haze_* с плавным закрытием фильтра, wow и шорохом;
+   · без кульминации: события n → A → A+низ → B → A → пауза → A тише → растворение;
+   · человеческое время: ±25 мс, хвосты перекрываются как с педалью;
+   · энергия: больше нот в мотиве и короче паузы, но всё тихо.
+====================================================== */
+const HAZE_HIST = 'asoa_hazehist';
+const HAZE_RU = { n: 'Из тишины', M: 'Мотив', R: 'Возвращение', B: 'Ответ', H: 'Почти тишина', L: 'Последний раз', E: 'Растворение' };
+const HAZE_MODE_W = { major: 4, lydian: 2, mixolydian: 2, dorian: 0.8, minor: 0.4 };
+const HAZE_PENT = [0, 1, 2, 4, 5];                         // ступени 1–2–3–5–6; остальные — проходящие
+/* семейства оборотов: [ступень (0 = I), окраска] */
+const HAZE_FAM = [
+    [[0, 'tri'], [0, 'maj7'], [3, 'tri'], [0, 'sus2']],
+    [[0, 'tri'], [2, 'tri'], [3, 'tri'], [0, 'tri']],
+    [[0, 'tri'], [5, 'tri'], [3, 'maj7'], [4, 'add9']],
+    [[0, 'tri'], [3, 'tri'], [3, 'minor'], [0, 'tri']],           // минорный iv на фоне светлого мажора — «щемящий» аккорд
+    [[3, 'tri'], [0, 'tri'], [4, 'tri'], [5, 'tri']]
+];
+const hazeHist = () => { try { return JSON.parse(localStorage.getItem(HAZE_HIST) || '[]'); } catch (_) { return []; } };
+
+/* аккорд на ступени: полутоны от тоники */
+function hazeChord(scale, deg, ext) {
+    const at = k => scale[k % 7] + (k >= 7 ? 12 : 0), r = at(deg);
+    let t3 = at(deg + 2), t5 = at(deg + 4);
+    if (t5 - r === 6) t5 = r + 7;                                                     // уменьшённую квинту не берём
+    if (ext === 'minor') return [r, r + 3, r + 7];
+    if (ext === 'maj7') return [r, t3, t5, at(deg + 6)];
+    if (ext === 'add9') return [r, t3, t5, at(deg + 8)];
+    if (ext === 'sus2') return [r, at(deg + 1), t5];
+    return [r, t3, t5];
+}
+/* подписи мотива для сравнения с прошлыми треками: (место:интервал:длина) и (интервал, интервал, длина) */
+function hazeSigs(m) {
+    const a = m.map((x, i) => Math.round(x.o * 2) + ':' + (i ? x.v - m[i - 1].v : 0) + ':' + x.d);
+    const b = m.map((x, i) => (i ? x.v - m[i - 1].v : 'x') + '|' + (i < m.length - 1 ? m[i + 1].v - x.v : 'x') + '|' + x.d);
+    return { a, b };
+}
+const hazeSim = (s, p) => Math.max(phLike(s.a, p.a || []), phLike(s.b, p.b || []));
+const hazeDur = m => m[m.length - 1].o + m[m.length - 1].d;
+
+/* мотив: число нот выбрано заранее и не меняется внутри цикла кандидатов */
+function hazeMotif(o) {
+    const L = o.ladder, n = o.count, pent = L.map((x, i) => x.pent ? i : -1).filter(i => i >= 0);
+    const near = (i, dir) => { const c = pent.slice().sort((a, b) => Math.abs(a - i) - Math.abs(b - i) || (dir ? (b - a) * dir : 0)); return c[0]; };
+    let best = null, bs = -1e9;
+    for (let it = 0; it < 150; it++) {
+        const ds = []; for (let k = 0; k < n; k++) ds.push(choice([1, 1, 1.5, 2, 2, 3]));
+        const shorts = n >= 4 ? RI(1, 2) : n === 3 ? 1 : 0;
+        for (let s = 0; s < shorts; s++) ds[RI(0, n - 2)] = 0.5;
+        ds[n - 1] = choice([2, 2, 3]);
+        let tot = ds.reduce((a, b) => a + b, 0), g = 0;
+        while (tot > 7 && g++ < 20) { const k = ds.indexOf(Math.max(...ds.slice(0, n - 1), 0)); if (k < 0 || ds[k] <= 1) break; ds[k] -= 0.5; tot -= 0.5; }
+        let pos = o.start !== undefined ? o.start : choice(pent.filter(i => L[i].v >= 0 && L[i].v <= 9 && [0, 4, 7].includes(phMod(L[i].v, 12))).concat(pent.filter(i => L[i].v >= 0 && L[i].v <= 9)).slice(0, 4));
+        const idx = [pos];
+        for (let k = 1; k < n; k++) {
+            const r = Math.random(), dir = chance(0.5 + (idx[0] - pos) * 0.06) ? 1 : -1;
+            pos += r < 0.1 ? 0 : r < 0.68 ? dir : r < 0.92 ? dir * 2 : r < 0.96 ? dir * 3 : dir * 4;
+            pos = atmoClamp(pos, 0, L.length - 1);
+            if (ds[k] >= 1 && !L[pos].pent) pos = near(pos, dir);                       // долгие ноты на пентатонике, проходящие — короткие
+            idx.push(pos);
+        }
+        const open = chance(0.4), endSet = pent.filter(i => { const d = phMod(L[i].v, 12); return open ? (d === 2 || d === 9) : (d === 0 || d === 4 || d === 3 || d === 7); });
+        if (endSet.length) idx[n - 1] = endSet.sort((a, b) => Math.abs(a - idx[n - 1]) - Math.abs(b - idx[n - 1]))[0];
+        const vals = idx.map(i => L[i].v), range = Math.max(...vals) - Math.min(...vals);
+        if (range > 9) continue;
+        let on = 0; const m = idx.map((i, k) => { const x = { o: on, d: ds[k], i, v: vals[k] }; on += ds[k]; return x; });
+        let steps = 0, run = 0, runs = 0; for (let k = 1; k < n; k++) { const d = Math.abs(vals[k] - vals[k - 1]); if (d <= 2) steps++; run = d ? 0 : run + 1; if (run > 1) runs++; }
+        const sr = n > 1 ? steps / (n - 1) : 1;
+        if (n > 1 && sr < 0.6 && it < 80) continue;
+        const pf = idx.filter(i => L[i].pent).length / n, kinds = new Set(vals).size;
+        const sg = hazeSigs(m);
+        let sc = Math.min(sr, 0.72) * 3 - (sr < 0.6 ? 3 : 0) + pf * 1.5 + (n >= 3 ? Math.min(kinds, 4) * 0.4 : 0) - runs * 1.5 - Math.abs(range - 5) * 0.15;
+        { const sim = (o.past || []).length ? Math.max(...o.past.map(p => hazeSim(sg, p))) : 0; sc -= sim > 0.45 ? 20 + sim * 10 : sim * 8; }
+        sc += Math.random() * 1.2;
+        if (sc > bs) { bs = sc; best = m; best.sigs = sg; }
+    }
+    return best || (() => { const m = []; let on = 0; for (let k = 0; k < n; k++) { const i = pent[Math.min(pent.length - 1, 3 + (k % 2))]; m.push({ o: on, d: 2, i, v: L[i].v }); on += 2; } m.sigs = hazeSigs(m); return m; })();
+}
+/* возвращение: ровно одно изменение */
+function hazeVary(m, kind, L) {
+    const c = m.map(x => ({ ...x })), n = c.length, pent = L.map((x, i) => x.pent ? i : -1).filter(i => i >= 0);
+    if (kind === 1) {
+        const k = n > 2 ? RI(0, n - 2) : 0, p = pent.indexOf(pent.reduce((a, b) => Math.abs(b - c[k].i) < Math.abs(a - c[k].i) ? b : a)), q = pent[atmoClamp(p + choice([-1, 1]), 0, pent.length - 1)];
+        c[k].i = q; c[k].v = L[q].v;
+        const vals = c.map(x => x.v); if (Math.max(...vals) - Math.min(...vals) > 9) return hazeVary(m, 2, L);
+    } else if (kind === 2) {
+        const k = RI(0, n - 1), d = atmoClamp(c[k].d + choice([-0.5, 0.5, 1]), 0.5, 3); const dd = d - c[k].d; c[k].d = d; for (let j = k + 1; j < n; j++) c[j].o += dd;
+        if (hazeDur(c) > 8) { c[k].d -= dd; for (let j = k + 1; j < n; j++) c[j].o -= dd; }
+    } else if (kind === 3) { const s = choice([0.5, 1]); c.forEach(x => x.o += s); }
+    return c;
+}
+
+/* ---------- главное: сочинить «Дымку» ----------
+   cfg: cont, prev, others (гости), hist, fixed (мета: пересборка слоёв), t0 */
+function hazeBuild(cfg) {
+    const others = (cfg.others || []).filter(m => moodProfiles[m] && m !== 'haze' && ROCK_MIX[m]), hist = cfg.hist || [], prev = cfg.prev || null, fx0 = cfg.fixed || null;
+    const manualT = ctl.tempoManual ? clampN(parseInt($('tempoSlider').value) || 64, 40, 140) : 0;
+    const lastTonic = hist.length ? hist[hist.length - 1].tonic : -1;
+    const tonic = fx0 ? fx0.tonic : ctl.tonic !== 'auto' ? phMod(+ctl.tonic, 12) : prev ? prev.tonic : choice([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(t => t !== lastTonic));
+    const modeW = {}; const addW = (m, w) => { modeW[m] = (modeW[m] || 0) + w; };
+    { const tot = Object.values(HAZE_MODE_W).reduce((a, b) => a + b, 0); for (const m in HAZE_MODE_W) addW(m, HAZE_MODE_W[m] / tot); }
+    others.forEach(m => { const mm = MOOD_MODE[m] || MOOD_MODE.happy, tot = Object.values(mm).reduce((a, b) => a + b, 0); for (const k in mm) addW(k === 'harmmin' ? 'minor' : k, mm[k] / tot); });
+    const mode = fx0 ? fx0.mode : ctl.mode !== 'auto' && MODE_SC[ctl.mode] ? ctl.mode : prev ? prev.mode : pickW(modeW);
+    const bpmOwn = R(52, 80), bpmAll = others.length ? (bpmOwn + others.reduce((a, m) => a + moodProfiles[m].bpmBase, 0)) / (others.length + 1) : bpmOwn;
+    const bpm = fx0 ? fx0.bpm : manualT || (prev ? prev.bpm : clampN(Math.round(bpmAll), 44, 180));
+    const beat = 60 / bpm, barT = beat * 4, scale = MODE_SC[mode] || MODE_SC.major, energy = currentEnergy;
+
+    const inst = (layer, want) => { const mine = singleInstFor(layer) || manualInstFor(layer); if (mine) return mine; return instAllowed(want, layer) ? want : pickAllowedFor('haze', layer); };
+    const gPiano = inst('melody', 'haze_piano'), gSub = inst('bass', 'haze_sub'), gPad = inst('harmony', 'haze_pad'), gBell = inst('decoration', 'haze_bell'), gPluck = inst('decoration', 'haze_pluck'), gDust = inst('decoration', 'haze_dust');
+    const decoLocked = !!(singleInstFor('decoration') || manualInstFor('decoration'));
+    const gMel = m => decoLocked ? null : ((ROCK_MIX[m].mel || []).find(id => instAllowed(id, 'decoration')) || null);
+    const gPd = m => decoLocked ? null : ((ROCK_MIX[m].pad || []).find(id => instAllowed(id, 'decoration')) || null);
+
+    /* лестница нот: весь лад, ступени 1-2-3-5-6 помечены как опорные */
+    const ladder = []; for (let o = -1; o <= 2; o++) scale.forEach((v, d) => { const x = v + 12 * o; if (x >= -5 && x <= 14) ladder.push({ v: x, pent: HAZE_PENT.includes(d) }); });
+    ladder.sort((a, b) => a.v - b.v);
+    const past = hist.slice(-60).map(h => h.sigs).filter(Boolean);
+    const cnt = () => { let c = pickW({ 2: 1, 3: 3, 4: 4, 5: 3, 6: 2, 7: 1 }); c = +c; if (energy > 0.7 && chance(0.4)) c++; else if (energy < 0.3 && chance(0.4)) c--; return clampN(c, 2, 7); };
+    const nA = cnt(), nB = clampN(nA + choice([-1, 0, 1]), 2, 6), nC = clampN(nA + choice([-1, 0, 1]), 2, 6), nD = clampN(nA + choice([-1, 0, 1]), 2, 6);
+    const mA = hazeMotif({ ladder, count: nA, past });
+    const mB = hazeMotif({ ladder, count: nB, past: [mA.sigs].concat(past), start: mA[mA.length - 1].i });
+    const pool = [mA, mB], need3 = true;
+    if (need3) { pool.push(hazeMotif({ ladder, count: nC, past: [mA.sigs, mB.sigs].concat(past) })); pool.push(hazeMotif({ ladder, count: nD, past: [mA.sigs, mB.sigs].concat(past) })); }
+
+    /* гармония */
+    const fam = fx0 ? fx0.fam : RI(0, HAZE_FAM.length - 1), cb = fx0 ? fx0.cb : choice([2, 2, 3, 4, 4]);
+    const chords = HAZE_FAM[fam].map(([deg, ext]) => hazeChord(scale, mode === 'lydian' && deg === 3 ? 1 : deg, ext));
+
+    /* план эпизода: события с точным временем (в половинах доли от начала) */
+    const range = targetSecRange(), targetSec = R(range[0], range[1]);
+    let gaps = [], gLo = 2.5, gHi = 8.5;
+    const mkGaps = () => { gaps = []; for (let i = 0; i < 80; i++) gaps.push((chance(gHi > 6 ? 0.12 : 0) ? 4 : 0) + clampN(Math.round(R(gLo, gHi) * 2 - (energy - 0.5) * 3) / 2, 2, 8)); };
+    mkGaps();
+    const t0 = cfg.t0 || 0;
+    let plan;
+    if (fx0) plan = fx0.plan;
+    else {
+        const first = cfg.cont ? R(0.6, 1.6) : clampN(R(1.4, 5.4) / beat, 1.5, 6 / beat * 1);
+        const varOf = (() => { let last = 0; return () => { let v; do v = RI(1, 3); while (v === last); last = v; return v; }; })();
+        const ext = []; for (let i = 0; i < 48; i++) ext.push([[2, 1, 3][i % 3], [0, 1, 2, 3][(i * 7 + 1) % 4]]);
+        const evs = (inc) => {
+            const L = [];
+            if (!cfg.cont) { L.push({ k: 'n' }); if (inc.n2) L.push({ k: 'n' }); }
+            L.push({ k: 'M', m: 0, v: cfg.cont ? varOf() : 0 }, { k: 'M', m: 0, v: varOf(), low: true });
+            if (inc.b) L.push({ k: 'M', m: 1, v: 0 });
+            if (inc.a3) L.push({ k: 'M', m: 0, v: varOf() });
+            for (let i = 0; i < inc.ext; i++) L.push({ k: 'M', m: ext[i][0], v: ext[i][1] });
+            if (inc.h) L.push({ k: 'H' });
+            L.push({ k: 'L' }, { k: 'E' });
+            return L;
+        };
+        const place = L => { let cur = first, gi = 0; const out = []; L.forEach(e => { const q = { ...e, t: Math.round(cur * 2) / 2 }; out.push(q); let dur = 3; if (e.k === 'M') { q.mv = hazeVary(pool[e.m], e.v, ladder); dur = hazeDur(q.mv); } else if (e.k === 'H') dur = RI(8, 12) - 2; else if (e.k === 'L') dur = hazeDur(mA); else if (e.k === 'E') dur = 8; cur += dur + (e.k === 'n' ? RI(3, 5) : e.k === 'E' ? 0 : gaps[gi++ % gaps.length]); }); out.end = cur; return out; };
+        const secOf = L => place(L).end * beat;
+        let inc = { n2: chance(0.6), b: false, a3: false, h: false, ext: 0 };
+        if (secOf(evs(inc)) > targetSec * 1.04) { inc.n2 = false; gLo = 2; gHi = 4.2; mkGaps(); }       // короткая длина: паузы у нижней границы, лишнее не берём
+        for (const key of ['b', 'a3', 'h']) { const t = { ...inc, [key]: true }; if (secOf(evs(t)) <= targetSec * 1.04) inc = t; }
+        while (inc.ext < ext.length && secOf(evs(inc)) < targetSec * 0.96) { const t = { ...inc, ext: inc.ext + 1 }; if (secOf(evs(t)) > targetSec * 1.06) break; inc = t; }
+        const off = k => (k === 'n' && ctl.struct.intro === false) || (k === 'H' && ctl.struct.bridge === false) || (k === 'E' && ctl.struct.outro === false);
+        const L0 = evs(inc).filter(e => !off(e.k));
+        let bestP = null, bd = 1e9; for (let t = 0; t < 14; t++) { const pp = place(L0), d = Math.abs(pp.end * beat - targetSec); if (d < bd) { bd = d; bestP = pp; } }   // из нескольких раскладок берём ту, что ближе к нужной длине
+        plan = bestP.map(e => ({ k: e.k, m: e.m, v: e.v, low: !!e.low, t: Math.round(e.t * 2), mv: e.mv }));
+        plan.endKind = fx0 ? 0 : ctl.ending === 'abrupt' ? 'f' : ctl.ending === 'ritard' ? 'd' : chance(0.5) ? 'd' : 'f';
+    }
+    const endKind = fx0 ? fx0.endKind : plan.endKind;
+
+    /* запись нот */
+    const out = [], NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const secsOf = e => e.t / 2 * beat;
+    const planT = plan.map(e => ({ ...e, ts: t0 + e.t / 2 * beat }));
+    const tEndAll = planT.length ? planT[planT.length - 1].ts + 8 * beat : t0 + 20;
+    const E = t => clampN(energyFactorAt({ __trackDuration: tEndAll }, t) / 0.7, 0.6, 1.3);
+    let label = '', sectionType = '';
+    const human = () => R(-0.025, 0.025);
+    const add = (midi, t, dur, instrument, layer, vf, echo) => {
+        if (!instrument || !Number.isFinite(t) || !(dur > 0)) return;
+        const vol = layerVolumes[layer] !== undefined ? layerVolumes[layer] : 1, e = clampN(0.85 + 0.15 * E(t), 0.8, 1.1);
+        out.push({ note: NAMES[phMod(midi, 12)] + '3', octave: Math.floor(midi / 12) - 4, instrument, layer, startTimeOffsetSeconds: Math.max(t0, t), durationSeconds: dur, duration: dur / beat, bpm,
+            volumeFactor: clampN(vf * vol * e, 0.1, 0.9), _vf: clampN(vf * vol * e, 0.1, 0.9), echo: echo || 'short', sectionLabel: label, section: sectionType });
+    };
+    const pBase = 60 + tonic, padBase = 48 + tonic, lowBase = 36 + tonic;
+    const colorsOn = ctl.perm.deco && others.length > 0;
+    const mixUsed = new Set();
+    const lowStart = planT.find(e => e.low), lowT = lowStart ? lowStart.ts : (cfg.cont ? t0 : tEndAll);
+    const hush = planT.find(e => e.k === 'H'), lastE = planT.find(e => e.k === 'L'), endE = planT.find(e => e.k === 'E');
+
+    /* аккорды: тихий пэд и бас под ними, со входом на втором мотиве */
+    const chordAt = t => chords[Math.floor(Math.max(0, t - t0) / (cb * barT)) % chords.length];
+    const firstWin = Math.ceil((lowT - t0) / (cb * barT) - 0.35), lastWin = Math.floor(((endE ? endE.ts : tEndAll) - t0) / (cb * barT));
+    let padTurn = RI(0, 5);
+    for (let w = Math.max(0, firstWin); w <= lastWin; w++) {
+        const tw = t0 + w * cb * barT, ch = chords[w % chords.length], inHush = hush && tw >= hush.ts - 0.1 && lastE && tw < lastE.ts, inEnd = lastE && tw >= lastE.ts - 0.1;
+        const k = inHush ? 0.6 : inEnd ? 0.62 : 1, isLastW = w === lastWin, dur = cb * barT * 1.05 + (isLastW && endKind === 'd' ? 5 * beat : 0);
+        label = HAZE_RU.R; sectionType = 'R';
+        if (ctl.perm.harmony && !(endKind === 'f' && endE && tw > endE.ts + 2 * beat)) ch.forEach((n, i) => add(padBase + n, tw + human(), dur, gPad, 'harmony', (0.32 - i * 0.015) * k, 'short'));
+        if (ctl.perm.bass && !(endKind === 'f' && endE && tw > endE.ts)) add(lowBase + ch[0], tw + human(), cb * barT * 0.95 + (isLastW && endKind === 'd' ? 4 * beat : 0), gSub, 'bass', 0.34 * k, 'none');
+        if (colorsOn && !decoLocked) {                                                         // гости: свой пэд и россыпь на смене аккорда
+            padTurn++; const gm = others[padTurn % others.length], pid = gPd(gm);
+            if (pid && !inEnd && w % 1 === 0) { ch.slice(0, 3).forEach(n => add(padBase + 12 + n, tw + human(), cb * barT, pid, 'decoration', 0.26 * k, 'short')); mixUsed.add(gm); }
+            const am = others[(padTurn + 1) % others.length];
+            if (ROCK_MIX[am].arp && !inHush && !inEnd && w % 2 === 0) { const aid = gPd(am); if (aid) { [0, 1, 2].forEach((i, j) => add(padBase + 24 + ch[i], tw + (j + 1) * beat * 1.5 + human(), beat * 1.6, aid, 'decoration', 0.22, 'short')); mixUsed.add(am); } }
+        }
+    }
+
+    /* события */
+    let evI = 0, lastMotifIdx = 0, lastMotif = mA;
+    planT.forEach((e, ei) => {
+        const nextTs = ei + 1 < planT.length ? planT[ei + 1].ts : tEndAll, win = nextTs - e.ts;
+        label = HAZE_RU[e.k === 'M' ? (e.m === 1 ? 'B' : e.v === 0 && e.m === 0 && ei < 4 ? 'M' : 'R') : e.k] || 'Мотив'; sectionType = e.k;
+        if (e.k === 'n') {
+            const p = pBase + (evI === 0 ? 0 : choice([scale[2], scale[4], scale[1]]));
+            if (ctl.perm.melody) add(p, e.ts + human(), 3.2 * beat, gPiano, 'melody', 0.34, 'short'); evI++;
+            if (ctl.perm.deco && gDust) add(pBase - 12, Math.max(e.ts - 0.3, t0 + 1.0), Math.min(win + 3 * beat, 14), gDust, 'decoration', 0.2, 'none');
+            return;
+        }
+        if (e.k === 'M' || e.k === 'L') {
+            const base = e.k === 'L' ? mA : pool[e.m], m = e.k === 'L' ? base : (e.mv || hazeVary(base, e.v, ladder));
+            lastMotif = m; const q = e.k === 'L' ? 0.72 : 1, lowOn = e.ts >= lowT - 0.01;
+            if (ctl.perm.melody) m.forEach((x, k) => { if (e.ts + x.o * beat >= nextTs - 0.5 * beat) return; add(pBase + x.v, e.ts + x.o * beat + human(), x.d * beat * 1.35, gPiano, 'melody', (0.4 + (k === 0 ? 0.06 : 0) + (energy - 0.5) * 0.12 + (x.d >= 2 ? 0.02 : 0)) * q, 'short'); });
+            const endT = e.ts + hazeDur(m) * beat;
+            if (ctl.perm.deco) {
+                if (gBell && chance(0.4 + energy * 0.25) && e.k !== 'L' || (gBell && e.k === 'L')) add(pBase + 12 + m[m.length - 1].v, endT + beat * R(1.2, 2.2), beat * 3, gBell, 'decoration', 0.26 * q, 'short');
+                if (gPluck && e.m === 1 && e.k === 'M') m.forEach((x, k) => { if (k < 3) add(pBase - 12 + x.v, e.ts + (x.o + 1) * beat + human(), x.d * beat, gPluck, 'decoration', 0.26, 'none'); });
+                if (gDust) add(pBase - 12, endT, Math.min(win, 14), gDust, 'decoration', 0.2, 'none');
+                if (colorsOn && !decoLocked) { const gm = others[ei % others.length], mid = gMel(gm); if (mid && e.k === 'M') { m.forEach((x, k) => add(pBase + 12 + x.v, endT + beat * 1.5 + x.o * beat + human(), x.d * beat * 1.1, mid, 'decoration', 0.3, 'short')); mixUsed.add(gm); } }
+            }
+            return;
+        }
+        if (e.k === 'H') {
+            if (ctl.perm.deco && gDust) add(pBase - 12, e.ts, Math.min(win + 2 * beat, 16), gDust, 'decoration', 0.2, 'none');
+            if (ctl.perm.deco && gBell && chance(0.5)) add(pBase + 12 + choice([0, 7, 4]), e.ts + win * 0.5, beat * 3, gBell, 'decoration', 0.22, 'short');
+            return;
+        }
+        if (e.k === 'E') {
+            if (endKind === 'd') {
+                const ch = chordAt(e.ts);
+                if (ctl.perm.melody) add(pBase + ch[0], e.ts + human(), beat * 6, gPiano, 'melody', 0.3, 'short');
+                if (ctl.perm.harmony) ch.slice(1).forEach((n, i) => add(padBase + 12 + n, e.ts + human(), beat * 7, gPad, 'harmony', 0.22 - i * 0.02, 'short'));
+            } else {
+                const m = lastMotif, k = Math.max(1, Math.ceil(m.length * 0.55));
+                if (ctl.perm.melody) m.slice(0, k).forEach((x, i) => add(pBase + x.v, e.ts + x.o * beat + human(), (i === k - 1 ? Math.min(x.d, 1.5) : x.d) * beat * 1.1, gPiano, 'melody', 0.3, 'short'));
+            }
+            if (ctl.perm.deco && gDust) add(pBase - 12, e.ts, 7 * beat, gDust, 'decoration', 0.18, 'none');
+        }
+    });
+    masterPass(out);                                     // он поднимает мелодию до 0.55 — возвращаем задуманную тихую динамику уже после него
+    out.forEach(n => { n.volumeFactor = clampN(n._vf, 0.2, 0.6); delete n._vf; });
+    const planStr = plan.map(e => e.k === 'M' ? `M${e.m}.${e.v}${e.low ? 'l' : ''}@${e.t}` : `${e.k}@${e.t}`).join(',');
+    const meta = { tonic, mode, bpm, mix: others.slice(), t0, fam, cb, plan, planStr, endKind };
+    const keyName = NAMES[tonic];
+    return { notes: out, meta, dur: tEndAll - t0, info: { sigs: mA.sigs, motifA: mA, motifB: mB, mixUsed: [...mixUsed], plan: planT, scale, chords, cb, fam },
+        thoughts: [...(others.length ? [`Смешал: ${['haze'].concat(others).map(k => moodProfiles[k].label).join(' + ')}.`] : []),
+            `Дымка: ${keyName}, ${MODE_RU[mode] || mode}, ${bpm} BPM. Тихо, редко, как воспоминание.`,
+            `Мотив: ${mA.length} ${mA.length < 5 ? 'ноты' : 'нот'}, выбран из 90 вариантов, не похож на прошлые треки. Возвращается с одним изменением; аккорд держится ${cb} ${cb < 5 ? 'такта' : 'тактов'}.`] };
+}
+const hazeMetaStr = m => [m.tonic, m.mode, m.bpm, m.mix.join('+'), m.t0.toFixed(3), m.fam, m.cb, m.planStr, m.endKind].join('|');
+function hazeMetaParse(str) {
+    const p = String(str || '').split('|'); if (p.length < 9 || !MODE_SC[p[1]]) return null;
+    const plan = p[7].split(',').map(x => { const [h, t] = x.split('@'); if (h[0] === 'M') { const mm = h.slice(1).match(/^(\d)\.(\d)(l?)$/); return { k: 'M', m: +mm[1], v: +mm[2], low: !!mm[3], t: +t }; } return { k: h, t: +t }; });
+    return { tonic: +p[0], mode: p[1], bpm: +p[2], mix: p[3] ? p[3].split('+') : [], t0: +p[4], fam: +p[5], cb: +p[6], plan, planStr: p[7], endKind: p[8] };
+}
+const hazeKeyScale = meta => (MODE_SC[meta.mode] || MODE_SC.major).map(x => (x + meta.tonic) % 12);
+
+async function composeHaze(cont) {
+    pushHistory();
+    const hist = ctlSeeded() ? [] : hazeHist();
+    const lastP = cont ? melody.filter(n => n.haze).reduce((m, n) => (!m || n.startTimeOffsetSeconds >= m.startTimeOffsetSeconds ? n : m), null) : null;
+    let prev = lastP ? hazeMetaParse(lastP.haze) : null;
+    if (cont && !prev && melody.length) {
+        try { const k = detectKey(melody.filter(n => n.layer !== 'drums').slice(0, 600)); const b = (melody[0] && melody[0].bpm) || 0; prev = { tonic: k.tonic, mode: k.minor ? 'minor' : 'major', bpm: clampN(Math.round(b || 64), 44, 180), mix: [] }; } catch (_) { prev = null; }
+    }
+    const picked = currentStyles.filter(m => m !== 'haze' && m !== 'phonk' && m !== 'rock'), usePrevMix = lastP && !moodChosen && !currentStyles.includes('haze');
+    const others = usePrevMix ? prev.mix : picked;
+    const tStart = cont ? melody.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), 0) + 1.5 : 0;
+    const r = hazeBuild({ cont, prev, others, hist, t0: tStart });
+    if (!r.notes.length) { setStatus('ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».'); return; }
+    const ms = hazeMetaStr(r.meta);
+    r.notes.forEach(n => { n.moodColor = STYLE_COLORS.haze; n.origin = 'ai'; n.haze = ms; });
+    melody = (cont ? melody.concat(r.notes) : r.notes).sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    lastEndingNoteRefs = [];
+    const bpm = r.meta.bpm;
+    $('tempoSlider').value = bpm; $('bpmValue').textContent = bpm; $('tempoSlider').dispatchEvent(new Event('input'));
+    $('chordBadge').textContent = r.info.chords.map(c => ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][(r.meta.tonic + c[0]) % 12]).join(' - ');
+    hist.push({ tonic: r.meta.tonic, sigs: r.info.sigs });
+    if (!ctlSeeded()) { try { localStorage.setItem(HAZE_HIST, JSON.stringify(hist.slice(-60))); } catch (_) {} }
+    markDirty(); updateMelodyDisplay(); renderAnalysis();
+    const len = r.dur, lab = ['haze'].concat(r.meta.mix).map(k => moodProfiles[k].label).join(' + ');
+    aiThoughts([...r.thoughts, `Готово: ${r.notes.length} нот, ${Math.floor(len / 60)}:${String(Math.floor(len % 60)).padStart(2, '0')}. Нажмите «Играть». Следующая «Дымка» будет другой.`]);
+    setStatus(`Готово: «${lab}», ${bpm} BPM. Нажмите «Играть».`);
+}
+
+/* точечная правка «Дымки»: пересобираем слой в тех же событиях, в том же ладу, темпе и обороте */
+function hazeEditLayers(notes, elements, intensity, locks, sectionKeys, filterOn) {
+    const jobs = [['bass', 'bass', 'bass'], ['melody', 'melody', 'melody'], ['chords', 'harmony', 'chords'], ['atmosphere', 'decoration', 'effects']];
+    const secOf = k => k === 'n' ? 'intro' : k === 'E' ? 'outro' : 'chorus';
+    let result = notes.slice(), changed = false;
+    [...new Set(notes.filter(n => n.haze).map(n => n.haze))].forEach(ms => {
+        const meta = hazeMetaParse(ms); if (!meta) return;
+        const fresh = hazeBuild({ fixed: meta, others: meta.mix, hist: [], t0: meta.t0 });
+        const beat = 60 / meta.bpm, ts = meta.plan.map(e => meta.t0 + e.t / 2 * beat), end = ts[ts.length - 1] + 8 * beat;
+        const regions = meta.plan.map((e, i) => ({ k: e.k, a: i === 0 ? meta.t0 : ts[i], b: i + 1 < ts.length ? ts[i + 1] : end + 20 }));
+        regions.forEach(rg => {
+            if (filterOn && !sectionKeys.includes(secOf(rg.k))) return;
+            jobs.forEach(([key, layer, lock]) => {
+                if (!elements.has(key) || locks.has(lock) || (key === 'chords' && locks.has('mood')) || Math.random() > intensity) return;
+                result = result.filter(n => !(n.haze === ms && n.layer === layer && n.role !== 'atmo' && n.startTimeOffsetSeconds >= rg.a - 0.001 && n.startTimeOffsetSeconds < rg.b - 0.001));
+                fresh.notes.filter(n => n.layer === layer && n.startTimeOffsetSeconds >= rg.a - 0.001 && n.startTimeOffsetSeconds < rg.b - 0.001 && (layer !== 'melody' || n.startTimeOffsetSeconds < rg.b - 0.001)).forEach(n => result.push({ ...n, moodColor: STYLE_COLORS.haze, origin: 'ai', haze: ms }));
+                changed = true;
+            });
+        });
+    });
+    return { result, changed };
+}
+function hazeSwapInstruments(result, intensity) {
+    const swap = {}; let changed = false;
+    result.slice().forEach(n => {
+        if (!n || !n.haze || !n.layer) return;
+        const manual = manualInstFor(n.layer); if (manual && n.instrument === manual) return;
+        if (Math.random() > intensity || n.instrument === 'haze_dust') return;
+        if (!(n.layer in swap)) swap[n.layer] = pickAllowedFor('haze', n.layer);
+        const best = swap[n.layer];
+        if (best && best !== n.instrument) { result[result.indexOf(n)] = { ...n, instrument: best }; changed = true; }
+    });
+    return changed;
+}
+
+/* ======================================================
+   НАПЕВ: простая мелодия, которую хочется напевать.
+   Почему мелодия запоминается (исследования «ушных червей» и практика песен):
+   · повтор с небольшим изменением: короткий мотив звучит, потом возвращается;
+   · общий контур-«арка»: подъём и спад, как в детских песенках;
+   · в основном шаги по ладу, редкие повторы нот и один-два «прыжка» с последующим заполнением;
+   · фраза-вопрос не заканчивается на тонике, ответ приходит и разрешается;
+   · опорные звуки аккорда на сильных долях, непрошенная «тоска» — подвешенный звук и заимствованный аккорд;
+   · ритм-«подпись»: один рисунок ритма держится всю песню.
+   Композитор строит «период»: фраза 1 (мотив) → фраза 2 (секвенция) → фраза 1 снова → фраза 2 с разрешением.
+   Потом контраст (выше, к вершине), возвращение мотива, хвост. Исполнение живое: дуга громкости на фразе,
+   акцент на вершине, чуть позже на каденции, эхо, подголосок, короткая «ритардандо»-пауза перед возвратом.
+====================================================== */
+const HOOK_HIST = 'asoa_hookhist';
+const HK_RU = { intro: 'Вступление', A: 'Напев', A2: 'Напев ярче', B: 'Контраст', A3: 'Напев возвращается', outro: 'Хвост' };
+const HK_PROG = {
+    maj: [[0,4,5,3,0,4,3,0],[0,5,3,4,0,5,3,0],[0,3,0,4,0,3,4,0],[0,2,3,4,0,2,3,0],[0,0,3,3,0,0,4,0],[5,3,0,4,5,3,4,0],[0,3,0,4,0,3,'iv',0],[0,4,3,4,0,4,3,0]],
+    min: [[0,5,2,6,0,5,6,0],[0,6,5,6,0,6,5,0],[0,3,6,4,0,3,4,0],[0,2,6,5,0,2,5,0]]
+};
+const HK_BPROG = { maj: [[3,4,0,5,3,4,4,4],[5,3,0,4,5,3,4,4],[3,0,4,5,3,0,4,4]], min: [[3,6,2,5,3,6,4,4],[5,3,6,4,5,3,4,4]] };
+const HK_BAR1 = [
+    [[0,4],[4,4],[8,4],[12,4]], [[0,4],[4,4],[8,2],[10,2],[12,4]], [[0,6],[6,2],[8,4],[12,4]], [[0,2],[2,2],[4,4],[8,8]], [[0,4],[4,2],[6,2],[8,8]], [[0,4],[4,6],[10,2],[12,4]],
+    [[0,2],[2,2],[4,2],[6,2],[8,8]], [[0,4],[4,4],[8,2],[10,2],[12,2],[14,2]], [[0,6],[6,6],[12,4]], [[2,2],[4,4],[8,4],[12,4]], [[0,3],[3,3],[6,2],[8,4],[12,4]], [[0,4],[4,4],[8,3],[11,3],[14,2]]
+];
+const HK_BAR2 = [
+    [[0,8],[8,8]], [[0,4],[4,4],[8,8]], [[0,6],[6,2],[8,8]], [[0,2],[2,2],[4,4],[8,8]], [[0,4],[4,12]],
+    [[0,8],[8,4]], [[0,4],[4,4],[8,4]], [[0,6],[6,2],[8,4]], [[0,4],[4,4],[8,2],[10,2]], [[0,3],[3,3],[6,2],[8,4]]
+];
+const HK_CHAR = {
+    playful: { bpm: [104, 128], modes: { major: 4, mixolydian: 3, lydian: 2 }, lead: ['marimba', 'xylophone', 'music_box', 'pizzicato_strings', 'kalimba', 'vibraphone'], bass: ['double_bass', 'velvet_bass', 'synth_bass'], comp: ['ukulele', 'acoustic_guitar', 'pizzicato_strings'], deco: ['celesta', 'music_box', 'kalimba'] },
+    warm:    { bpm: [76, 100],  modes: { major: 4, lydian: 3, mixolydian: 1.5, dorian: 1 }, lead: ['realpiano', 'celesta', 'felt_keys', 'music_box', 'harp'], bass: ['velvet_bass', 'cello', 'double_bass'], comp: ['harp', 'nylon_guitar', 'felt_keys'], deco: ['music_box', 'celesta', 'vibraphone'] },
+    quirky:  { bpm: [100, 120], modes: { dorian: 4, minor: 3, mixolydian: 1.5 }, lead: ['clarinet', 'vibraphone', 'pizzicato_strings', 'celesta', 'toy_piano'], bass: ['double_bass', 'velvet_bass', 'synth_bass'], comp: ['pizzicato_strings', 'ukulele', 'acoustic_guitar'], deco: ['music_box', 'celesta', 'kalimba'] }
+};
+const hkMod = x => ((x % 7) + 7) % 7;
+const hkSet = t => (t === 'iv' ? [3, 0] : [t, t + 2, t + 4].map(hkMod));
+function hkSnap(g, set, lo, hi) { for (let k = 0; k <= 8; k++) for (const s of (k ? [1, -1] : [0])) { const x = g + k * s; if (x >= lo && x <= hi && set.includes(hkMod(x))) return x; } return g; }
+function hkWalk(n, s, up, lo, hi) {
+    const d = [s]; let gap = 0;
+    for (let i = 1; i < n; i++) {
+        let m;
+        if (gap) { m = -gap * choice([1, 1, 1, 2]); if (chance(0.15)) m = 0; gap = 0; }
+        else { const r = Math.random(), mag = r < 0.14 ? 0 : r < 0.6 ? 1 : r < 0.8 ? 2 : r < 0.9 ? 3 : r < 0.97 ? 4 : 5, dir = chance(up) ? 1 : -1; m = mag * dir; if (mag >= 3) gap = dir; }
+        let nx = d[i - 1] + m; if (nx < lo || nx > hi) { nx = d[i - 1] - m; gap = 0; }
+        d.push(atmoClamp(nx, lo, hi));
+    }
+    return d;
+}
+/* ритм и высоты → события [{o, d, g}]: o и d в шестнадцатых от начала двух тактов, g — ступень (0 = тоника) */
+function hkReal(rh, g, ch, lo, hi) {
+    const sets = [hkSet(ch[0]), hkSet(ch[1])];
+    return rh.map(([o, d], i) => ({ o, d, g: i < rh.length - 1 && d >= 4 && o % 8 === 0 ? hkSnap(g[i], sets[o >= 16 ? 1 : 0], lo - 1, hi + 2) : g[i] }));
+}
+const hkTri = g => { const s = []; for (let k = 2; k < g.length; k++) s.push((g[k - 1] - g[k - 2]) + ',' + (g[k] - g[k - 1])); return s; };
+/* сам напев: десятки кандидатов, оценка по признакам запоминаемости и непохожесть на прошлые песни */
+function hkMakeHook(o) {
+    const { C, past = [], pick } = o, lo = -2, hi = 9;
+    let best = null, bs = -1e9;
+    for (let it = 0; it < 140; it++) {
+        const r1 = choice(HK_BAR1), pool = HK_BAR2.filter(b => !pick || b[b.length - 1][0] + b[b.length - 1][1] <= 12);
+        const r2 = choice(pool), r2b = choice(pool.filter(x => x !== r2));
+        const rh1 = r1.concat(r2.map(([a, b]) => [a + 16, b])), rh2 = r1.concat(r2b.map(([a, b]) => [a + 16, b]));
+        const w1 = hkWalk(r1.length, choice([0, 0, 2, 2, 4, 4, 7]), 0.62, lo, hi), w2 = hkWalk(r2.length + 1, w1[w1.length - 1], 0.35, lo, hi).slice(1);
+        const g1 = w1.concat(w2);
+        const s1 = hkSet(C[1]).filter(x => [1, 2, 4].includes(x)); g1[g1.length - 1] = hkSnap(g1[g1.length - 1], s1.length ? s1 : hkSet(C[1]), lo, hi);
+        const sh = choice([-1, -2, 1]), g2a = g1.slice(0, r1.length).map(x => atmoClamp(x + sh, lo, hi));
+        const w3 = hkWalk(r2b.length + 1, g2a[g2a.length - 1], 0.3, lo, hi).slice(1);
+        const s2 = hkSet(C[3]).filter(x => [1, 4].includes(x)), e1 = hkMod(g1[g1.length - 1]); const s2b = s2.filter(x => x !== e1);
+        w3[w3.length - 1] = hkSnap(w3[w3.length - 1], s2b.length ? s2b : s2.length ? s2 : hkSet(C[3]), lo, hi);
+        const g2 = g2a.concat(w3);
+        const delta = -g2[g2.length - 1], g4 = g2a.concat(w3.map(x => atmoClamp(x + delta, lo, hi))); g4[g4.length - 1] = 0;
+        if (g4.length - 2 >= g2a.length && chance(0.55)) g4[g4.length - 2] = 1;               // подвешенный звук перед тоникой
+        const q1 = hkReal(rh1, g1, [C[0], C[1]], lo, hi).map(x => x.g), q2 = hkReal(rh2, g2, [C[2], C[3]], lo, hi).map(x => x.g);     // оцениваем то, что реально прозвучит
+        const all = q1.concat(q2); let steps = 0, reps = 0, leaps = 0, over = 0, rev = 0, run = 1, maxRun = 1, lastDir = 0, moves = 0;
+        for (let k = 1; k < all.length; k++) {
+            if (k === q1.length) { lastDir = 0; run = 1; continue; }
+            const dd = all[k] - all[k - 1], d = Math.abs(dd);
+            if (d === 0) { reps++; run++; maxRun = Math.max(maxRun, run); } else { run = 1; moves++; if (d === 1) steps++; else if (d >= 3) leaps++; if (d > 5) over++; const dir = Math.sign(dd); if (lastDir && dir !== lastDir) rev++; lastDir = dir; }
+        }
+        const n = all.length - 2, kinds = new Set(all).size, rng = Math.max(...all) - Math.min(...all), pk = q1.indexOf(Math.max(...q1)) / (q1.length - 1);
+        const durs = new Set(rh1.map(x => x[1])).size, sync = rh1.filter(x => x[0] % 4 !== 0).length, longB = rh1.some(x => x[1] >= 8 && x[0] >= 16) ? 1 : 0;
+        const rise = q1[r1.length - 1] - q1[0];
+        let sc = -Math.abs(steps / Math.max(1, moves) - 0.62) * 4 - Math.abs(kinds - 5) * 0.4 - Math.max(0, rng - 8) * 1.2 - over * 2 + (reps >= 1 && reps <= 2 ? 0.7 : reps > 3 ? -1.2 * (reps - 3) : 0) - (maxRun >= 3 ? 2.5 : 0)
+               + (leaps >= 1 && leaps <= 2 ? 0.9 : leaps === 0 ? -0.4 : -1.2 * (leaps - 2)) + (pk > 0.2 && pk < 0.75 ? 0.8 : -0.4) + (durs >= 2 ? 0.6 : -1.5) + (q1[0] !== q1[q1.length - 1] ? 0.3 : -1)
+               - Math.max(0, rev / Math.max(1, moves - 1) - 0.5) * 4 + Math.min(sync, 3) * 0.45 + longB * 0.5 + (rise >= 1 ? 0.5 : -0.3) + (r1.length === 4 && r1.every(x => x[1] === 4) ? -1.5 : 0);
+        const sig = hkTri(g1).concat(hkTri(g2)).concat(['r' + rh1.map(x => x[0] + '.' + x[1]).join('-')]);
+        let like = 0; for (const p of past) { const B = new Set(p); let c = 0; sig.forEach(v => B.has(v) && c++); like = Math.max(like, c / Math.max(sig.length, p.length)); }
+        sc -= like * 9; sc += Math.random() * 1.0;
+        if (sc > bs) { bs = sc; best = { r1, r2, r2b, rh1, rh2, g1, g2, g4, sig, pick: !!pick, pk: pick ? choice([2, 4]) : 0 }; }
+    }
+    return best;
+}
+/* фраза из напева: P1 — мотив, P2 — секвенция, P3 = P1, P4 — ответ с разрешением */
+function hkPhrase(H, kind, ch) {
+    const lo = -2, hi = 9, k = kind === 'P3' ? 'P1' : kind;
+    const ev = k === 'P1' ? hkReal(H.rh1, H.g1, ch, lo, hi) : hkReal(H.rh2, k === 'P2' ? H.g2 : H.g4, ch, lo, hi);
+    if (H.pick) ev.unshift({ o: -H.pk, d: H.pk, g: ev[0].g - 1, pick: true });
+    return ev;
+}
+function hkContrast(H, ch) {
+    const lo = -2, hi = 11, lift = choice([2, 3, 4]), head = H.g1.slice(0, H.r1.length), mx = Math.max(...H.g1, ...H.g2);
+    const pkG = atmoClamp(Math.max(mx + 1, choice([7, 8, 9])), 5, hi);
+    const mk = (rh, g) => rh.map(([o, d], i) => ({ o, d, g: g[i] }));
+    const q = (sh, endG) => { const g = head.map(x => atmoClamp(x + lift + sh, lo, hi)), last = g[g.length - 1], e = endG !== undefined ? endG : atmoClamp(last + choice([1, -1]), lo, hi); return mk(H.r1.concat([[16, 8], [24, 8]]), g.concat([e, atmoClamp(e - choice([1, 2]), lo, hi)])); };
+    const q1 = hkReal(H.r1.concat([[16, 8], [24, 8]]), q(0).map(e => e.g), ch.slice(0, 2), lo, hi);
+    const q2 = hkReal(H.r1.concat([[16, 8], [24, 8]]), q(1).map(e => e.g), ch.slice(2, 4), lo, hi);
+    const q3 = mk([[0, 4], [4, 4], [8, 8], [16, 6], [22, 2], [24, 4], [28, 4]], [pkG - 3, pkG - 2, pkG, pkG - 1, pkG - 2, pkG - 3, pkG - 4]);
+    const dom = hkSet(ch[7]).filter(x => [4, 1, 6].includes(x)), e4 = hkSnap(1, dom.length ? dom : hkSet(ch[7]), lo, hi);
+    const q4 = mk([[0, 4], [4, 4], [8, 4], [12, 4], [16, 8]], [pkG - 4, pkG - 5, pkG - 6, pkG - 7, e4 + (e4 < 2 ? 7 : 0) - (e4 + 7 - 5 > 0 && e4 > 3 ? 0 : 0)].map(x => atmoClamp(x, lo, hi)));
+    q4[4].g = hkSnap(q4[4].g, dom.length ? dom : hkSet(ch[7]), lo, hi);
+    return [q1, q2, q3, q4];
+}
+async function composeHook(cont) {
+    pushHistory();
+    const hist = ctlSeeded() ? [] : (() => { try { return JSON.parse(localStorage.getItem(HOOK_HIST) || '[]'); } catch (_) { return []; } })();
+    const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    const prevN = cont ? melody.filter(n => n.hookData).pop() : null;
+    let prevD = null; try { prevD = prevN ? JSON.parse(prevN.hookData) : null; } catch (_) { prevD = null; }
+    let prev = prevN ? String(prevN.hook).split('|') : null;
+    if (cont && !prev && melody.length) { try { const k = detectKey(melody.filter(n => n.layer !== 'drums').slice(0, 600)); prev = [k.tonic, k.minor ? 'minor' : 'major', (melody[0] && melody[0].bpm) || 100, '', '', '']; } catch (_) { prev = null; } }
+    const guestOf = s => (s ? s.split('+').filter(k => ROCK_MIX[k] && moodProfiles[k] && !['hook', 'rock', 'phonk'].includes(k)) : []);
+    const guests = prev && !moodChosen ? guestOf(prev[3]) : currentStyles.filter(k => ROCK_MIX[k] && !['hook', 'rock', 'phonk'].includes(k));
+    const mixKey = guests.slice().sort().join('+');
+    /* характер: весёлый, тёплый или чудаковатый — по примесям и случаю */
+    const cw = { playful: 3, warm: 3, quirky: 1.4 };
+    guests.forEach(m => { const v = MOOD_VEC[m]; if (!v) return; if (v.val < 0) cw.quirky += 1.5; if (v.en < 0.3) cw.warm += 1.5; if (v.en > 0.55) cw.playful += 1.5; });
+    const char = prev && HK_CHAR[prev[4]] ? prev[4] : pickW(cw), CH = HK_CHAR[char];
+    const w = Object.assign({}, CH.modes);
+    guests.forEach(m => { const mm = MOOD_MODE[m] || {}, tot = Object.values(mm).reduce((a, b) => a + b, 0) || 1; for (const k in mm) { const kk = k === 'phrygian' || k === 'harmmin' ? 'minor' : k; if (FAR_SCALE[kk]) w[kk] = (w[kk] || 0) + mm[k] / tot * 3 / guests.length; } });
+    const mode = ctl.mode !== 'auto' && FAR_SCALE[ctl.mode] ? ctl.mode : prev && FAR_SCALE[prev[1]] ? prev[1] : pickW(w);
+    const lastT = hist.length ? hist[hist.length - 1].tonic : -1;
+    const tonic = ctl.tonic !== 'auto' ? (+ctl.tonic) % 12 : prev ? (+prev[0]) % 12 : choice([0, 2, 3, 5, 7, 8, 9, 10].filter(t => t !== lastT));
+    const gb = guests.length ? guests.reduce((a, m) => a + (moodProfiles[m].bpmBase || 100), 0) / guests.length : 100;
+    const bpm = ctl.tempoManual ? clampN(parseInt($('tempoSlider').value) || 100, 50, 150) : prev ? clampN(Math.round(+prev[2]) || 100, 50, 150) : Math.round(guests.length ? clampN(R(CH.bpm[0], CH.bpm[1]) * 0.7 + gb * 0.3, 60, 140) : R(CH.bpm[0], CH.bpm[1]));
+    const beat = 60 / bpm, six = beat / 4, barT = beat * 4, scale = FAR_SCALE[mode], minorish = mode === 'minor' || mode === 'dorian';
+    const sd = d => scale[hkMod(d)] + 12 * Math.floor(d / 7);
+    const fixTok = t => (mode === 'lydian' && t === 3 ? 1 : t);
+    const pi = prev && prev[5] !== '' && HK_PROG[minorish ? 'min' : 'maj'][+prev[5]] ? +prev[5] : Math.floor(Math.random() * HK_PROG[minorish ? 'min' : 'maj'].length);
+    const C = HK_PROG[minorish ? 'min' : 'maj'][pi].map(fixTok), CBm = {};
+    const chordOf = t => (t === 'iv' ? [5, 8, 12] : [sd(t), sd(t + 2), sd(t + 4)]);
+    const H = prevD && prevD.g1 ? prevD : hkMakeHook({ C, past: hist.flatMap(h => h.sig ? [h.sig] : []), pick: chance(0.6) });
+    /* инструменты */
+    const inst = (layer, want) => { const mine = singleInstFor(layer) || manualInstFor(layer); if (mine) return mine; return instAllowed(want, layer) ? want : pickAllowedFor('hook', layer); };
+    const okList = (list, layer) => { const a = list.filter(id => instAllowed(id, layer)); return a.length ? choice(a) : list[0]; };
+    const gLead = inst('melody', okList(CH.lead, 'melody')), gBass = inst('bass', okList(CH.bass, 'bass')), gComp = inst('harmony', okList(CH.comp, 'harmony')), gPad = inst('harmony', instAllowed('warm_ambient', 'harmony') ? 'warm_ambient' : okList(CH.comp, 'harmony'));
+    const gDeco = inst('decoration', okList(CH.deco.filter(x => x !== gLead), 'decoration')), decoLocked = !!(singleInstFor('decoration') || manualInstFor('decoration'));
+    const KIT = { kick: 'kick_acoustic', rim: 'snare_rim', hat: 'shaker' }; for (const p in KIT) KIT[p] = forcedDrum(KIT[p]);
+    function forcedDrum(id) { const mine = singleInstFor('drums') || manualInstFor('drums'); if (mine) return mine; return instAllowed(id, 'drums') ? id : allowedDrumFor(id === 'kick_acoustic' ? 'kick' : id === 'snare_rim' ? 'rim' : 'hat'); }
+    const gMel = m => decoLocked ? null : (ROCK_MIX[m].mel.find(id => instAllowed(id, 'decoration')) || null), gPd = m => decoLocked ? null : (ROCK_MIX[m].pad.find(id => instAllowed(id, 'decoration')) || null);
+    /* форма под длину */
+    const range = targetSecRange(), target = Math.round(R(range[0], range[1]) / barT), limit = Math.max(target * 1.04, 10);
+    const total = a => a.reduce((s, x) => s + x[1], 0);
+    let secs = cont ? [['A2', 8], ['outro', 2]] : [['A', 8], ['outro', 2]];
+    const pair = a => { const b = a.slice(); b.splice(b.length - 1, 0, ['B', 8], ['A3', 8]); return b; };
+    const steps = cont ? [pair, pair] : [s => [['intro', 2]].concat(s), pair, s => { const b = s.slice(); const i = b.findIndex(x => x[0] === 'A'); b.splice(i + 1, 0, ['A2', 8]); return b; }, pair];
+    steps.forEach(st => { const n = st(secs); if (total(n) <= limit) secs = n; });
+    for (let g = 0; g < 4 && total(secs) < target * 0.9 && total(secs) + 16 <= limit; g++) secs = pair(secs);
+    const cut = chance(0.3), lastA3 = secs.map(x => x[0]).lastIndexOf('A3'), lift = secs.filter(x => x[0] === 'A3').length >= 2 && chance(0.7) ? 2 : 0;
+    const leadBase = 60 + tonic, lowBase = 36 + tonic, energy = currentEnergy, out = [];
+    const pickLead = H.pick ? beat : 0;
+    let tCur = cont ? melody.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), 0) : pickLead;
+    const t00 = tCur;
+    let label = '', sectionType = '';
+    const add = (midi, t, dur, instrument, layer, vf, echo, drum) => {
+        if (!instrument || !(dur > 0)) return;
+        const pc = ((midi % 12) + 12) % 12, vol = layerVolumes[layer] !== undefined ? layerVolumes[layer] : 1;
+        out.push({ note: drum || (NAMES[pc] + '3'), octave: drum ? 0 : Math.floor(midi / 12) - 4, instrument, layer, startTimeOffsetSeconds: Math.max(0, t + R(-0.01, 0.01)), durationSeconds: dur, duration: dur / beat, bpm,
+                   volumeFactor: clampN(Math.max(vf, 0.2) * vol * R(0.96, 1.04), 0.1, 0.85), echo: echo || (char === 'warm' ? 'space' : 'short'), sectionLabel: label, section: sectionType });
+    };
+    const maxG = e => Math.max(...e.map(x => x.g));
+    /* исполнение фразы с «душой»: дуга громкости, акцент на вершине, длинная каденция, лёгкая задержка в конце */
+    const playPhrase = (ev, t0, tr, gain, ins, layer, opt) => {
+        opt = opt || {}; const real = ev.filter(e => !e.pick), top = real.length ? maxG(real) : 0, topIx = real.findIndex(e => e.g === top), n = real.length;
+        ev.forEach(e => {
+            const idx = real.indexOf(e), rel = e.pick ? 0 : idx / Math.max(1, n - 1), arc = e.pick ? -0.04 : 0.04 * Math.sin(Math.PI * Math.min(1, rel * 1.1));
+            const peak = idx === topIx ? 0.07 : 0, lastN = idx === n - 1, beatAcc = !e.pick && e.o % 8 === 0 ? 0.03 : 0;
+            const vf = clampN((0.46 + energy * 0.14 + arc + peak + beatAcc) * gain * (opt.soft || 1), 0.26, 0.72);
+            const staccato = char === 'playful' ? (e.d <= 4 ? 0.8 : 0.95) : char === 'quirky' ? (e.d <= 4 ? 0.7 : 0.9) : 1.05;
+            const late = lastN && !opt.noRubato ? 0.02 + Math.random() * 0.02 : e.pick ? -0.01 : 0;
+            if (opt.grace && idx === topIx && !e.pick && chance(0.5)) add(leadBase + tr + sd(e.g - 1) + (opt.shift || 0), t0 + e.o * six - six * 0.9, six * 0.9, ins, layer, vf * 0.7, opt.echo);
+            add(leadBase + tr + sd(e.g) + (opt.shift || 0), t0 + e.o * six + late, Math.max(six, e.d * six * staccato * (lastN ? 1.12 : 1)), ins, layer, vf, opt.echo);
+        });
+    };
+    secs.forEach(([type, bars], si) => {
+        label = HK_RU[type]; sectionType = type;
+        const isLast = si === secs.length - 1, tr = lift && si >= lastA3 && lastA3 >= 0 ? lift : 0, gm = guests.length ? guests[si % guests.length] : null, gp = guests.length ? guests[(si + 1) % guests.length] : null;
+        const full = type === 'A2' || type === 'B' || type === 'A3', gainS = type === 'intro' ? 0.7 : type === 'A' ? 0.9 : type === 'A2' ? 1 : type === 'A3' ? 1.1 : type === 'outro' ? 0.8 : 1;
+        const chords = type === 'B' ? (CBm[si] = CBm[si] || choice(HK_BPROG[minorish ? 'min' : 'maj']).map(fixTok)) : C;
+        for (let b = 0; b < bars; b++) {
+            const t0 = tCur + b * barT, tok = type === 'outro' ? (b === bars - 1 ? 0 : C[7 - (1 - b)] === undefined ? 0 : C[6]) : type === 'intro' ? C[b === 0 ? 0 : 3] : chords[b % 8], tones = chordOf(tok), r = tones[0] % 12;
+            const last = isLast && b === bars - 1, grow = type === 'B' ? 0.9 + 0.2 * (b / 8) : 1, lowS = lowBase + tr + r;
+            /* аккомпанемент: свой ритм у каждого характера */
+            if (ctl.perm.bass) {
+                if (char === 'warm') add(lowS, t0, barT * (last && cut ? 0.5 : 0.96), gBass, 'bass', 0.42 * gainS * grow, 'short');
+                else if (char === 'playful') { add(lowS, t0, beat * 0.85, gBass, 'bass', 0.46 * gainS * grow, 'short'); if (!(last && cut)) add(lowBase + tr + tones[2] % 12 - (tones[2] % 12 > 7 ? 12 : 0) + 12 * 0, t0 + beat * 2, beat * 0.85, gBass, 'bass', 0.4 * gainS * grow, 'short'); }
+                else [0, 2, 0, 2].forEach((k, i) => (i < 1 || !(last && cut)) && add(lowBase + tr + tones[k] % 12 + (i === 2 ? 12 : 0), t0 + i * beat, beat * 0.8, gBass, 'bass', (0.42 - (i % 2) * 0.04) * gainS * grow, 'short'));
+            }
+            if (ctl.perm.harmony && type !== 'outro' || (ctl.perm.harmony && type === 'outro' && b === bars - 1)) {
+                if (char === 'warm') {
+                    const pat = [0, 2, 1, 2, 0, 2, 1, 2];
+                    pat.forEach((k, i) => (type !== 'intro' || b === 0 || i % 2 === 0) && add(leadBase + tr - 12 + tones[k] + (i === 3 || i === 7 ? 12 : 0), t0 + i * beat * 0.5, beat * 0.9, gComp, 'harmony', (0.3 + (i % 4 === 0 ? 0.04 : 0)) * gainS, 'space'));
+                    if (full) tones.forEach((t, k) => add(leadBase + tr - 12 + t, t0, barT * 0.98, gPad, 'harmony', 0.2 - k * 0.01, 'space'));
+                } else {
+                    const stabs = char === 'playful' ? [1, 3] : [1.5, 3.5];
+                    stabs.forEach(sb => tones.forEach((t, k) => add(leadBase + tr - 12 + t, t0 + sb * beat, beat * 0.4, gComp, 'harmony', 0.3 * gainS * grow - k * 0.015, 'short')));
+                }
+            }
+            if (ctl.perm.drums && char !== 'warm' && full && !(type === 'outro')) {
+                add(0, t0, beat * 0.3, KIT.kick, 'drums', 0.36, 'none', 'C3'); add(0, t0 + beat * 2, beat * 0.3, KIT.kick, 'drums', 0.32, 'none', 'C3');
+                add(0, t0 + beat, beat * 0.3, KIT.rim, 'drums', 0.26, 'none', 'E3'); add(0, t0 + beat * 3, beat * 0.3, KIT.rim, 'drums', 0.26, 'none', 'E3');
+                if (energy > 0.4 || type === 'A3') for (let h = 0; h < 8; h++) add(0, t0 + h * beat * 0.5 + (h % 2 ? beat * 0.02 : 0), beat * 0.2, KIT.hat, 'drums', h % 2 ? 0.14 : 0.2, 'none', 'G3');
+            }
+            /* вступление: подсказка ритма мотива во втором такте */
+            if (type === 'intro' && b === 1 && ctl.perm.melody) playPhrase(hkPhrase(H, 'P1', [C[0], C[1]]).filter(e => !e.pick && e.o < 14).slice(0, 3), t0 - barT * 0.0, tr, 0.6, gLead, 'melody', { noRubato: true });
+            if (type === 'A3' && b % 8 === 7 && ctl.perm.deco && last === false) {}
+            /* хвост */
+            if (type === 'outro' && ctl.perm.melody) {
+                if (b === 0) { const head = hkPhrase(H, 'P1', [C[0], C[1]]).filter(e => !e.pick).slice(0, 4).map(e => ({ ...e, o: Math.round(e.o * 1.5), d: Math.round(e.d * 1.5) })); playPhrase(head, t0, tr, 0.75, gLead, 'melody', { noRubato: true }); }
+                else add(leadBase + tr + sd(0), t0, cut ? beat * 0.6 : barT * 2.6, gLead, 'melody', cut ? 0.46 : 0.36, cut ? 'short' : 'space');
+            }
+            if (type === 'outro' && b === bars - 1 && ctl.perm.bass && !cut) add(lowBase + tr + sd(0) - 0, t0, barT * 2.6, gBass, 'bass', 0.36, 'space');
+        }
+        /* мелодия секции */
+        if (ctl.perm.melody && type !== 'intro' && type !== 'outro') {
+            const ph = type === 'B' ? hkContrast(H, chords) : ['P1', 'P2', 'P3', 'P4'].map((k, i) => hkPhrase(H, k, [chords[i * 2], chords[i * 2 + 1]]));
+            ph.forEach((ev, i) => {
+                const pt = tCur + i * 2 * barT, g = (type === 'A' ? 0.9 : type === 'A2' ? 1 : type === 'B' ? 0.95 + i * 0.05 : 1.1);
+                playPhrase(ev, pt, tr, g, gLead, 'melody', { grace: type === 'A3', soft: type === 'A' ? 0.92 : 1 });
+                const real = ev.filter(e => !e.pick), endO = real[real.length - 1].o + real[real.length - 1].d;
+                if (ctl.perm.deco && !decoLocked || ctl.perm.deco && gDeco) {
+                    if ((type === 'A2' || type === 'A3') && gDeco) real.forEach(e => e.d >= 6 && e !== real[real.length - 1] && add(leadBase + tr + sd(hkSnap(e.g - 2, hkSet(chords[i * 2 + (e.o >= 16 ? 1 : 0)]), -4, 9)), pt + e.o * six, e.d * six * 0.95, gGuestCounter(gm, gDeco), 'decoration', 0.3 * g, 'space'));
+                    if (type === 'A3' && gDeco) real.forEach(e => e.d >= 4 && add(leadBase + tr + 12 + sd(e.g), pt + e.o * six + 0.006, e.d * six * 0.9, gDeco, 'decoration', 0.2, 'space'));
+                    if ((type === 'A' ? i === 3 : i % 2 === 1) && endO <= 26 && gDeco) real.slice(-2).forEach((e, k) => add(leadBase + tr + 12 + sd(e.g), pt + (endO + 2 + k * 2) * six, six * 3, gDeco, 'decoration', 0.22, 'cathedral'));
+                    if (type === 'B' && i === 3 && gDeco) [0, 1, 2, 3, 4, 5].forEach(k => add(leadBase + tr + 12 + sd(5 + k), pt + barT * 2 - six * (7 - k), six * 1.6, gDeco, 'decoration', 0.2 + k * 0.02, 'space'));
+                }
+            });
+            if (ctl.perm.deco && gp && full && gPd(gp)) for (let b = 0; b < bars; b += 2) chordOf(chords[b]).forEach(t => add(leadBase + tr - 12 + t, tCur + b * barT, barT * 1.9, gPd(gp), 'decoration', 0.22, 'space'));
+        }
+        tCur += bars * barT;
+        function gGuestCounter(g, d) { return g && gMel(g) ? gMel(g) : d; }
+    });
+    if (!out.length) { setStatus('ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».'); return; }
+    const meta = [tonic, mode, bpm, mixKey, char, pi].join('|');
+    masterPass(out);
+    out.forEach(n => { if ((layerVolumes[n.layer] === undefined ? 1 : layerVolumes[n.layer]) === 1) n.volumeFactor = clampN(n.volumeFactor, 0.2, 0.74); n.moodColor = STYLE_COLORS.hook; n.origin = 'ai'; n.hook = meta; });
+    out.sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds); out[out.length - 1].hookData = JSON.stringify(H);
+    melody = (cont ? melody.concat(out) : out).sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    lastEndingNoteRefs = [];
+    $('tempoSlider').value = bpm; $('bpmValue').textContent = bpm; $('tempoSlider').dispatchEvent(new Event('input'));
+    $('chordBadge').textContent = C.slice(0, 4).map(t => t === 'iv' ? NAMES[(tonic + 5) % 12] + 'm' : NAMES[(tonic + sd(t)) % 12]).join(' - ');
+    hist.push({ tonic, mode, sig: H.sig, pi }); if (!ctlSeeded()) { try { localStorage.setItem(HOOK_HIST, JSON.stringify(hist.slice(-25))); } catch (_) {} }
+    markDirty(); updateMelodyDisplay(); renderAnalysis();
+    const len = tCur - t00, lab = ['hook'].concat(guests).map(k => moodProfiles[k].label).join(' + '), CHR = { playful: 'весёлый', warm: 'тёплый', quirky: 'чудаковатый' };
+    aiThoughts([...(guests.length ? [`Смешал: ${lab}.`] : []), `Напев: ${NAMES[tonic]}, ${MODE_RU[mode] || mode}, ${bpm} BPM, характер — ${CHR[char]}.`, `Форма: ${secs.map(s => HK_RU[s[0]]).join(' → ')}.`,
+        `Готово: ${out.length} нот, ${Math.floor(len / 60)}:${String(Math.floor(len % 60)).padStart(2, '0')}. Нажмите «Играть». Следующий «Напев» будет другой.`]);
+    setStatus(`Готово: «${lab}», ${bpm} BPM. Нажмите «Играть».`);
+}
+
+/* рок ли, фонк ли: что сейчас сочиняем */
+const specialKind = () => currentStyles.includes('phonk') ? 'phonk' : currentStyles.includes('rock') ? 'rock' : currentStyles.includes('hook') ? 'hook' : currentStyles.includes('haze') ? 'haze' : currentStyles.includes('far') ? 'far' : null;
+const specialContext = () => specialKind() || (!moodChosen ? (melody.some(n => n.phonk) ? 'phonk' : melody.some(n => n.rock) ? 'rock' : melody.some(n => n.hook) ? 'hook' : melody.some(n => n.haze) ? 'haze' : melody.some(n => n.far) ? 'far' : null) : null);
+function composeSpecial(cont, kind) { const k = kind || specialKind(); return k === 'phonk' ? composePhonk(cont) : k === 'hook' ? composeHook(cont) : k === 'haze' ? composeHaze(cont) : k === 'far' ? composeFar(cont) : composeRock(cont); }
+const rockContext = () => !!specialContext();
+
+async function composePhonk(cont) {
+    pushHistory();
+    const hist = ctlSeeded() ? [] : phHist();
+    const lastP = cont ? melody.filter(n => n.phonk).reduce((m, n) => (!m || n.startTimeOffsetSeconds >= m.startTimeOffsetSeconds ? n : m), null) : null;
+    let prev = lastP ? phMetaParse(lastP.phonk) : null;
+    if (cont && !prev && melody.length) {                                         // фонк продолжает чужой трек: тональность и темп берём из него
+        try { const k = detectKey(melody.filter(n => n.layer !== 'drums').slice(0, 600)); const b = (melody[0] && melody[0].bpm) || 0;
+            prev = { sub: null, tonic: k.tonic, mode: k.minor ? 'minor' : 'major', bpm: clampN(Math.round(b || 140), 60, 220), mix: [], rock: false, t0: 0, secs: [] }; } catch (_) { prev = null; }
+    }
+    const picked = currentStyles.filter(m => m !== 'phonk' && m !== 'rock'), usePrevMix = lastP && !moodChosen && !currentStyles.includes('phonk');
+    const others = usePrevMix ? prev.mix : picked, rock = usePrevMix ? prev.rock : currentStyles.includes('rock');
+    const tStart = cont ? melody.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), 0) : 0;
+    const r = phonkBuild({ cont, prev: prev && prev.sub !== undefined ? prev : null, others, rock, hist, t0: tStart });
+    if (!r.notes.length) { setStatus('ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».'); return; }
+    const metaStr = phMetaStr(r.meta);
+    r.notes.forEach(n => { n.moodColor = STYLE_COLORS.phonk; n.origin = 'ai'; n.phonk = metaStr; });
+    melody = (cont ? melody.concat(r.notes) : r.notes).sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    lastEndingNoteRefs = [];
+    const bpm = r.meta.bpm;
+    $('tempoSlider').value = bpm; $('bpmValue').textContent = bpm; $('tempoSlider').dispatchEvent(new Event('input'));
+    $('chordBadge').textContent = r.info.prog.slice(0, 4).map(n => ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][phMod(r.meta.tonic + n, 12)] + '5').join(' - ');
+    hist.push({ sub: r.meta.sub, tonic: r.meta.tonic, hook: r.info.hookSig, bass: r.info.bassSig, kick: r.info.kick });
+    if (!ctlSeeded()) { try { localStorage.setItem(PHONK_HIST, JSON.stringify(hist.slice(-40))); } catch (_) {} }
+    markDirty(); updateMelodyDisplay(); renderAnalysis();
+    const len = r.dur, label = ['phonk'].concat(r.meta.mix, r.meta.rock ? ['rock'] : []).map(k => moodProfiles[k].label).join(' + ');
+    aiThoughts([...r.thoughts, `Готово: ${r.notes.length} нот, ${Math.floor(len / 60)}:${String(Math.floor(len % 60)).padStart(2, '0')}. Нажмите «Играть». Следующий фонк будет другим.`]);
+    setStatus(`Готово: «${label}», ${bpm} BPM. Нажмите «Играть».`);
+}
+
+/* ---------- точечная правка фонк-трека: пересобираем выбранные слои в тех же частях ---------- */
+function phonkEditLayers(notes, elements, intensity, locks, sectionKeys, filterOn) {
+    const jobs = [['bass', 'bass', 'bass'], ['drums', 'drums', 'drums'], ['melody', 'melody', 'melody'], ['chords', 'harmony', 'chords'], ['atmosphere', 'decoration', 'effects']];
+    const secMap = { intro: 'intro', build: 'intro', drop: 'chorus', drop2: 'chorus', var: 'chorus', break: 'chorus', end: 'outro' };
+    let result = notes.slice(), changed = false;
+    const metas = [...new Set(notes.filter(n => n.phonk).map(n => n.phonk))];
+    metas.forEach(ms => {
+        const meta = phMetaParse(ms); if (!meta) return;
+        const fresh = phonkBuild({ fixed: meta, others: meta.mix, rock: meta.rock, hist: [], t0: meta.t0 });
+        const barT = 240 / meta.bpm; let t = meta.t0;
+        meta.secs.forEach(sec => {
+            const a = t, b = t + sec.bars * barT; t = b;
+            if (filterOn && !sectionKeys.includes(secMap[sec.type])) return;
+            jobs.forEach(([key, layer, lock]) => {
+                if (!elements.has(key) || locks.has(lock) || (key === 'chords' && locks.has('mood')) || Math.random() > intensity) return;
+                result = result.filter(n => !(n.phonk === ms && n.layer === layer && n.role !== 'atmo' && n.startTimeOffsetSeconds >= a - 0.001 && n.startTimeOffsetSeconds < b - 0.001));
+                fresh.notes.filter(n => n.layer === layer && n.startTimeOffsetSeconds >= a - 0.001 && n.startTimeOffsetSeconds < b - 0.001).forEach(n => { result.push({ ...n, moodColor: STYLE_COLORS.phonk, origin: 'ai', phonk: ms }); });
+                changed = true;
+            });
+        });
+    });
+    return { result, changed };
+}
+function phonkSwapInstruments(result, intensity, sectionKeys, filterOn) {
+    const swap = {}; let changed = false;
+    result.slice().forEach(n => {
+        if (!n || !n.phonk || !n.layer || n.layer === 'drums') return;
+        const manual = manualInstFor(n.layer); if (manual && n.instrument === manual) return;
+        if (Math.random() > intensity) return;
+        if (!(n.layer in swap)) swap[n.layer] = pickAllowedFor('phonk', n.layer);
+        const best = swap[n.layer];
+        if (best && best !== n.instrument && !/^(phonk_kick|phonk_clap|impact_hit|riser|reverse_swell|phonk_tape_stop)$/.test(n.instrument)) { result[result.indexOf(n)] = { ...n, instrument: best }; changed = true; }
+        else if (!best && !instAllowed(n.instrument, n.layer)) { result[result.indexOf(n)] = null; changed = true; }
+    });
+    return changed;
+}
+
 
 /* ======================================================
    V2.0 — INSTRUMENT_MAPPING
@@ -3897,6 +5458,34 @@ const rockContext = () => currentStyles.includes('rock') || (!moodChosen && melo
    Если для стиля нет записи — используется happy как fallback.
 ====================================================== */
 const INSTRUMENT_MAPPING = {
+    hook: {
+        bass:       ['velvet_bass', 'double_bass', 'synth_bass'],
+        harmony:    ['acoustic_guitar', 'nylon_guitar', 'ukulele', 'harp'],
+        melody:     ['marimba', 'music_box', 'celesta', 'realpiano'],
+        decoration: ['music_box', 'kalimba', 'vibraphone', 'celesta'],
+        drums:      ['kick_acoustic', 'snare_rim', 'shaker']
+    },
+    haze: {
+        bass:       ['haze_sub', 'velvet_bass', 'warm_ambient'],
+        harmony:    ['haze_pad', 'warm_ambient', 'felt_keys'],
+        melody:     ['haze_piano', 'felt_keys', 'celesta'],
+        decoration: ['haze_bell', 'haze_pluck', 'music_box', 'moon_chime'],
+        drums:      ['shaker', 'kick_acoustic', 'hi_hat_closed']
+    },
+    far: {
+        bass:       ['far_felt_piano', 'warm_ambient', 'realpiano'],
+        harmony:    ['far_sine_pad', 'warm_ambient', 'ethereal_pad'],
+        melody:     ['far_felt_piano', 'realpiano', 'celesta'],
+        decoration: ['far_pluck', 'far_hush', 'music_box', 'glass_pad'],
+        drums:      ['shaker', 'kick_acoustic', 'hi_hat_closed']
+    },
+    phonk: {
+        bass:       ['phonk_808', 'synth_bass_deep', 'fm_bass', 'wobble_bass'],
+        harmony:    ['dark_ambient', 'space_pad', 'glass_pad', 'choir_ohh'],
+        melody:     ['phonk_cowbell', 'vibraphone', 'digital_bell', 'music_box'],
+        decoration: ['phonk_vocal_chop', 'choir_ohh', 'choir_ahh', 'glass_pad'],
+        drums:      ['phonk_kick', 'phonk_clap', 'hi_hat_closed']
+    },
     rock: {
         bass:       ['rock_bass', 'synth_bass', 'double_bass'],
         harmony:    ['rock_rhythm_guitar', 'rock_mute_guitar', 'distortion_guitar', 'electric_clean'],
@@ -4095,7 +5684,7 @@ function enforceInst(id, layer) {
 }
 
 /* ---------- новые тембры: выбор по музыкальной роли и характеру ---------- */
-const ATMO_CALM = { calm:1, lullaby:1, sad:0.9, nostalgic:0.9, mysterious:0.9, romantic:0.85, folk:0.55, scary:0.45, jazz:0.35, happy:0.3, epic:0.15, drive:0.04, crazy:0.04, drive_epic:0.04, rock:0 };
+const ATMO_CALM = { calm:1, lullaby:1, sad:0.9, nostalgic:0.9, mysterious:0.9, romantic:0.85, folk:0.55, scary:0.45, jazz:0.35, happy:0.3, epic:0.15, drive:0.04, crazy:0.04, drive_epic:0.04, rock:0, phonk:0.02, far:1, haze:0.95, hook:0.4 };
 const ATMO_CHANCE = { melody:0.75, harmony:0.75, bass:0.7, decoration:0.7 };
 const atmoFit = (id, moods) => moods.filter(m => ATMO[id].moods.includes(m)).length / Math.max(1, moods.length);
 function atmoWeighted(list, moods) {
@@ -4757,6 +6346,9 @@ function buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol, velocity) {
     } else if (ROCK[inst]) {
         buildRockNodes(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources);
 
+    } else if (PHONK[inst]) {
+        buildPhonkNodes(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources);
+
     } else if (isStudio(inst)) {
         buildAnyStudio(ctx, inst, freq, startAt, durSec, vol, velocity, output, sources);
 
@@ -4958,7 +6550,7 @@ function buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol, velocity) {
     return { output, sources };
 }
 
-function scheduleNoteOnBus(ctx, bus, note, startAt) {
+function scheduleNoteOnBus(ctx, bus, note, startAt, timeline) {
     const baseFreq = noteFrequencies[note.note];
     if (!baseFreq) return [];
     const octave = note.octave !== undefined ? note.octave : 0;
@@ -4968,7 +6560,16 @@ function scheduleNoteOnBus(ctx, bus, note, startAt) {
     const inst = note.instrument || 'realpiano';
 
     const velocity = note.volumeFactor !== undefined ? note.volumeFactor : 1;   // сила ноты без общей громкости
-    const { output, sources } = buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol, velocity);
+    if (PHONK[inst]) phonkNoteCtx = { note };
+    const built = buildInstrumentNodes(ctx, inst, freq, startAt, durSec, vol, velocity);
+    phonkNoteCtx = null;
+    const sources = built.sources; let output = built.output;
+    /* фонк: фильтр вступления (один фильтр на ноту) и «насос» от бочки (один узел громкости на ноту) */
+    if (note.lp > 0) { const lf = ctx.createBiquadFilter(); lf.type = 'lowpass'; lf.frequency.value = Math.min(20000, note.lp); lf.Q.value = 0.9; output.connect(lf); output = lf; }
+    if (timeline && phonkKicks.length && Number.isFinite(note.startTimeOffsetSeconds) && (inst === 'phonk_808' || (note.phonk && (note.layer === 'harmony' || note.layer === 'decoration') && durSec > 0.5))) {
+        const dk = ctx.createGain(); output.connect(dk); output = dk;
+        phonkDuck(ctx, dk, startAt, startAt + durSec + 0.1, startAt - note.startTimeOffsetSeconds, inst === 'phonk_808' ? 0.28 : 0.4);
+    }
 
     /* ====== V3.0: СТЕРЕО-ШИРИНА ======
        У каждого слоя своё "место" в панораме (бас и мелодия — по центру,
@@ -5101,11 +6702,11 @@ function playMelody(mel, ready) {
         return;
     }
     stopAllMusic();
-    if (!ready && (realMissing(mel).length || rockMissing(mel).length)) {
+    if (!ready && (realMissing(mel).length || rockMissing(mel).length || phonkMissing(mel).length)) {
         const token = playToken;
         getAudioCtx().resume();
         setStatus('Загружаю реалистичные звуки…');
-        Promise.all([realEnsure(mel, 12000), new Promise(r => setTimeout(r, 30)).then(() => rockPrepare(mel))]).then(() => { if (token === playToken) playMelody(mel, true); });
+        Promise.all([realEnsure(mel, 12000), new Promise(r => setTimeout(r, 30)).then(() => rockPrepare(mel)).then(() => phonkPrepare(mel))]).then(() => { if (token === playToken) playMelody(mel, true); });
         return;
     }
     const ctx = getAudioCtx();
@@ -5131,6 +6732,7 @@ function playMelody(mel, ready) {
        прозвучать в ближайшие доли секунды. Тогда объём работы за один
        тик не зависит от общего размера мелодии. */
     const queue = mel.slice().sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    phonkIndexKicks(queue);
     const startAt = ctx.currentTime + 0.25;
     let totalEnd = 0;
     queue.forEach(n => { totalEnd = Math.max(totalEnd, n.startTimeOffsetSeconds + n.durationSeconds); });
@@ -5144,7 +6746,7 @@ function playMelody(mel, ready) {
         while (qi < queue.length && queue[qi].startTimeOffsetSeconds <= horizon) {
             const n = queue[qi++];
             const t = Math.max(ctx.currentTime + 0.004, startAt + n.startTimeOffsetSeconds);
-            const nodes = scheduleNoteOnBus(ctx, liveBus, n, t);
+            const nodes = scheduleNoteOnBus(ctx, liveBus, n, t, true);
             activeSources.push(...nodes);
             const delayMs = Math.max(0, (t - ctx.currentTime)) * 1000;
             const aId = setTimeout(() => triggerAnimation(n.note, n.moodColor || moodProfiles[currentStyles[0]].color), delayMs);
@@ -5657,6 +7259,7 @@ function detectStyleFromUserNotes(userNotes) {
     const noteSet = new Set(userNotes.map(n => n.note));
     let bestKey = currentStyles[0], bestScore = -1;
     for (const [key, profile] of Object.entries(moodProfiles)) {
+        if (key === 'phonk' || key === 'far' || key === 'haze' || key === 'hook') continue;
         const poolSet = new Set();
         profile.chordProgression.forEach(ch => ch.notes.forEach(n => poolSet.add(n)));
         let overlap = 0;
@@ -5775,7 +7378,7 @@ function aiGenerateFull() {
         adoptMood(refNotes);
     }
     if (mode === 'normal' && !moodChosen) pickFreshMoods();
-    if (mode === 'normal' && currentStyles.includes('rock')) { composeRock(melody.length > 0); return; }
+    if (mode === 'normal' && specialKind()) { composeSpecial(melody.length > 0); return; }
     const profile = prepareAiProfile(mode === 'normal');
 
     /* Реплика для каждого режима */
@@ -6089,7 +7692,7 @@ function createKeyboard() {
 /* ======================================================
    MOOD GRID
 ====================================================== */
-const STYLE_COLORS = { happy: '#f2c200', sad: '#78909c', crazy: '#e0218a', calm: '#43b581', epic: '#7b3fc4', nostalgic: '#ee8a1c', mysterious: '#2f5bd0', romantic: '#f06f9b', scary: '#5d1212', jazz: '#a8672a', lullaby: '#a78bda', drive: '#f4511e', folk: '#8bb83a', drive_epic: '#b71c1c', rock: '#e53935' };
+const STYLE_COLORS = { happy: '#f2c200', sad: '#78909c', crazy: '#e0218a', calm: '#43b581', epic: '#7b3fc4', nostalgic: '#ee8a1c', mysterious: '#2f5bd0', romantic: '#f06f9b', scary: '#5d1212', jazz: '#a8672a', lullaby: '#a78bda', drive: '#f4511e', folk: '#8bb83a', drive_epic: '#b71c1c', rock: '#e53935', phonk: '#8e24aa', far: '#8fb8ad', haze: '#c4a77d', hook: '#f0a63c' };
 function buildMoodGrid() {
     const grid = document.getElementById('moodGrid');
     grid.innerHTML = '';
@@ -6106,9 +7709,12 @@ function buildMoodGrid() {
             /* Мультивыбор: клик переключает стиль в наборе выбранных.
                Можно выбрать сразу несколько — ИИ смешает их характеры
                в один трек. Нельзя снять последний оставшийся выбор. */
+            const firstPick = !moodChosen && currentStyles.length === 1 && currentStyles[0] === 'happy' && key !== 'happy';
             moodChosen = true;
             const idx = currentStyles.indexOf(key);
-            if (idx !== -1) {
+            if (firstPick) {
+                currentStyles = [key];           // первый клик заменяет настроение по умолчанию, следующие добавляют
+            } else if (idx !== -1) {
                 if (currentStyles.length > 1) currentStyles.splice(idx, 1);
             } else {
                 currentStyles.push(key);
@@ -6464,6 +8070,7 @@ async function renderMelodyToBuffer(mel, volume, onProgress) {
     totalTime += TAIL;
     const totalSamples = Math.ceil(totalTime*SR);
     if (realMissing(sorted).length) { if (onProgress) onProgress(0, totalTime, 'Загружаю реалистичные звуки…'); await realEnsure(sorted); }
+    await phonkPrepare(sorted);
     const outL = new Float32Array(totalSamples);
     const outR = new Float32Array(totalSamples);
     const numChunks = Math.ceil(totalTime/CHUNK);
@@ -6479,7 +8086,8 @@ async function renderMelodyToBuffer(mel, volume, onProgress) {
             const off = new OfflineAudioContext(2, cSamples, SR);
             const bus = buildBus(off);
             bus.masterVolume = volume;
-            chunk.forEach(n=>scheduleNoteOnBus(off,bus,n,0.12+n.startTimeOffsetSeconds-ws));
+            phonkIndexKicks(sorted);
+            chunk.forEach(n=>scheduleNoteOnBus(off,bus,n,0.12+n.startTimeOffsetSeconds-ws,true));
             const buf = await off.startRendering();
             const L=buf.getChannelData(0), R=buf.numberOfChannels>1?buf.getChannelData(1):L;
             const offset=Math.floor(ws*SR), copyLen=Math.min(L.length,totalSamples-offset);
@@ -6710,14 +8318,41 @@ function applyTargetedEdit(elements, intensity, locks, opts) {
     if (elements.size === 0) { setStatus('Выбери хотя бы один элемент для изменения.'); return false; }
 
     const targetMelody = opts.sourceMelody ? JSON.parse(JSON.stringify(opts.sourceMelody)) : melody.slice();
-    const profile = getEffectiveProfile();
+    let profile = getEffectiveProfile();
+    const farN = targetMelody.find(n => n.far);
+    if (farN && !targetMelody.some(n => n.phonk)) {
+        const f = String(farN.far).split('|'), t = +f[0] || 0, sc = FAR_SCALE[f[1]] || FAR_SCALE.major, NM = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+        const nn = m => NM[m % 12] + (Math.floor(m / 12) - 1), sdd = d => sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
+        const prog = [0, 3, 4, 0].map(d => { const m0 = 48 + (t + sdd(d)) % 12, i3 = sdd(d + 2) - sdd(d), i5 = sdd(d + 4) - sdd(d);
+            return { root: NM[m0 % 12] + (i3 === 3 ? 'm' : ''), label: NM[m0 % 12] + (i3 === 3 ? 'm' : ''), notes: [m0, m0 + i3, m0 + i5, m0 + 12].map(nn) }; });
+        profile = { ...profile, chordProgression: prog, bpmBase: +f[2] || profile.bpmBase };
+        COMP.reset(profile); COMP.key = { tonic: t, minor: f[1] === 'minor' || f[1] === 'dorian', mode: f[1], scale: sc.map(x => (x + t) % 12) };
+    }
+    const hkN = targetMelody.find(n => n.hook);
+    if (hkN && !targetMelody.some(n => n.phonk)) {                      // «Напев»: профиль и тональность из метаданных трека
+        const f = String(hkN.hook).split('|'), t = +f[0] || 0, sc = FAR_SCALE[f[1]] || FAR_SCALE.major, mn = f[1] === 'minor' || f[1] === 'dorian', NM = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+        const nn = m => NM[m % 12] + (Math.floor(m / 12) - 1), sdd = d => sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
+        const toks = (HK_PROG[mn ? 'min' : 'maj'][+f[5]] || HK_PROG[mn ? 'min' : 'maj'][0]).slice(0, 4).map(tk => (f[1] === 'lydian' && tk === 3 ? 1 : tk));
+        const prog = toks.map(tk => { const tn = tk === 'iv' ? [5, 8, 12] : [sdd(tk), sdd(tk + 2), sdd(tk + 4)], m0 = 48 + (t + tn[0]) % 12, i3 = tn[1] - tn[0], i5 = tn[2] - tn[0], lb = NM[m0 % 12] + (i3 === 3 ? 'm' : '');
+            return { root: lb, label: lb, notes: [m0, m0 + i3, m0 + i5, m0 + 12].map(nn) }; });
+        profile = { ...profile, chordProgression: prog, bpmBase: +f[2] || profile.bpmBase };
+        COMP.reset(profile); COMP.key = { tonic: t, minor: mn, mode: f[1], scale: sc.map(x => (x + t) % 12) };
+    }
     const bpm = targetMelody[0].bpm || profile.bpmBase;
     const beat = 60 / bpm;
-    const blocks = reconstructTimeline(profile, bpm);
+    const hazeN = targetMelody.find(n => n.haze), hm = hazeN && !targetMelody.some(n => n.phonk) ? hazeMetaParse(hazeN.haze) : null;
+    if (hm) {                                                   // «Дымка»: профиль и тональность из метаданных трека, чтобы правка не падала на пустом COMP.profile
+        const sc = MODE_SC[hm.mode] || MODE_SC.major, NM = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], nn = m => NM[m % 12] + (Math.floor(m / 12) - 1);
+        const prog = HAZE_FAM[hm.fam].map(([deg, ext]) => { const c = hazeChord(sc, deg, ext), m0 = 48 + (hm.tonic + c[0]) % 12, nm = NM[m0 % 12] + (c[1] - c[0] === 3 ? 'm' : ''); return { root: nm, label: nm, notes: c.map(x => nn(m0 + x - c[0])) }; });
+        profile = { ...profile, chordProgression: prog, bpmBase: hm.bpm };
+        COMP.reset(profile); COMP.key = { tonic: hm.tonic, minor: sc.includes(3), mode: hm.mode, scale: hazeKeyScale(hm) };
+    }
+    const isPhonk = targetMelody.some(n => n.phonk), isHaze = !isPhonk && !!hm, isOwn = isPhonk || isHaze;
+    const blocks = isOwn ? [] : reconstructTimeline(profile, bpm);
     /* V2.0: кривая энергии считает прогресс от общей длительности трека —
        без этого в точечной правке (не в основной генерации) она решила
        бы, что весь трек уже "в конце" (t0 в секундах > 1). */
-    profile.__trackDuration = blocks.length ? blocks[blocks.length - 1].t1 : 1;
+    if (!isOwn) profile.__trackDuration = blocks.length ? blocks[blocks.length - 1].t1 : 1;
 
     const structureLocked = locks.has('structure');
     const sectionKeys = ['intro','chorus','outro'].filter(s => elements.has(s));
@@ -6734,7 +8369,9 @@ function applyTargetedEdit(elements, intensity, locks, opts) {
     let result = targetMelody.slice();
     let changed = false;
 
-    layerJobs.forEach(job => {
+    if (isPhonk) { const pr = phonkEditLayers(result, elements, intensity, locks, sectionKeys, sectionFilterActive); result = pr.result; changed = pr.changed; }
+    else if (isHaze) { const pr = hazeEditLayers(result, elements, intensity, locks, sectionKeys, sectionFilterActive); result = pr.result; changed = pr.changed; }
+    else layerJobs.forEach(job => {
         if (!elements.has(job.key)) return;
         if (locks.has(job.lock)) return;
         if (job.extraLock && locks.has(job.extraLock)) return;
@@ -6760,7 +8397,9 @@ function applyTargetedEdit(elements, intensity, locks, opts) {
        в затронутой области, с вероятностью = интенсивность. V2.3:
        если для слоя явно выбран инструмент (userSelectedInstruments) —
        он никогда не меняется, даже при точечной правке. */
-    if (elements.has('instruments') && !locks.has('instruments')) {
+    if (isPhonk && elements.has('instruments') && !locks.has('instruments')) { if (phonkSwapInstruments(result, intensity)) changed = true; }
+    else if (isHaze && elements.has('instruments') && !locks.has('instruments')) { if (hazeSwapInstruments(result, intensity)) changed = true; }
+    else if (elements.has('instruments') && !locks.has('instruments')) {
         const style = currentStyles[0], swap = {};
         result.slice().forEach(n => {
             if (!n.layer) return;
@@ -7923,6 +9562,7 @@ function invertSelectedNotes() {
         const idx = pitchIndex(n.note);
         const mirrored = Math.round(center*2 - idx);
         n.note = PR_PITCHES[Math.max(0, Math.min(PR_PITCHES.length-1, mirrored))];
+        if (n.glide) n.glide = -n.glide; if (n.slideIn) n.slideIn = -n.slideIn;   // скольжение 808 зеркалится вместе с высотой
     });
     markDirty(); updateMelodyDisplay(); renderAnalysis(); scheduleRender();
 }
@@ -9623,12 +11263,12 @@ const MODE_PROG = {
 const MOOD_MODE = { happy: { major: 6, mixolydian: 2, lydian: 1 }, sad: { minor: 7, dorian: 2, phrygian: 1 }, crazy: { lydian: 3, phrygian: 2, major: 2, minor: 2 }, calm: { major: 4, lydian: 3, dorian: 2, mixolydian: 1 },
     epic: { minor: 5, dorian: 3, phrygian: 2, lydian: 1 }, nostalgic: { major: 3, mixolydian: 3, lydian: 2, minor: 1, dorian: 1 }, mysterious: { phrygian: 4, minor: 3, dorian: 2, lydian: 1 },
     romantic: { major: 4, lydian: 2, minor: 2, dorian: 1 }, scary: { phrygian: 4, minor: 4 }, jazz: { dorian: 4, mixolydian: 3, major: 2, minor: 2 }, lullaby: { major: 5, lydian: 3, mixolydian: 1 },
-    drive: { minor: 5, dorian: 3, phrygian: 1 }, folk: { major: 4, mixolydian: 4, dorian: 2 }, drive_epic: { minor: 5, phrygian: 2, dorian: 3 }, rock: { minor: 5, mixolydian: 3, dorian: 1 } };
+    drive: { minor: 5, dorian: 3, phrygian: 1 }, folk: { major: 4, mixolydian: 4, dorian: 2 }, drive_epic: { minor: 5, phrygian: 2, dorian: 3 }, rock: { minor: 5, mixolydian: 3, dorian: 1 }, phonk: { phrygian: 5, minor: 4, dorian: 1 }, far: { major: 4, lydian: 4, dorian: 2, mixolydian: 2, minor: 1 }, haze: { major: 4, lydian: 2, mixolydian: 2, dorian: 0.8, minor: 0.4 }, hook: { major: 5, mixolydian: 3, lydian: 2, dorian: 2, minor: 1.5 } };
 const MOOD_BASS = { calm: { pedal: 3, rootfifth: 3 }, lullaby: { pedal: 4, rootfifth: 2 }, sad: { pedal: 3, rootfifth: 3, walk: 1 }, romantic: { rootfifth: 3, walk: 2, pedal: 2 }, happy: { rootfifth: 2, pulse: 2, sync: 3, eighths: 1 },
-    folk: { rootfifth: 3, pulse: 2, sync: 2 }, drive: { pulse: 3, eighths: 4, sync: 2 }, drive_epic: { eighths: 4, pulse: 3 }, rock: { eighths: 5, pulse: 2 }, crazy: { eighths: 3, sync: 3, pulse: 2 }, epic: { pedal: 1, eighths: 3, pulse: 3, rootfifth: 1 },
+    folk: { rootfifth: 3, pulse: 2, sync: 2 }, drive: { pulse: 3, eighths: 4, sync: 2 }, drive_epic: { eighths: 4, pulse: 3 }, rock: { eighths: 5, pulse: 2 }, phonk: { sync: 5, pedal: 2, pulse: 1 }, far: { pedal: 5, rootfifth: 2 }, haze: { pedal: 5, rootfifth: 1 }, hook: { rootfifth: 4, pulse: 2, pedal: 1 }, crazy: { eighths: 3, sync: 3, pulse: 2 }, epic: { pedal: 1, eighths: 3, pulse: 3, rootfifth: 1 },
     jazz: { walk: 6, sync: 1 }, nostalgic: { rootfifth: 3, walk: 2, sync: 2 }, mysterious: { pedal: 4, rootfifth: 2, pulse: 1 }, scary: { pedal: 4, pulse: 2, rootfifth: 1 } };
 const MOOD_HARM = { calm: { arpUp: 3, arpDown: 2, alberti: 2, block: 2 }, lullaby: { arpUp: 3, alberti: 3, arpDown: 2 }, sad: { block: 3, arpUp: 2, random: 1 }, romantic: { arpUp: 3, block: 2, alberti: 2 },
-    happy: { random: 2, alberti: 3, arpUp: 2 }, folk: { alberti: 3, arpUp: 2, random: 1 }, drive: { block: 3, random: 2 }, drive_epic: { block: 4, arpUp: 2 }, rock: { block: 5 }, crazy: { random: 3, arpDown: 2, alberti: 1 },
+    happy: { random: 2, alberti: 3, arpUp: 2 }, folk: { alberti: 3, arpUp: 2, random: 1 }, drive: { block: 3, random: 2 }, drive_epic: { block: 4, arpUp: 2 }, rock: { block: 5 }, phonk: { block: 3, arpDown: 2 }, far: { arpUp: 3, block: 2, alberti: 1 }, haze: { block: 3, arpUp: 1, alberti: 1 }, hook: { arpUp: 3, alberti: 2, block: 2 }, crazy: { random: 3, arpDown: 2, alberti: 1 },
     epic: { block: 4, arpUp: 2 }, jazz: { block: 3, arpUp: 2, random: 2 }, nostalgic: { arpUp: 2, alberti: 2, block: 2 }, mysterious: { arpDown: 3, arpUp: 2, block: 2 }, scary: { arpDown: 3, block: 2, random: 1 } };
 const SEVENTH_MOODS = ['jazz', 'romantic', 'nostalgic', 'calm', 'mysterious'];
 const pickW = w => { let t = 0; for (const k in w) t += w[k]; let r = Math.random() * t; for (const k in w) { r -= w[k]; if (r <= 0) return k; } return Object.keys(w)[0]; };
@@ -9777,7 +11417,7 @@ const DEV_RU = { diminish: 'ускорение мотива', fragment: 'пов�
 
 /* ---------- Продолжить в стиле написанной музыки (и заодно улучшить ваши ноты) ---------- */
 function aiContinueSmart() {
-    if (rockContext()) { composeRock(true); return; }
+    { const sk = specialContext(); if (sk) { composeSpecial(true, sk); return; } }
     const mel = melody.filter(n => n.layer === 'melody' || !n.layer);
     if (mel.length < 3) { aiGenerateFull(); return; }
     pushHistory();
@@ -9870,7 +11510,11 @@ const MOOD_VEC = {                      // валентность, энерги�
     scary: { val: -.8, en: .5, ten: 1, bri: .2, den: .5, spa: .8 }, jazz: { val: .3, en: .5, ten: .55, bri: .55, den: .65, spa: .4 },
     lullaby: { val: .6, en: .08, ten: .05, bri: .55, den: .2, spa: .5 }, drive: { val: 0, en: .9, ten: .6, bri: .6, den: .8, spa: .2 },
     folk: { val: .5, en: .5, ten: .2, bri: .6, den: .55, spa: .3 }, drive_epic: { val: .1, en: .95, ten: .8, bri: .65, den: .85, spa: .6 },
-    rock: { val: .1, en: .9, ten: .6, bri: .65, den: .7, spa: .35 }
+    rock: { val: .1, en: .9, ten: .6, bri: .65, den: .7, spa: .35 },
+    phonk: { val: -.55, en: .92, ten: .8, bri: .45, den: .8, spa: .4 },
+    far: { val: .5, en: .1, ten: .05, bri: .6, den: .15, spa: .95 },
+    haze: { val: .45, en: .12, ten: .08, bri: .4, den: .12, spa: .3 },
+    hook: { val: .55, en: .5, ten: .2, bri: .65, den: .4, spa: .35 }
 };
 const MODE_POS = { lydian: [.7, .1], major: [.6, .2], mixolydian: [.3, .3], dorian: [0, .4], minor: [-.5, .35], phrygian: [-.6, .7], harmmin: [-.5, .8] };
 const SEC_RU = { intro: 'Вступление', verse: 'Куплет', prechorus: 'Предприпев', chorus: 'Припев', bridge: 'Бридж', breakdown: 'Брейк', drop: 'Кульминация', interlude: 'Проигрыш', outro: 'Концовка', A: 'Часть A', B: 'Часть B', C: 'Часть C', D: 'Часть D' };
@@ -10133,7 +11777,7 @@ function styleAnchor(notes, beat) {
 ====================================================== */
 async function composeSongInner() {
     if (!moodChosen && ctl.perm.autoMood) pickFreshMoods();
-    if (currentStyles.includes('rock')) return composeRock(false);
+    if (specialKind()) return composeSpecial(false);
     pushHistory();
     const H = ctlSeeded() ? [] : histLoad(), log = { progTried: 0, progBest: null, evals: 0, mel: [] };
     const profile = prepareAiProfile(false), moods = currentStyles.slice();
