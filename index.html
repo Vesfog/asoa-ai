@@ -1418,6 +1418,7 @@ I18N_X.forEach(r => I18N.push(r));
  ['Нарастание','Build-up','铺垫'],['Дроп','Drop','Drop 高潮'],['Вариация','Variation','变奏'],['Второй дроп','Second drop','第二次 Drop'],['Брейк','Break','间奏'],
  ['Фонк: ','Phonk: ','Phonk：'],['дрифт-фонк','drift phonk','漂移 Phonk'],['агрессивный фонк','aggressive phonk','激进 Phonk'],['бразильский фонк','Brazilian phonk','巴西 Phonk'],['мемфис-фонк','Memphis phonk','孟菲斯 Phonk'],['мелодичный фонк','melodic phonk','旋律 Phonk']
 ].forEach(r => I18N.push(r));
+[["Один рояль", "Lone piano", "独奏钢琴"], ["Туман", "Mist", "薄雾"], ["Первые шаги", "First steps", "最初的脚步"], ["Тема", "Theme", "主题"], ["Тема возвращается", "Theme returns", "主题再现"], ["Другой голос", "Another voice", "另一个声音"], ["Вторая тема", "Second theme", "第二主题"], ["Тишина", "Quiet", "宁静"], ["Подъём", "Climb", "攀升"], ["Полёт", "Flight", "飞翔"], ["Пробуждение", "Awakening", "苏醒"], ["Засыпание", "Falling asleep", "入睡"], ["Последний зов", "Last call", "最后的呼唤"], ["Застывший воздух", "Still air", "静止的空气"], ["Характер", "Character", "性格"], ["Пауз в мелодии", "Melody rests", "旋律留白"], ["Диапазон мелодии", "Melody range", "旋律音域"], ["Столкновения с мелодией", "Clashes with melody", "与旋律的冲突"]].forEach(r => { if (!I18N.some(x => x[0] === r[0])) I18N.push(r); });
 [['Даль','Far','远方'],['Тихое пианино, воздух и долгие паузы','Quiet piano, air and long pauses','安静的钢琴、空气感与长长的停顿'],['Даль: ','Far: ','远方：'],
  ['Тишина','Silence','静默'],['Затухание','Fade-out','渐弱'],['Раскрытие','Bloom','绽放'],['Следующая «Даль» будет другой.','The next Far will be different.','下一首「远方」会不一样。']
 ].forEach(r => I18N.push(r));
@@ -2384,6 +2385,7 @@ function addPreset(category, name, id, overrides) {
     ['Harmonium',      { wave:'triangle', unison:2, detuneCents:8, attack:0.07, decay:0.1, sustain:0.75, release:0.5, noiseMix:0.1, noiseFilterType:'bandpass', noiseFilterFreq:700, ampScale:0.18 }],
     ['Pump Organ',     { wave:'sawtooth', unison:1, attack:0.05, decay:0.08, sustain:0.7, release:0.4, filterType:'lowpass', filterMul:2.6, ampScale:0.16 }],
     ['Accordion',      { wave:'sawtooth', unison:2, detuneCents:5, attack:0.03, decay:0.1, sustain:0.8, release:0.3, filterType:'bandpass', filterMul:4, filterQ:1.2, ampScale:0.17 }],
+    ['Jazz Organ',     { wave:'square', unison:2, detuneCents:5, attack:0.006, decay:0.14, sustain:0.8, release:0.12, filterType:'lowpass', filterMul:4.5, noiseMix:0.03, ampScale:0.14 }],
 ].forEach(([name,p],i) => addPreset('organ', name, slugify(name), p));
 
 /* ====== 3. СИНТЕЗАТОРЫ (~15) ====== */
@@ -2416,6 +2418,10 @@ function addPreset(category, name, id, overrides) {
     ['Ukulele',         { wave:'triangle', unison:1, attack:0.002, decay:0.35, sustain:0.1, release:0.25, filterType:'lowpass', filterMul:6, ampScale:0.2 }],
     ['Banjo',           { wave:'square', unison:1, attack:0.001, decay:0.25, sustain:0.08, release:0.15, filterType:'bandpass', filterMul:6, filterQ:1.5, ampScale:0.17 }],
     ['Jazz Guitar',     { wave:'triangle', unison:1, attack:0.003, decay:0.5, sustain:0.28, release:0.3, filterType:'lowpass', filterMul:3.0, noiseMix:0.04, ampScale:0.2 }],
+    ['Overdriven Guitar',   { wave:'sawtooth', unison:2, detuneCents:6, attack:0.004, decay:0.3, sustain:0.5, release:0.15, filterType:'lowpass', filterMul:4, noiseMix:0.05, ampScale:0.16 }],
+    ['Electric Bass Finger',{ wave:'triangle', unison:1, attack:0.006, decay:0.3, sustain:0.4, release:0.2, filterType:'lowpass', filterMul:2.6, subOsc:true, subGain:0.3, ampScale:0.26 }],
+    ['Electric Bass Pick',  { wave:'sawtooth', unison:1, attack:0.004, decay:0.2, sustain:0.45, release:0.15, filterType:'lowpass', filterMul:3.4, subOsc:true, subGain:0.25, ampScale:0.24 }],
+    ['Slap Bass',           { wave:'sawtooth', unison:1, attack:0.002, decay:0.14, sustain:0.2, release:0.1, filterType:'lowpass', filterMul:5, subOsc:true, subGain:0.2, ampScale:0.24 }],
 ].forEach(([name,p],i) => addPreset('guitar', name, slugify(name), p));
 
 /* ====== 5. СТРУННЫЕ И ОРКЕСТР (~10) ====== */
@@ -2431,6 +2437,7 @@ function addPreset(category, name, id, overrides) {
     ['Orchestra Swell',   { wave:'sawtooth', unison:4, detuneCents:12, attack:0.5, decay:0.2, sustain:0.85, release:0.8, filterType:'lowpass', filterMul:3.4, ampScale:0.14 }],
     ['Solo Violin 2',   { wave:'sawtooth', unison:2, detuneCents:4, attack:0.07, decay:0.1, sustain:0.78, release:0.35, vibratoRate:5.5, vibratoDepth:7, filterType:'lowpass', filterMul:3.6, ampScale:0.17 }],
     ['Upright Bass',    { wave:'triangle', unison:1, attack:0.012, decay:0.28, sustain:0.28, release:0.22, filterType:'lowpass', filterMul:2.4, subOsc:true, subGain:0.35, noiseMix:0.04, ampScale:0.27 }],
+    ['Fretless Bass',   { wave:'triangle', unison:1, attack:0.012, decay:0.3, sustain:0.45, release:0.25, filterType:'lowpass', filterMul:2.2, subOsc:true, subGain:0.3, noiseMix:0.03, ampScale:0.26 }],
 ].forEach(([name,p],i) => addPreset('strings', name, slugify(name), p));
 
 /* ====== 6. ДУХОВЫЕ (~10) ====== */
@@ -2448,6 +2455,10 @@ function addPreset(category, name, id, overrides) {
     ['Tenor Sax',       { wave:'sawtooth', unison:1, attack:0.035, decay:0.1, sustain:0.72, release:0.28, filterType:'bandpass', filterMul:2.7, filterQ:1.7, noiseMix:0.1, noiseFilterType:'bandpass', noiseFilterFreq:1800, ampScale:0.19 }],
     ['Baritone Sax',    { wave:'sawtooth', unison:1, attack:0.045, decay:0.12, sustain:0.72, release:0.3, filterType:'bandpass', filterMul:2.1, filterQ:1.5, noiseMix:0.1, noiseFilterType:'bandpass', noiseFilterFreq:1300, ampScale:0.2 }],
     ['Muted Trumpet',   { wave:'sawtooth', unison:1, attack:0.025, decay:0.08, sustain:0.7, release:0.2, filterType:'bandpass', filterMul:4.4, filterQ:3.4, noiseMix:0.04, ampScale:0.15 }],
+    ['Soprano Sax',     { wave:'sawtooth', unison:1, attack:0.03, decay:0.08, sustain:0.72, release:0.22, filterType:'bandpass', filterMul:4.2, filterQ:2.1, noiseMix:0.09, noiseFilterType:'bandpass', noiseFilterFreq:3000, ampScale:0.17 }],
+    ['Brass Section',   { wave:'sawtooth', unison:3, detuneCents:7, attack:0.04, decay:0.1, sustain:0.75, release:0.25, filterType:'lowpass', filterMul:3.2, noiseMix:0.03, ampScale:0.14 }],
+    ['Harmonica',       { wave:'square', unison:2, detuneCents:8, attack:0.04, decay:0.06, sustain:0.78, release:0.2, filterType:'bandpass', filterMul:3.4, filterQ:1.6, noiseMix:0.12, noiseFilterType:'highpass', noiseFilterFreq:2400, ampScale:0.15 }],
+    ['Bassoon',         { wave:'sawtooth', unison:1, attack:0.045, decay:0.1, sustain:0.72, release:0.28, filterType:'bandpass', filterMul:2.2, filterQ:1.8, noiseMix:0.06, ampScale:0.2 }],
 ].forEach(([name,p],i) => addPreset('brass', name, slugify(name), p));
 
 /* ====== 7. ЭЛЕКТРОННЫЕ (~8) ====== */
@@ -2852,6 +2863,24 @@ function atmoAirInput(ctx, bus) {
     return (bus.air = input);
 }
 
+/* Большой мягкий зал: длинный тёмный хвост с небольшой предзадержкой. */
+function hallInput(ctx, bus) {
+    if (bus.hall) return bus.hall;
+    const st = atmoStore(ctx);
+    if (!st.hallIr) {
+        const sr = ctx.sampleRate, len = Math.floor(sr * 4), pre = Math.floor(sr * 0.028), ir = ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+            const d = ir.getChannelData(ch), r = atmoRng(4177 + ch); let lp = 0;
+            for (let i = pre; i < len; i++) { const x = (i - pre) / (len - pre); lp += (0.42 - 0.34 * x) * ((r() * 2 - 1) - lp); d[i] = lp * Math.exp(-4.6 * x) * (1 - x) * Math.min(1, (i - pre) / (sr * 0.03)); }
+        }
+        st.hallIr = ir;
+    }
+    const input = ctx.createGain(), conv = ctx.createConvolver(), wet = ctx.createGain();
+    conv.buffer = st.hallIr; wet.gain.value = 0.9;
+    input.connect(conv); conv.connect(wet); wet.connect(bus.master || bus.dry);
+    return (bus.hall = input);
+}
+
 /* Общий уровень каждого тембра — подобран по замерам, чтобы стоять вровень со старыми. */
 const ATMO_LEVEL = { moon_chime:0.2, felt_keys:0.25, breath_flute:0.2, rosewood_pluck:0.3, amber_synth:0.34, dawn_pad:0.54, ghost_glass:0.5, velvet_bass:0.22, clay_drops:0.27 };
 
@@ -2911,6 +2940,17 @@ realVariant('baritone_sax', 'baritone_sax', 's', {});
 realVariant('muted_trumpet', 'muted_trumpet', 's', {});
 realVariant('upright_bass', 'acoustic_bass', 'k', {});
 realVariant('jazz_guitar', 'electric_guitar_jazz', 'k', {});
+/* ещё джаз и рок: настоящие GM-записи */
+realVariant('soprano_sax', 'soprano_sax', 's', {});
+realVariant('brass_section', 'brass_section', 's', {});
+realVariant('jazz_organ', 'percussive_organ', 's', {});
+realVariant('harmonica', 'harmonica', 's', {});
+realVariant('bassoon', 'bassoon', 's', {});
+realVariant('fretless_bass', 'fretless_bass', 'k', {});
+realVariant('overdriven_guitar', 'overdriven_guitar', 's', {});
+realVariant('electric_bass_finger', 'electric_bass_finger', 'k', {});
+realVariant('electric_bass_pick', 'electric_bass_pick', 'k', {});
+realVariant('slap_bass', 'slap_bass_1', 'k', {});
 ['realpiano', 'warm_grand', 'bright_piano', 'honky_tonk_piano'].forEach(id => { REAL_MAP[id].grand = true; });
 REAL_MAP.honky_tonk_piano.layers = [[1, 0.75, 0, -11, -0.25], [1, 0.75, 0.006, 13, 0.25]];
 const GRAND_BASE = 'https://tonejs.github.io/audio/salamander/';   // записи рояля через каждые полтора тона
@@ -3181,7 +3221,7 @@ function realAir(id) {
     if (/^sf_/.test(id)) return ({ sf_piano: 0.15, sf_strings: 0.26, sf_violin: 0.22, sf_cello: 0.16, sf_brass: 0.2, sf_trumpet: 0.17, sf_choir: 0.3, sf_bassoon: 0.1, sf_box: 0.2, sf_wobble: 0.16, sf_pluck: 0.08 })[id] || 0.15;
     if (DRUMS[id]) return /kick/.test(id) ? 0 : 0.08;
     const c = instrumentCategory(id);
-    if (/bass|tuba|didgeridoo/.test(id) || id === 'impact_hit') return /double_bass|upright_bass|tuba/.test(id) ? 0.05 : id === 'impact_hit' ? 0.1 : 0;
+    if (/bass|tuba|didgeridoo/.test(id) || id === 'impact_hit') return /double_bass|upright_bass|fretless_bass|electric_bass|slap_bass|tuba/.test(id) ? 0.05 : id === 'impact_hit' ? 0.1 : 0;
     if (/^chiptune/.test(id)) return 0.02;
     if (REAL_MAP[id]) return c === 'choir' ? 0.2 : 0.13;
     return c === 'pad' || c === 'fx' || /crystal|digital_bell/.test(id) ? 0.18 : 0.09;
@@ -3838,9 +3878,15 @@ const ROCK = {
     rock_rhythm_guitar: { name: 'Rock Rhythm Guitar', strings: [[0, 1], [7, 0.85], [12, 0.6]], secs: 2.8, t60: 7, damp: 0.22, drive: 9, takes: 2, rel: 0.09, air: 0.04, level: 0.2 },
     rock_mute_guitar:   { name: 'Rock Palm Mute',     strings: [[0, 1], [7, 0.8], [12, 0.35]], secs: 0.6, t60: 0.34, damp: 0.46, drive: 11, takes: 2, rel: 0.04, air: 0.02, level: 0.2 },
     rock_lead_guitar:   { name: 'Rock Lead Guitar',   strings: [[0, 1]], secs: 4, t60: 9, damp: 0.18, drive: 14, takes: 1, rel: 0.16, air: 0.13, level: 0.2, vibrato: [5.6, 24], bend: 70 },
-    rock_bass:          { name: 'Rock Bass',          strings: [[0, 1]], secs: 2.8, t60: 6, damp: 0.42, drive: 2.2, takes: 1, rel: 0.07, air: 0, level: 0.2, bass: true }
+    rock_bass:          { name: 'Rock Bass',          strings: [[0, 1]], secs: 2.8, t60: 6, damp: 0.42, drive: 2.2, takes: 1, rel: 0.07, air: 0, level: 0.2, bass: true },
+    /* новые: тот же Карплус–Стронг, другой «аппарат» — кранч, овердрайв-соло, чистый звук, бас пальцами и медиатором */
+    rock_crunch_guitar:  { name: 'Rock Crunch Guitar',  strings: [[0, 1], [7, 0.85], [12, 0.5]], secs: 2.8, t60: 7.5, damp: 0.2, drive: 4.6, takes: 2, rel: 0.09, air: 0.05, level: 0.2 },
+    rock_overdrive_lead: { name: 'Rock Overdrive Lead', strings: [[0, 1]], secs: 4, t60: 10, damp: 0.16, drive: 6, takes: 1, rel: 0.16, air: 0.14, level: 0.2, vibrato: [5.2, 20], bend: 60 },
+    rock_clean_guitar:   { name: 'Rock Clean Guitar',   strings: [[0, 1], [12, 0.1]], secs: 3.2, t60: 6, damp: 0.14, drive: 1.1, takes: 2, rel: 0.12, air: 0.07, level: 0.2, clean: true },
+    rock_pick_bass:      { name: 'Rock Pick Bass',      strings: [[0, 1]], secs: 2.6, t60: 5, damp: 0.3, drive: 3.4, takes: 1, rel: 0.06, air: 0, level: 0.2, bass: true },
+    rock_finger_bass:    { name: 'Rock Finger Bass',    strings: [[0, 1]], secs: 3, t60: 6.5, damp: 0.5, drive: 1.5, takes: 1, rel: 0.09, air: 0, level: 0.2, bass: true }
 };
-const ROCK_LEVEL = {"rock_rhythm_guitar":0.161,"rock_mute_guitar":0.291,"rock_lead_guitar":0.143,"rock_bass":0.109};
+const ROCK_LEVEL = {"rock_rhythm_guitar":0.161,"rock_mute_guitar":0.291,"rock_lead_guitar":0.143,"rock_bass":0.109,"rock_crunch_guitar":0.16,"rock_overdrive_lead":0.162,"rock_clean_guitar":0.163,"rock_pick_bass":0.111,"rock_finger_bass":0.105};
 Object.keys(ROCK).forEach(id => addPreset('guitar', ROCK[id].name, id, { wave: 'sawtooth', attack: 0.004, decay: 0.3, sustain: 0.5, release: 0.15, filterType: 'lowpass', filterMul: 5, ampScale: 0.16 }));
 
 /* простые фильтры по всему буферу */
@@ -3890,7 +3936,7 @@ function rockRender(id, midi, layer, take, sr) {
     for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * norm * P.drive + bias) - off;       // первый каскад, чуть асимметричный
     if (!P.bass) {
         rockBiquad(x, osr, 'lp', 6500, 0.7); rockBiquad(x, osr, 'hp', 110, 0.7);
-        for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * 2.2);
+        if (!P.clean) for (let i = 0; i < len; i++) x[i] = Math.tanh(x[i] * 2.2);   // clean: чистый канал без второго каскада
         rockBiquad(x, osr, 'hp', 85, 0.8); rockBiquad(x, osr, 'peak', 130, 1.1, 3); rockBiquad(x, osr, 'peak', 440, 1, -4);
         rockBiquad(x, osr, 'peak', 2300, 1.2, 4); rockBiquad(x, osr, 'lp', 4600, 0.9); rockBiquad(x, osr, 'lp', 5600, 0.6);
     } else { rockBiquad(x, osr, 'lp', 2600, 0.7); rockBiquad(x, osr, 'hp', 38, 0.7); }
@@ -4366,8 +4412,10 @@ async function composeRock(cont) {
         const mine = singleInstFor(layer) || manualInstFor(layer); if (mine) return mine;
         return instAllowed(want, layer) ? want : pickAllowedFor('rock', layer);
     };
-    const gOpen = inst('harmony', 'rock_rhythm_guitar'), gMute = inst('harmony', 'rock_mute_guitar'), gClean = inst('harmony', 'electric_clean');
-    const gLead = inst('melody', 'rock_lead_guitar'), gBass = inst('bass', 'rock_bass');
+    /* вариант «аппарата» выбирается от тональности, темпа и поджанра (без случайных чисел): ноты те же, звук разный */
+    const rv = (tonic * 5 + Math.round(bpm / 3) + subKey.length * 2) % 4, warm = ['classic', 'blues', 'ballad', 'alt'].includes(subKey), loud = ['punk', 'hard', 'heavy'].includes(subKey);
+    const gOpen = inst('harmony', warm && rv % 2 === 1 ? 'rock_crunch_guitar' : 'rock_rhythm_guitar'), gMute = inst('harmony', 'rock_mute_guitar'), gClean = inst('harmony', (subKey === 'ballad' || subKey === 'alt') && rv !== 1 ? 'rock_clean_guitar' : 'electric_clean');
+    const gLead = inst('melody', ['classic', 'blues', 'ballad'].includes(subKey) && rv >= 2 ? 'rock_overdrive_lead' : 'rock_lead_guitar'), gBass = inst('bass', loud ? (rv % 2 ? 'rock_pick_bass' : 'rock_bass') : (rv >= 2 ? 'rock_finger_bass' : 'rock_bass'));
     const forced = singleInstFor('drums') || manualInstFor('drums');
     const KIT = { kick: 'kick_acoustic', snare: 'snare', rim: 'snare_rim', hat: 'hi_hat_closed', ohat: 'hi_hat_open', ride: 'ride_cymbal', crash: 'crash_cymbal', tomH: 'tom_high', tomM: 'tom_mid', tomL: 'tom_low' };
     for (const p in KIT) KIT[p] = forced || (instAllowed(KIT[p], 'drums') ? KIT[p] : allowedDrumFor(p));
@@ -6281,57 +6329,454 @@ function sfPlanFor(targetSec, beat, vec, silly) {
     return t || 'AE';
 }
 
+/* ======================================================
+   «МЯГКОЕ ПАДЕНИЕ» 3 — оркестровый композитор в духе музыки из Human: Fall Flat.
+   Ориентиры: фортепиано и симфонические инструменты, спокойная и чуть грустная
+   музыка, перекаты рояля вверх-вниз, струнные, одинокие духовые и один большой подъём.
+   Мелодии и гармонии сочиняются заново из зёрен; чужие темы не используются.
+====================================================== */
+Object.assign(STUDIO, {
+    sf_felt:    { osc: [['sine', 1, -2, 0.8, -0.14], ['tri', 1, 3, 0.28, 0.14], ['sine', 2, 0, 0.13, 0], ['sine', 3, 1, 0.03, 0]], f: ['lowpass', 2.6, 320, 0.5, 2.2, 0.5], env: [0.016, 2.0, 0.04, 1.1], nz: ['lowpass', 0, 0.7, 0.07, 0.04], drift: 3 },
+    sf_epiano:  { osc: [['sine', 1, -4, 0.7, -0.3], ['sine', 1, 4, 0.7, 0.3], ['sine', 4, 0, 0.03, 0]], fm: [1, 1.3, 0.5, 0.12], env: [0.006, 1.6, 0.16, 0.9], trem: [3.8, 0.14] },
+    sf_airpad:  { osc: [...spread('sine', 4, 8, 0.9), ['tri', 2, -4, 0.14, 0.6], ['sine', 3, 5, 0.05, -0.6]], env: [1.6, 1, 0.84, 2.8], vib: [2.6, 6, 0.6], nz: ['bandpass', 4200, 1.6, 0.05, 0], chorus: true },
+    sf_analog:  { osc: [['saw', 1, -6, 0.4, -0.25], ['tri', 1, 6, 0.65, 0.25], ['sine', 0.5, 0, 0.2, 0]], f: ['lowpass', 2.2, 420, 1.6, 2.4, 0.5], env: [0.05, 0.6, 0.55, 0.9], vib: [4.2, 6, 0.4], drift: 6 },
+    sf_glass:   { osc: [['sine', 1, -5, 0.6, -0.7], ['sine', 1, 6, 0.6, 0.7], ['sine', 3.01, 0, 0.09, 0.3]], fm: [2.76, 0.5, 2.0, 0.1], env: [0.9, 1.2, 0.5, 2.4], lfo: [0.17, 300] },
+    sf_marimba: { osc: [['sine', 1, 0, 0.9, 0], ['sine', 4, 0, 0.1, 0.2], ['sine', 9.9, 0, 0.02, -0.2]], env: [0.002, 0.55, 0, 0.4] },
+    sf_bell:    { osc: [['sine', 1, -3, 0.65, -0.3], ['sine', 1, 3, 0.65, 0.3]], fm: [3.5, 1.1, 0.6, 0.04], env: [0.003, 2.2, 0, 1.6] },
+    sf_sbass:   { osc: [['sine', 1, 0, 0.9, 0], ['tri', 1, 3, 0.25, 0], ['sine', 2, 0, 0.12, 0]], f: ['lowpass', 2.6, 90, 0.7, 1.4, 0.3], env: [0.05, 0.5, 0.8, 0.7] },
+    sf_ebass:   { osc: [['tri', 1, -2, 0.7, 0], ['sine', 1, 2, 0.55, 0], ['softsaw', 1, 0, 0.18, 0]], f: ['lowpass', 2.4, 120, 1.1, 3.2, 0.2], env: [0.008, 0.9, 0.25, 0.35] }
+});
+Object.assign(STUDIO_LEVEL, { sf_felt: 0.8, sf_epiano: 0.3, sf_airpad: 0.1, sf_analog: 0.16, sf_glass: 0.13, sf_marimba: 0.55, sf_bell: 0.25, sf_sbass: 0.1, sf_ebass: 0.2 });
+[['keys', 'Fall Felt Piano', 'sf_felt'], ['keys', 'Fall Electric Piano', 'sf_epiano'], ['pad', 'Fall Airy Synth', 'sf_airpad'], ['synth', 'Fall Analog Synth', 'sf_analog'], ['pad', 'Fall Texture', 'sf_glass'], ['keys', 'Fall Mallet', 'sf_marimba'], ['keys', 'Fall Soft Bell', 'sf_bell'], ['synth', 'Fall Synth Bass', 'sf_sbass'], ['synth', 'Fall Round Bass', 'sf_ebass']]
+    .forEach(([cat, name, id]) => addPreset(cat, name, id, { wave: 'sine', attack: 0.01, decay: 0.5, sustain: 0.3, release: 0.8, filterType: 'lowpass', filterMul: 3, ampScale: 0.15 }));
+
+const s2Sub = (seed, key) => sfRng((seed ^ ctlStrHash(String(key))) >>> 0);
+const s2W = (r, w) => sfPW(r, w);
+/* перемешивание без sort(): у sort со случайным сравнением число вызовов не гарантировано и Seed «плывёт» */
+const s2Shuffle = (r, a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+const s2Int = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+
+function s2Chord(sc, deg, color, shift) {
+    const n = d => sc[sfMod(d, 7)] + 12 * Math.floor(d / 7), root = n(deg), rel = k => n(deg + k) - root;
+    const t = rel(2), f = rel(4), sv = rel(6), ni = rel(8), six = rel(5);
+    let iv;
+    switch (color) {
+        case '7': iv = [0, t, f, sv]; break;
+        case '9': iv = [0, t, f, sv, ni === 13 ? 14 : ni]; break;
+        case 'add9': iv = [0, t, f, ni === 13 ? f + 12 : ni]; break;
+        case 'sus2': iv = [0, 2, f, 12]; break;
+        case 'sus4': iv = [0, 5, f, 12]; break;
+        case '6': iv = [0, t, f, six === 8 ? sv : six]; break;
+        case 'open': iv = [0, f, 12, t + 12]; break;
+        case 'quartal': iv = [0, 5, 10, t + 12]; break;
+        default: iv = [0, t, f];
+    }
+    const rs = sfMod(root + (shift || 0), 12);
+    return { deg: sfMod(deg, 7), color: color || 'tri', root: rs, iv, pcs: iv.map(x => sfMod(rs + x, 12)), minor: t === 3 && !/sus|quartal/.test(color || '') };
+}
+/* хроматический аккорд «снаружи» лада */
+function s2Borrow(rootSemi, minor, color) {
+    const t = minor ? 3 : 4, iv = color === '9' ? [0, t, 7, minor ? 10 : 11, 14] : color === '7' ? [0, t, 7, minor ? 10 : 11] : color === 'sus2' ? [0, 2, 7, 12] : [0, t, 7, 14];
+    const rs = sfMod(rootSemi, 12);
+    return { deg: -1, color: color || 'add9', root: rs, iv, pcs: iv.map(x => sfMod(rs + x, 12)), minor, out: true };
+}
+const s2ChLabel = (tonic, c) => SF_NAMES[sfMod(tonic + c.root, 12)] + (c.minor ? 'm' : '') + ({ '7': '7', '9': '9', add9: 'add9', sus2: 'sus2', sus4: 'sus4', '6': '6', open: '', quartal: 'q' }[c.color] || '') + (c.bass !== undefined && c.bass !== c.root ? '/' + SF_NAMES[sfMod(tonic + c.bass, 12)] : '');
+
+/* ---------- сцены: каждая — своя драматургия, темп и любимые инструменты (веса) ---------- */
+const S2_CHAR = {
+    piano:    { ru: 'тихий сон',           bpm: [60, 74],  meter: { '4/4': 5, '3/4': 2 }, tex: { updown: 5, rise: 3, chords: 1 }, peak: 0.55, perc: 0,
+                solo: { warm_grand: 4, violin: 2, cello: 2, flute: 2, oboe: 1, clarinet: 1 }, brass: { french_horn: 5, trumpet: 1, violin: 2 }, color: { harp: 1, celesta: 2, music_box: 2 } },
+    journey:  { ru: 'дорога среди облаков', bpm: [68, 82],  meter: { '4/4': 6, '3/4': 1 }, tex: { updown: 4, pulse: 3, rise: 2 }, peak: 0.95, perc: 0.7,
+                solo: { flute: 4, oboe: 2, violin: 2, clarinet: 2, warm_grand: 1 }, brass: { french_horn: 4, trumpet: 3, trombone: 1 }, color: { harp: 3, celesta: 1, bell: 1 } },
+    trumpet:  { ru: 'одинокая труба',      bpm: [56, 70],  meter: { '4/4': 4, '3/4': 2 }, tex: { chords: 4, rise: 2, updown: 2 }, peak: 0.8, perc: 0.3,
+                solo: { trumpet: 5, french_horn: 3, english_horn: 1, trombone: 1 }, brass: { trumpet: 3, french_horn: 3, trombone: 2 }, color: { harp: 2, bell: 1, vibraphone: 1 } },
+    chamber:  { ru: 'неуклюжая прогулка',  bpm: [82, 100], meter: { '4/4': 4, '3/4': 2 }, tex: { bounce: 5, pulse: 2, updown: 1 }, peak: 0.55, perc: 0.3,
+                solo: { clarinet: 4, oboe: 3, flute: 3, bassoon: 2, muted_trumpet: 1 }, brass: { french_horn: 3, clarinet: 2, trombone: 1 }, color: { celesta: 2, marimba: 2, music_box: 1, nylon_guitar: 2 } },
+    epic:     { ru: 'испытание временем',  bpm: [70, 86],  meter: { '4/4': 1 },           tex: { pulse: 4, updown: 4 }, peak: 1.05, perc: 1,
+                solo: { french_horn: 3, violin: 3, oboe: 2, cello: 2 }, brass: { trumpet: 4, french_horn: 3, trombone: 3 }, color: { harp: 2, bell: 2 } },
+    floating: { ru: 'парение',             bpm: [56, 70],  meter: { '4/4': 3, '3/4': 3 }, tex: { rise: 4, updown: 3, sparse: 2 }, peak: 0.6, perc: 0,
+                solo: { flute: 4, violin: 2, warm_grand: 2, cello: 1, oboe: 1 }, brass: { french_horn: 4, violin: 3, cello: 2 }, color: { harp: 4, celesta: 3, vibraphone: 1, choir_ahh: 1 } }
+};
+const S2_EMO = {
+    calm:      { ru: 'спокойствие',   minor: 0.2,  ch: { piano: 3, floating: 3 } },
+    nostalgia: { ru: 'ностальгия',    minor: 0.55, ch: { piano: 4, trumpet: 2 } },
+    sadness:   { ru: 'светлая грусть', minor: 0.95, ch: { trumpet: 4, piano: 3 } },
+    wonder:    { ru: 'удивление высотой', minor: 0.25, ch: { floating: 4, journey: 3 } },
+    hope:      { ru: 'надежда',       minor: 0.2,  ch: { journey: 4, epic: 2 } },
+    play:      { ru: 'неловкая радость', minor: 0.2, ch: { chamber: 5, journey: 1 } },
+    resolve:   { ru: 'решимость',     minor: 0.75, ch: { epic: 5, journey: 2 } }
+};
+const S2_MOODEMO = { calm: ['calm'], sad: ['sadness'], nostalgic: ['nostalgia'], mysterious: ['wonder', 'sadness'], happy: ['play', 'hope'], crazy: ['play'], epic: ['resolve', 'hope'], romantic: ['hope', 'nostalgia'], scary: ['sadness', 'resolve'], lullaby: ['calm'], folk: ['play', 'calm'], jazz: ['play'], drive: ['resolve', 'play'], drive_epic: ['resolve'], far: ['wonder', 'sadness'], haze: ['calm', 'nostalgia'], hook: ['play', 'hope'] };
+const S2_METER = { '4/4': { bar: 4 }, '3/4': { bar: 3 } };
+const S2_LABEL = {
+    o_piano: ['Один рояль', 'intro'], o_mist: ['Туман', 'intro'], o_steps: ['Первые шаги', 'intro'],
+    theme: ['Тема', 'verse'], again: ['Тема возвращается', 'verse'], other: ['Другой голос', 'verse'], second: ['Вторая тема', 'bridge'], quiet: ['Тишина', 'breakdown'], build: ['Подъём', 'bridge'], peak: ['Полёт', 'chorus'], after: ['Пробуждение', 'interlude'],
+    e_sleep: ['Засыпание', 'outro'], e_call: ['Последний зов', 'outro'], e_still: ['Застывший воздух', 'outro']
+};
+/* рабочие диапазоны инструментов (MIDI): чтобы каждый играл там, где звучит по-настоящему */
+const S3_RANGE = { warm_grand: [69, 91], violin: [62, 88], cello: [48, 69], flute: [67, 91], oboe: [64, 86], clarinet: [57, 82], bassoon: [43, 64], english_horn: [55, 76], trumpet: [58, 79], muted_trumpet: [58, 79], french_horn: [50, 72], trombone: [46, 67], harp: [55, 86], celesta: [72, 96], music_box: [72, 93], bell: [62, 79], vibraphone: [60, 84], marimba: [55, 79], nylon_guitar: [48, 74], choir_ahh: [55, 74] };
+const s3Fold = (m, id) => { const g = S3_RANGE[id] || [52, 88]; while (m > g[1]) m -= 12; while (m < g[0]) m += 12; return m; };
+
+/* ---------- гармония: ходы по ступеням; число — ступень, «4M» — мажорная доминанта, «0:6» — аккорд с другим басом ---------- */
+const S3_PROG = {
+    minor: ['0 5 2 6', '0 0:6 5 4M', '0 6 5 6', '0 3 6 2', '5 6 0 0', '0 2 6 3', '3 0 5 6', '0 5 3 4M', '0 6:6 5 2 3 0 3 4M', '5 2 6 0', '0 4 5 3', '0 3 5 4M'],
+    major: ['0 4 5 3', '0 4:6 5 2 3 0 3 4', '0 2 3 4', '3 0 4 5', '5 3 0 4', '0 5 3 4', '3 4 2 5', '0 3 5 4', '0 0:6 5 3', '3 3 0 0', '0 2 5 3', '1 4 0 5']
+};
+function s3Prog(r, sc, str) {
+    return str.split(' ').map(tok => {
+        const [d, bass] = tok.split(':'), deg = parseInt(d, 10);
+        let c = d.endsWith('M') ? s2Borrow(sc[deg], false, 'sus2') : s2Chord(sc, deg, sfPW(r, { tri: 4, add9: 2.5, '7': deg === 4 ? 0.3 : 0.8 }));
+        if (d.endsWith('M')) { c.iv = [0, 4, 7, 12]; c.pcs = c.iv.map(v => sfMod(c.root + v, 12)); c.color = 'tri'; c.minor = false; }
+        if (c.iv.includes(6) && !c.iv.includes(7)) { c = s2Chord(sc, deg, 'sus2'); c.iv = [0, 5, 10, 12]; c.pcs = c.iv.map(v => sfMod(c.root + v, 12)); c.color = 'sus4'; c.minor = false; }
+        if (bass !== undefined) c.bass = sfMod(sc[+bass], 12);
+        return c;
+    });
+}
+
+/* ---------- план: сцена, настроение, лад, гармония и форма — только из seedPlan ---------- */
+function s2Plan(cfg) {
+    const r = sfRng(cfg.seedPlan), mix = (cfg.mix || []).filter(m => MOOD_VEC[m]);
+    const ew = {}; for (const k in S2_EMO) ew[k] = 1;
+    mix.forEach(m => (S2_MOODEMO[m] || []).forEach(e => { ew[e] += 10 / mix.length; }));
+    const emoKey = cfg.emo && S2_EMO[cfg.emo] ? cfg.emo : sfPW(r, ew), emo = S2_EMO[emoKey];
+    const chW = {}; for (const k in S2_CHAR) chW[k] = 0.6 + (emo.ch[k] || 0);
+    const chR = sfPW(r, chW), ch = cfg.ch && S2_CHAR[cfg.ch] ? cfg.ch : chR, C = S2_CHAR[ch];
+    const mr = r(), mode = cfg.mode || (mr < emo.minor * 0.85 ? 'minor' : mr < emo.minor ? 'dorian' : r() < 0.82 ? 'major' : 'lydian'), sc = MODE_SC[mode] || MODE_SC.minor;
+    const meterR = sfPW(r, C.meter), meterName = S2_METER[meterR] ? meterR : '4/4', meter = S2_METER[meterName], B = meter.bar;
+    const bpmR = Math.round(C.bpm[0] + r() * (C.bpm[1] - C.bpm[0])), bpm = cfg.bpm || bpmR;
+    const bank = S3_PROG[sc[2] === 3 ? 'minor' : 'major'];
+    const ia = Math.floor(r() * bank.length), ib = (ia + 1 + Math.floor(r() * (bank.length - 1))) % bank.length;
+    const harm = { A: s3Prog(r, sc, bank[ia]), B: s3Prog(r, sc, bank[ib]) };
+    const opener = sfPW(r, ch === 'epic' || ch === 'journey' ? { o_piano: 3, o_steps: 4, o_mist: 1 } : ch === 'trumpet' || ch === 'floating' ? { o_mist: 4, o_piano: 2, o_steps: 0.5 } : ch === 'chamber' ? { o_steps: 5, o_piano: 2 } : { o_piano: 6, o_mist: 1 });
+    const ender = ctl.ending === 'abrupt' ? 'e_still' : ctl.ending === 'ritard' ? 'e_sleep' : sfPW(r, ch === 'trumpet' ? { e_call: 5, e_sleep: 2, e_still: 1 } : ch === 'chamber' ? { e_still: 4, e_sleep: 2, e_call: 1 } : { e_sleep: 4, e_call: 2, e_still: 1.5 });
+    const barSec = B * 60 / bpm, edge = barSec > 3.2 ? 4 : sfPick(r, [4, 4, 8]);
+    const bodyBars = Math.max(8, Math.round((cfg.target / barSec - (ctl.struct.intro === false ? 0 : edge) - (ctl.struct.outro === false ? 0 : 4)) / 4) * 4);
+    /* середина: тема всегда звучит и возвращается в новом наряде, большой подъём — один */
+    const slots = Math.max(1, Math.round(bodyBars / 8)), body = ['theme'];
+    const wantPeak = slots >= 3 || (slots === 2 && C.peak > 0.7);
+    const pool = () => sfPW(r, { again: 2, other: 2.2, second: ctl.struct.bridge === false ? 0 : 2, quiet: ctl.struct.breakdown === false ? 0 : 1, build: ctl.struct.bridge === false ? 0 : 0.8 });
+    while (body.length < slots - (wantPeak ? 1 : 0)) { let k = pool(), g = 0; while (k === body[body.length - 1] && g++ < 8) k = pool(); body.push(k); }
+    if (wantPeak) { const at = Math.max(1, Math.min(body.length, Math.round(slots * (0.55 + r() * 0.3)))); body.splice(at, 0, 'peak'); if (at === body.length - 1 && slots >= 4 && ctl.struct.interlude !== false && r() < 0.6) body[body.length - 1] === 'peak' && (body.length >= slots ? body.splice(1, 1) : 0, body.push('after')); }
+    const secs = [];
+    if (ctl.struct.intro !== false && !cfg.cont) secs.push({ k: opener, bars: edge });
+    const lift = ctl.struct.keyChange !== false && r() < 0.18 ? 2 : 0;
+    body.forEach(k => secs.push({ k, bars: bodyBars < 16 ? bodyBars : 8, tr: k === 'peak' ? lift : 0 }));
+    if (ctl.struct.outro !== false) secs.push({ k: ender, bars: 4 });
+    return { emoKey, emo, ch, mode, sc, meterName, meter, bpm, harm, hr: r() < 0.8 ? 1 : 2, secs, opener, ender, ia, ib };
+}
+
+/* ---------- инструменты: выбирает ИИ по сцене; ручной выбор и «один инструмент» всегда главнее ---------- */
+function s3Pick(r, layer, weights, avoid) {
+    const x = r();
+    const mine = singleInstFor(layer) || manualInstFor(layer); if (mine) return mine;
+    const ok = id => instAllowed(id, layer) && !(avoid || []).includes(id);
+    let w = {}; for (const id in weights) if (ok(id)) w[id] = weights[id];
+    if (!Object.keys(w).length) for (const id in weights) if (instAllowed(id, layer)) w[id] = weights[id];
+    let sum = 0; for (const id in w) sum += w[id];
+    if (!sum) return pickAllowedFor('softfall', layer);
+    let v = x * sum; for (const id in w) { v -= w[id]; if (v <= 0) return id; }
+    return Object.keys(w)[0];
+}
+
+/* ---------- тема: восемь тактов «вопрос — ответ — вопрос выше — точка» ---------- */
+const S3_CELLS = {
+    4: [[[0, 3], [3, 1], [4, 4]], [[0, 1.5], [1.5, 0.5], [2, 2], [4, 3]], [[0, 2], [2, 2], [4, 1], [5, 1], [6, 2]], [[1, 1], [2, 2], [4, 1.5], [5.5, 0.5], [6, 2]], [[0, 4], [4, 2], [6, 2]], [[0, 1], [1, 1], [2, 2], [4, 4]], [[0, 2.5], [2.5, 1.5], [4, 2], [6, 1.5]], [[2, 1], [3, 1], [4, 3.5]]],
+    3: [[[0, 2], [2, 1], [3, 3]], [[0, 3], [3, 2], [5, 1]], [[0, 1], [1, 1], [2, 1], [3, 3]], [[0, 1.5], [1.5, 1.5], [3, 3]], [[1, 1], [2, 1], [3, 2.5]]]
+};
+function s3Theme(r, P, prog, busy) {
+    const B = P.meter.bar, sc = P.sc, cells = S3_CELLS[B], chLen = B * P.hr;
+    const semi = s => sc[sfMod(s, 7)] + 12 * Math.floor(s / 7);
+    const chordAt = t => prog[Math.floor(t / chLen + 1e-6) % prog.length];
+    const nearTone = (s, c) => { for (let d = 0; d < 5; d++) for (const x of [s - d, s + d]) if (c.pcs.includes(sfMod(semi(x), 12))) return x; return s; };
+    const ci = Math.floor(r() * cells.length), c1 = cells[ci], c2 = cells[(ci + 1 + Math.floor(r() * (cells.length - 1))) % cells.length];
+    const shape = sfPick(r, ['up', 'down', 'arch', 'leap']);
+    const phrase = (cell, start, from, end) => cell.map(([t, d], i) => {
+        const at = start + t, x = i / Math.max(1, cell.length - 1);
+        const dir = shape === 'up' ? 1 : shape === 'down' ? -1 : shape === 'arch' ? (x <= 0.5 ? 1 : -1) : (i === 1 ? 1 : -1);
+        if (i) from += shape === 'leap' && i === 1 ? sfPick(r, [3, 4, 5]) : dir * sfPick(r, [1, 1, 1, 2]) * (r() < 0.2 ? -1 : 1);
+        from = Math.max(-2, Math.min(9, from));
+        const c = chordAt(at);
+        if (i === cell.length - 1 && end !== undefined) from = nearTone(end, c);
+        else if (sfMod(t, B) === 0 || d >= 2) from = nearTone(from, c);
+        return { t: at, d, s: from };
+    });
+    const start = sfPick(r, [2, 4, 4, 0, 6]);
+    const q = phrase(c1, 0, start, sfPick(r, [4, 1, 2]));
+    const a = phrase(c2, 2 * B, q[q.length - 1].s + sfPick(r, [1, -1, 0]), sfPick(r, [1, 4, 3]));
+    const q2 = phrase(c1, 4 * B, start + sfPick(r, [0, 1, 2]), sfPick(r, [4, 5, 6]));
+    const end = phrase([[0, 1], [1, 1], [2, B * 2 - 2]].slice(busy ? 0 : 1), 6 * B, q2[q2.length - 1].s - 1, sfPick(r, [0, 0, 2, 7]));
+    return q.concat(a, q2, end);
+}
+
+/* ---------- сборка нот ---------- */
+function s2Build(cfg) {
+    const P = s2Plan(cfg), { sc, meter } = P, C = S2_CHAR[P.ch], B = meter.bar, tonic = cfg.tonic, bpm = P.bpm, beat = 60 / bpm, t0 = cfg.t0 || 0, perm = ctl.perm;
+    const ri = sfRng((cfg.seedArr ^ 0x51ed) >>> 0);
+    /* оркестр этой пьесы */
+    const iPiano = s3Pick(ri, 'harmony', P.ch === 'floating' ? { warm_grand: 6, harp: 3 } : P.ch === 'chamber' ? { warm_grand: 6, nylon_guitar: 2 } : { warm_grand: 9, harp: 0.6 });
+    const iSolo = s3Pick(ri, 'melody', C.solo), iSolo2 = s3Pick(ri, 'melody', Object.assign({ violin: 1, cello: 1, warm_grand: 2, flute: 1 }, C.solo), [iSolo]);
+    const iBrass = s3Pick(ri, 'melody', C.brass), iBrass2 = s3Pick(ri, 'harmony', { french_horn: 5, trombone: 2, cello: 1 }, [iBrass]);
+    const iStr = s3Pick(ri, 'harmony', { string_ensemble: 10, choir_ahh: P.ch === 'floating' ? 1 : 0.1 });
+    const iBass = s3Pick(ri, 'bass', P.ch === 'chamber' ? { pizzicato_strings: 5, bassoon: 1, double_bass: 2 } : { cello: 4, double_bass: 4 });
+    const iTuba = s3Pick(ri, 'bass', { double_bass: 3, tuba: 2 });
+    const iColor = s3Pick(ri, 'decoration', C.color, [iSolo, iPiano]);
+    const iTimp = s3Pick(ri, 'decoration', { timpani: 1 });
+    const dr = id => { const mine = singleInstFor('drums') || manualInstFor('drums'); if (mine) return mine; return instAllowed(id, 'drums') ? id : null; };
+    const used = {};
+
+    let total = 0; const starts = P.secs.map(s => { const a = total; total += s.bars * B; return a; });
+    const extra = b => { const u = Math.max(0, Math.min(B * 2, b - (total - B * 2))); return u * u / (B * 7); };
+    const ts = b => t0 + (b + extra(b)) * beat;
+    const out = [], jr = sfRng((cfg.seedArr ^ 0x1ce) >>> 0);
+    let cur = null;
+    const add = (midi, b, d, inst, layer, vf, o) => {
+        if (!inst || !(d > 0) || b >= total + B) return; o = o || {};
+        if ((layer === 'melody' && !perm.melody) || (layer === 'harmony' && !perm.harmony) || (layer === 'bass' && !perm.bass) || (layer === 'decoration' && !perm.deco) || (layer === 'drums' && !perm.drums)) return;
+        const drum = layer === 'drums', st = Math.max(t0, ts(b) + (jr() - 0.5) * (drum ? 0.01 : 0.024)), dur = Math.max(0.08, ts(b + d) - ts(b)), vol = layerVolumes[layer] !== undefined ? layerVolumes[layer] : 1;
+        const hall = drum ? 0.35 : ({ bass: 0.14, harmony: 0.4, melody: 0.5, decoration: 0.75 })[layer];
+        const n = { note: drum ? 'C3' : SF_NAMES[sfMod(midi, 12)] + '3', octave: drum ? 0 : Math.floor(midi / 12) - 4, instrument: inst, layer, startTimeOffsetSeconds: st, durationSeconds: dur, duration: dur / beat, bpm,
+            volumeFactor: Math.max(0.1, Math.min(1.1, vf * vol * (0.95 + jr() * 0.1))), echo: 'none', hall, sectionLabel: cur.label, section: cur.section };
+        if (inst === 'warm_grand') n.lp = layer === 'harmony' ? 2400 : 4200;
+        if (o.pan !== undefined) n.pan = o.pan;
+        used[inst] = (used[inst] || 0) + 1;
+        out.push(n);
+    };
+    const rm = sfRng((cfg.seedMel ^ 0x9e3) >>> 0);
+    const themeA = s3Theme(rm, P, P.harm.A, false), themeB = s3Theme(rm, P, P.harm.B, true);
+    const rt = sfRng((cfg.seedArr ^ 0x7e) >>> 0);
+    const tex = sfPW(rt, C.tex);
+    const chLen = B * P.hr;
+    const semi = s => sc[sfMod(s, 7)] + 12 * Math.floor(s / 7);
+    const hasDrums = sfRng((cfg.seedPlan ^ 0xd1) >>> 0)() < C.perc;
+    const variants = {};
+
+    P.secs.forEach((S, si) => {
+        const k = S.k, base = starts[si], len = S.bars * B, end = base + len, [label, section] = S2_LABEL[k], tr = tonic + (S.tr || 0);
+        cur = { label, section };
+        const rh = s2Sub(cfg.seedArr, 'h' + si), isO = k.startsWith('o_'), isE = k.startsWith('e_');
+        const prog = k === 'second' || k === 'build' ? P.harm.B : P.harm.A, theme = k === 'second' || k === 'build' ? themeB : themeA;
+        const nth = (variants[k] = (variants[k] || 0) + 1);
+        const lastPeak = P.secs.slice(0, si).some(x => x.k === 'peak');
+        const dyn = k === 'peak' ? C.peak + 0.05 : k === 'quiet' || isE ? 0.68 : isO ? 0.72 : k === 'theme' ? 0.85 : 0.92;
+        /* слои входят по мере развития, после подъёма оркестр редеет */
+        const strings = k === 'peak' ? 2 : k === 'o_mist' ? 1 : k === 'quiet' || k === 'o_piano' || k === 'o_steps' ? 0 : isE ? (k === 'e_call' || k === 'e_still' ? 1 : 0) : k === 'theme' ? (P.ch === 'trumpet' || P.ch === 'epic' ? 1 : 0) : 1;
+        const bass = k === 'peak' || (!isO && !isE && k !== 'quiet' && (k !== 'theme' || P.ch === 'chamber' || P.ch === 'epic'));
+        const piano = k === 'o_mist' || k === 'e_call' ? 'none' : k === 'quiet' || k === 'after' ? 'sparse' : k === 'e_sleep' || k === 'e_still' ? 'chords' : k === 'o_piano' && tex === 'bounce' ? 'chords' : k === 'peak' ? (tex === 'bounce' ? 'bounce' : 'pulse') : k === 'second' && (tex === 'updown' || tex === 'rise') ? 'chords' : tex;
+
+        const count = Math.ceil(len / chLen - 0.01);
+        for (let i = 0; i < count; i++) {
+            let c = prog[i % prog.length];
+            if (isE && i === count - 1) c = s2Chord(sc, 0, P.ch === 'chamber' ? 'tri' : 'add9');
+            const b = base + i * chLen, d = Math.min(chLen, end - b), grow = k === 'build' || k === 'peak' ? 0.85 + 0.3 * (b - base) / len : 1;
+            const lv = dyn * grow;
+            const rpc = sfMod(tr + c.root, 12), third = c.iv[1], fifth = c.iv[2];
+            const lowPc = sfMod(tr + (c.bass !== undefined ? c.bass : c.root), 12);
+            const low = 40 + sfMod(lowPc - 40, 12), root = 45 + sfMod(rpc - 45, 12);
+            const P_ = (m, bb, dd, vf) => add(m, bb, Math.min(dd, b + d - bb + 0.4), iPiano, 'harmony', vf * lv, { pan: -0.22 });
+            /* левая рука: бас + перекаты */
+            const up = [low, root + fifth, root + 12, root + 12 + third, root + 12 + fifth, root + 24];
+            if (piano === 'updown') { const step = 0.5, per = B * 2, seq = B === 4 ? [0, 1, 2, 3, 5, 4, 3, 2] : [0, 1, 2, 4, 3, 2]; for (let j = 0; j * step < d - 0.05; j++) P_(up[seq[j % per]], b + j * step, d - j * step, j % per === 0 ? 0.36 : 0.22 + (seq[j % per] > 3 ? 0.03 : 0)); }
+            else if (piano === 'rise') { for (let t = 0; t < d - 0.05; t += B) { [0, 1, 2, 3, 4].forEach((n, j) => P_(up[n], b + t + j * 0.5, B - j * 0.5, j ? 0.22 : 0.34)); if (B === 4 && rh() < 0.45) P_(up[3], b + t + 3, 1, 0.19); } }
+            else if (piano === 'chords') { for (let t = 0; t < d - 0.05; t += B) { P_(low, b + t, B, 0.36); [root + 12, root + 12 + third, root + 12 + fifth].forEach((m, j) => P_(m, b + t + j * 0.045, B, 0.2)); if (B === 4) [root + 12 + third, root + 12 + fifth].forEach(m => P_(m, b + t + 2, 2, 0.14)); } }
+            else if (piano === 'pulse') { for (let t = 0; t < d - 0.05; t += B) { P_(low, b + t, B, 0.4); P_(low - 12 < 33 ? low + 12 : low - 12, b + t, B, 0.24); for (let q = 0; q < B; q += 0.5) [root + 12 + third, root + 12 + fifth].forEach(m => P_(m, b + t + q, 0.45, q === 0 ? 0.22 : q % 1 ? 0.12 : 0.16)); } }
+            else if (piano === 'bounce') { for (let t = 0; t < d - 0.05; t += 1) { const down = sfMod(t, B) === 0 || (B === 4 && t % B === 2); if (down) P_(sfMod(t, B) === 0 ? low : root + fifth - 12, b + t, 0.6, 0.36); else [root + third, root + fifth, root + 12].forEach(m => P_(m, b + t, 0.35, 0.18)); } }
+            else if (piano === 'sparse') { P_(low, b, d, 0.3); P_(root + 12 + third, b + 1, d - 1, 0.18); if (rh() < 0.6) P_(root + 12 + fifth, b + 2, d - 2, 0.16); }
+            /* струнные и тёплая медь держат гармонию */
+            if (strings) {
+                const v = [...new Set(c.iv.slice(0, 3).map(x => 55 + sfMod(tr + c.root + x - 55, 12)))].sort((a, z) => a - z);
+                v.forEach((m, j) => add(m, b, d + 0.25, iStr, 'harmony', (strings === 2 ? 0.3 : 0.17) * lv, { pan: (j - 1) * 0.5 }));
+                if (strings === 2) { add(v[2 % v.length] + 12, b, d + 0.25, iStr, 'harmony', 0.22 * lv, { pan: 0.55 }); add(s3Fold(root + third, iBrass2), b, d, iBrass2, 'harmony', 0.27 * lv, { pan: 0.35 }); }
+            }
+            if (bass) {
+                const bm = 36 + sfMod(lowPc - 36, 12);
+                if (iBass === 'pizzicato_strings') { for (let t = 0; t < d - 0.05; t += B === 4 ? 2 : 3) add(bm + (t % B ? 7 : 0), b + t, 0.9, iBass, 'bass', 0.5 * lv); }
+                else add(bm, b, d, iBass, 'bass', 0.36 * lv);
+                if (k === 'peak') add(bm - 12 < 28 ? bm : bm - 12, b, d, iTuba, 'bass', 0.3 * lv);
+            }
+            if (k === 'peak') {
+                add(36 + sfMod(lowPc - 36, 12), b, 1.5, iTimp, 'decoration', 0.38 * lv);
+                if (P.ch === 'epic' && i % 2 === 1) for (let q = 0; q < 4; q++) add(36 + sfMod(lowPc - 36, 12), b + d - 1 + q * 0.25, 0.3, iTimp, 'decoration', 0.14 + q * 0.06);
+                if (hasDrums && P.ch === 'epic') for (let t = 0; t < d - 0.05; t += 1) add(0, b + t, 0.4, dr(t % B === 0 ? 'kick_soft' : 'tom_low'), 'drums', (t % B === 0 ? 0.36 : t % B === 2 ? 0.24 : 0.14) * lv);
+            }
+        }
+
+        /* ----- мелодия ----- */
+        const say = (notes, inst, vf, o) => {
+            o = o || {};
+            notes.forEach(e => {
+                const b = base + e.t; if (b >= end - 0.2) return;
+                const c = prog[Math.floor(e.t / chLen + 1e-6) % prog.length];
+                let s = semi(e.s), pc = sfMod(s, 12);
+                if (!c.pcs.includes(pc) && (c.pcs.includes(sfMod(pc - 1, 12)) || c.pcs.includes(sfMod(pc + 1, 12)))) s += c.pcs.includes(sfMod(pc - 1, 12)) ? -1 : 1;
+                const g = S3_RANGE[inst] || [52, 88];
+                let base0 = 60 + tr; while (base0 + 5 < (g[0] + g[1]) / 2 - 6) base0 += 12; while (base0 + 5 > (g[0] + g[1]) / 2 + 6) base0 -= 12;
+                const midi = s3Fold(base0 + s + (o.oct || 0), inst);
+                const d = o.ring ? e.d * 1.25 : e.d * 1.04;
+                add(midi, b, d, inst, 'melody', vf * (0.92 + 0.16 * Math.sin(Math.PI * Math.min(1, e.t / len))), { pan: o.pan || 0 });
+            });
+        };
+        const decorate = notes => { const rr = s2Sub(cfg.seedMel, 'dec' + si), o = []; notes.forEach(e => { if (e.d >= 2 && rr() < 0.5) o.push({ t: e.t, d: e.d / 2, s: e.s }, { t: e.t + e.d / 2, d: e.d / 2, s: e.s + (rr() < 0.5 ? 1 : -1) }); else o.push(e); }); return o; };
+        const firstHalf = theme.filter(e => e.t < 4 * B);
+        const solo = P.ch === 'piano' || P.ch === 'floating' ? (lastPeak ? 'warm_grand' : iSolo) : iSolo;
+        const soloOr = id => singleInstFor('melody') || manualInstFor('melody') || (instAllowed(id, 'melody') ? id : iSolo);
+
+        if (k === 'o_piano') say(theme.filter(e => e.t < len && sfMod(e.t, B) === 0), soloOr('warm_grand'), 0.6, { ring: true });
+        else if (k === 'o_mist') say(firstHalf.filter(e => e.d >= 2 && e.t < len), iSolo, 0.55, { ring: true });
+        else if (k === 'theme') say(theme, P.ch === 'piano' ? soloOr('warm_grand') : iSolo, 0.82);
+        else if (k === 'again') say(decorate(theme), nth % 2 && P.ch === 'piano' ? iSolo : iSolo2, 0.8);
+        else if (k === 'other') { say(firstHalf, iSolo2, 0.78, { pan: -0.2 }); say(theme.filter(e => e.t >= 4 * B), iSolo, 0.8, { pan: 0.2 }); }
+        else if (k === 'second') say(theme, nth % 2 ? iSolo : iSolo2, 0.8);
+        else if (k === 'build') { say(firstHalf, iSolo2, 0.72); say(theme.filter(e => e.t >= 4 * B), iBrass, 0.62); }
+        else if (k === 'peak') { say(theme, iBrass, 0.82); say(theme, soloOr('violin'), 0.4, { oct: 12, pan: -0.4 }); }
+        else if (k === 'quiet') say(firstHalf.filter(e => e.d >= 1), soloOr('warm_grand'), 0.62, { ring: true });
+        else if (k === 'after') say(theme.filter(e => e.t < 4 * B && (sfMod(e.t, B) === 0 || e.d >= 2)), iSolo, 0.62, { ring: true });
+        else if (k === 'e_call') { say(themeA.filter(e => e.t < 2 * B), iSolo, 0.66, { ring: true }); add(s3Fold(72 + tonic, iSolo), end - B, B * 1.5, iSolo, 'melody', 0.5); }
+        else if (k === 'e_sleep') { say(themeA.filter(e => e.t < 2 * B && (sfMod(e.t, B) === 0 || e.d >= 2)), soloOr('warm_grand'), 0.55, { ring: true }); add(72 + sfMod(tonic, 12), end - B, B * 2, soloOr('warm_grand'), 'melody', 0.4); }
+        else if (k === 'e_still') { say(themeA.filter(e => e.t < 2 * B), solo, 0.62); add(s3Fold(67 + tonic, solo), end - B, B, solo, 'melody', 0.42); }
+
+        /* ----- краски и переходы ----- */
+        const rc = s2Sub(cfg.seedArr, 'c' + si), next = P.secs[si + 1];
+        if (k === 'again' || k === 'other' || k === 'after' || k === 'o_mist' || (k === 'theme' && P.ch === 'floating')) for (let t = 2 * B - 1.5; t < len - 1; t += 2 * B) { const c = prog[Math.floor(t / chLen) % prog.length]; [0, 1, 2].forEach(j => add(s3Fold(72 + sfMod(tr + c.root + c.iv[j], 12), iColor), base + t + j * 0.33 + (rc() < 0.5 ? 0 : 0.5), 2, iColor, 'decoration', 0.2 + j * 0.02, { pan: 0.5 })); }
+        if (next && next.k === 'peak') { const iRun = singleInstFor('decoration') || manualInstFor('decoration') || (instAllowed('harp', 'decoration') ? 'harp' : iColor); for (let j = 0; j < 8; j++) add(s3Fold(60 + tr + semi(j), 'harp'), end - 2 + j * 0.25, 1.5, iRun, 'decoration', 0.14 + j * 0.028, { pan: -0.5 + j * 0.12 }); for (let j = 0; j < 8; j++) add(36 + sfMod(tr, 12), end - 2 + j * 0.25, 0.3, iTimp, 'decoration', 0.1 + j * 0.035); }
+        if (k === 'peak') add(0, base, 3, dr('crash_cymbal'), 'drums', 0.34);
+    });
+
+    s2Polish(out, t0);
+    out.sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    const dur = out.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), t0) - t0;
+    const insts = { mel: iSolo, sec: iSolo2, keys: iPiano, brass: iBrass, str: iStr, bass: iBass, col: iColor };
+    const fp = { op: P.secs.length ? P.secs[0].k : '', sq: P.secs.map(s => s.k), end: P.ender, h: P.ia + ':' + P.ib, mot: themeA.slice(1, 9).map((e, i) => e.s - themeA[i].s).join(','), rhy: themeA.slice(0, 8).map(e => e.d).join(','), fig: tex + '/' + (hasDrums ? 'drums' : 'none'), inst: iSolo + '/' + iBrass, met: P.meterName, ch: P.ch, mode: P.mode };
+    return { notes: out, dur, plan: P, insts, used: Object.keys(used), fp };
+}
+const sfInt = (r, n) => Math.floor(r() * n);
+
+/* чистка по самим нотам: наложения одной высоты, слишком плотные гроздья, баланс громкости */
+function s2Polish(out, t0) {
+    out.sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    const last = new Map(), drop = new Set();
+    out.forEach(n => {
+        if (n.layer === 'drums') return;
+        const k = n.note + n.octave + n.instrument, p = last.get(k);
+        if (p) {
+            if (n.startTimeOffsetSeconds - p.startTimeOffsetSeconds < 0.06) { drop.add(n); return; }
+            if (p.startTimeOffsetSeconds + p.durationSeconds > n.startTimeOffsetSeconds) { p.durationSeconds = Math.max(0.08, n.startTimeOffsetSeconds - p.startTimeOffsetSeconds + 0.05); p.duration = p.durationSeconds * p.bpm / 60; }
+        }
+        last.set(k, n);
+    });
+    /* аккомпанемент не должен сталкиваться с мелодией на полутон */
+    const midi = n => SF_NAMES.indexOf(n.note.slice(0, -1)) + 12 * (n.octave + 4), mel = out.filter(n => n.layer === 'melody' && !drop.has(n));
+    let j = 0;
+    out.forEach(n => {
+        if (n.layer === 'melody' || n.layer === 'drums' || drop.has(n)) return;
+        while (j < mel.length && mel[j].startTimeOffsetSeconds < n.startTimeOffsetSeconds - 8) j++;
+        for (let i = j; i < mel.length && mel[i].startTimeOffsetSeconds < n.startTimeOffsetSeconds + n.durationSeconds; i++) {
+            const m = mel[i], ov = Math.min(m.startTimeOffsetSeconds + m.durationSeconds, n.startTimeOffsetSeconds + n.durationSeconds) - Math.max(m.startTimeOffsetSeconds, n.startTimeOffsetSeconds);
+            const d = Math.abs(midi(m) - midi(n));
+            if (ov > 0.25 && (d === 1 || d === 13)) {
+                if (m.startTimeOffsetSeconds - n.startTimeOffsetSeconds > 0.3) { n.durationSeconds = m.startTimeOffsetSeconds - n.startTimeOffsetSeconds; n.duration = n.durationSeconds * n.bpm / 60; } else drop.add(n);
+                break;
+            }
+        }
+    });
+    for (let i = out.length - 1; i >= 0; i--) if (drop.has(out[i])) out.splice(i, 1);
+}
+/* измерения по нотам: то, что действительно можно посчитать */
+function s2Measure(notes, t0) {
+    const mel = notes.filter(n => n.layer === 'melody'), pit = notes.filter(n => n.layer !== 'drums');
+    const midi = n => SF_NAMES.indexOf(n.note.slice(0, -1)) + 12 * (n.octave + 4);
+    const end = notes.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), t0 || 0), len = Math.max(1, end - (t0 || 0));
+    let clash = 0;
+    for (let i = 0; i < pit.length; i++) for (let k = i + 1; k < pit.length && pit[k].startTimeOffsetSeconds < pit[i].startTimeOffsetSeconds + pit[i].durationSeconds - 0.3; k++) { const d = Math.abs(midi(pit[i]) - midi(pit[k])); if ((d === 1 || d === 13) && (pit[i].layer === 'melody') !== (pit[k].layer === 'melody')) clash++; }
+    const sorted = mel.slice().sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
+    let quiet = 0, reach = t0 || 0; sorted.forEach(n => { if (n.startTimeOffsetSeconds > reach) quiet += n.startTimeOffsetSeconds - reach; reach = Math.max(reach, n.startTimeOffsetSeconds + n.durationSeconds); }); quiet += Math.max(0, end - reach);
+    let big = 0; for (let i = 1; i < sorted.length; i++) if (Math.abs(midi(sorted[i]) - midi(sorted[i - 1])) > 12) big++;
+    return { clash, quiet: quiet / len, density: notes.length / len, big: sorted.length > 1 ? big / (sorted.length - 1) : 0, range: mel.length ? Math.max(...mel.map(midi)) - Math.min(...mel.map(midi)) : 0, mel: mel.length };
+}
+/* насколько два трека похожи (0 — ничего общего, 1 — копия) */
+function s2Similar(a, b) {
+    if (!a || !b || !a.sq || !b.sq) return 0;
+    const n = a.sq.length, m = b.sq.length, d = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) d[i][j] = a.sq[i - 1] === b.sq[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]);
+    return (a.op === b.op) * 0.18 + d[n][m] / Math.max(n, m, 1) * 0.17 + (a.end === b.end) * 0.08 + (a.h.split(':')[0] === b.h.split(':')[0]) * 0.07 + (a.h === b.h) * 0.1 + (a.mot === b.mot) * 0.12 + (a.rhy === b.rhy) * 0.05 + (a.fig === b.fig) * 0.06 + (a.inst === b.inst) * 0.08 + (a.met === b.met) * 0.03 + (a.ch === b.ch) * 0.06;
+}
+const s2MetaStr = c => ['sf3', c.tonic, c.mode, c.bpm, c.ch, c.emo, c.seedPlan, c.seedMel, c.seedArr, c.target.toFixed(1), (c.t0 || 0).toFixed(3), (c.mix || []).join(',') || '-', c.cont ? 1 : 0].join('|');
+function s2MetaParse(str) {
+    const p = String(str || '').split('|'); if (p.length < 13 || p[0] !== 'sf3' || !MODE_SC[p[2]] || !S2_CHAR[p[4]]) return null;
+    return { v: 2, tonic: +p[1], mode: p[2], bpm: +p[3], ch: p[4], emo: p[5], seedPlan: +p[6], seedMel: +p[7], seedArr: +p[8], target: +p[9], t0: +p[10], mix: p[11] === '-' ? [] : p[11].split(','), cont: p[12] === '1' };
+}
+/* выбор из нескольких кандидатов: дальше от прошлых треков и чище по измерениям */
 async function composeSoftFall(cont) {
     pushHistory();
-    const hist = sfHistLoad();
+    const hist = sfHistLoad(), seen = hist.filter(h => h.fp).slice(-14);
     const lastN = cont ? melody.filter(n => n.sf).reduce((m, n) => (!m || n.startTimeOffsetSeconds >= m.startTimeOffsetSeconds ? n : m), null) : null;
-    const prev = lastN ? sfMetaParse(lastN.sf) : null;
-    setStatus('ИИ сочиняет «Мягкое падение»: ищу простую печальную тему…'); await ctlTick();
+    const prev = lastN ? s2MetaParse(lastN.sf) || sfMetaParse(lastN.sf) : null;
+    setStatus('ИИ сочиняет «Мягкое падение»: тема, гармония и оркестр…'); await ctlTick();
     const mix = currentStyles.filter(m => m !== 'softfall' && m !== 'phonk' && m !== 'rock' && moodProfiles[m] && MOOD_VEC[m]);
-    const vec = sfVec(mix), silly = Math.max(0.1, Math.min(0.9, 0.25 + 0.6 * (vec.val - 0.3) + 0.3 * vec.en));
-    const mw = {}; for (const k in SF_MODE_W) mw[k] = SF_MODE_W[k];
-    mix.forEach(m => { const mm = MOOD_MODE[m] || MOOD_MODE.happy, tot = Object.values(mm).reduce((a, b) => a + b, 0); for (const k in mm) { const kk = k === 'harmmin' ? 'minor' : k; if (MODE_SC[kk]) mw[kk] = (mw[kk] || 0) + mm[k] / tot * 3; } });
-    hist.slice(-2).forEach(h => { if (mw[h.mode]) mw[h.mode] *= 0.5; });
-    const mode = prev ? prev.mode : (ctl.mode !== 'auto' && MODE_SC[ctl.mode] ? ctl.mode : pickW(mw));
-    const lastTonic = hist.length ? hist[hist.length - 1].tonic : -1;
-    const tonic = prev ? prev.tonic : ctl.tonic !== 'auto' ? sfMod(+ctl.tonic, 12) : choice([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(t => t !== lastTonic));
-    const ownBpm = R(58, 80), others = mix.map(m => moodProfiles[m].bpmBase), bpm = prev ? prev.bpm : ctl.tempoManual ? Math.max(40, Math.min(160, parseInt($('tempoSlider').value) || 70)) : Math.round(Math.max(48, Math.min(104, (others.length ? ownBpm * 0.62 + others.reduce((a, b) => a + b, 0) / others.length * 0.38 : ownBpm) * (0.92 + currentEnergy * 0.16))));
-    const beat = 60 / bpm, range = targetSecRange(), target = R(range[0], range[1]);
-    const minor = MODE_SC[mode][2] === 3;
-    const prog = gnDegProg({ n: 4, minor, kind: 'sf', ten: vec.ten * 0.8 + 0.1, allowRepeat: true, start0: 0.9 }).join('');
-    let plan = sfPlanFor(target, beat, vec, silly); if (cont) { plan = plan.replace(/^I/, ''); if (plan.length > 6) plan = plan.slice(0, 5) + 'E'; }
-    const t0 = cont ? melody.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), 0) + 2 : 0;
-    const base = { tonic, mode, bpm, prog, plan, t0, mix, seedArr: RI(1, 2147483646) };
+    const range = targetSecRange(), target = Math.round(R(range[0], range[1]) * 10) / 10;
+    const t0 = cont ? Math.round((melody.reduce((m, n) => Math.max(m, n.startTimeOffsetSeconds + n.durationSeconds), 0) + 1.5) * 1000) / 1000 : 0;
+    const lastTonics = hist.slice(-3).map(h => h.tonic);
     let best = null;
-    for (let t = 0; t < 5; t++) {
-        const seed = RI(1, 2147483646), r = sfHookFor(base, seed, hist.slice(-40).map(h => h.sig)); const sc = r.hook.score;
-        if (!best || sc > best.sc) best = { sc, seed, sig: r.sig };
-        if (t % 2 === 1) await ctlTick();
+    for (let t = 0; t < 14; t++) {
+        const cfg = {
+            tonic: prev ? prev.tonic : ctl.tonic !== 'auto' ? sfMod(+ctl.tonic, 12) : choice([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(x => !lastTonics.includes(x))),
+            mode: prev ? prev.mode : ctl.mode !== 'auto' && MODE_SC[ctl.mode] ? ctl.mode : '',
+            bpm: prev ? prev.bpm : ctl.tempoManual ? Math.max(40, Math.min(160, parseInt($('tempoSlider').value) || 70)) : 0,
+            ch: prev && prev.v === 2 ? prev.ch : '', emo: '',
+            seedPlan: RI(1, 2147483646), seedMel: prev && prev.seedMel ? prev.seedMel : RI(1, 2147483646), seedArr: RI(1, 2147483646), target, t0, mix, cont: !!cont
+        };
+        const pl = s2Plan(cfg); cfg.mode = pl.mode; cfg.bpm = pl.bpm; cfg.ch = pl.ch; cfg.emo = pl.emoKey;
+        const r = s2Build(cfg); if (!r.notes.length) { best = { cfg, r, score: -99 }; break; }
+        const q = s2Measure(r.notes, t0);
+        const sim = seen.reduce((m, h, i) => Math.max(m, s2Similar(r.fp, h.fp) * (0.6 + 0.4 * (i + 1) / seen.length)), 0);
+        const score = -sim * 10 - q.clash * 0.3 - q.big * 4 - Math.max(0, q.density - 7) * 0.5 - (q.mel < 8 && ctl.perm.melody ? 2 : 0) - Math.abs(r.dur - target) / target * 3 + Math.random() * 0.8;
+        if (!best || score > best.score) best = { cfg, r, q, sim, score };
+        if (t % 3 === 2) await ctlTick();
     }
-    const cfg = { ...base, seedMel: best.seed }, r = sfBuild(cfg);
+    const { cfg, r } = best;
     if (!r.notes.length) { setStatus('ИИ ничего не сыграл: все слои запрещены в «Контроль ИИ».'); return; }
-    const ms = sfMetaStr(cfg);
+    /* в метаданных настроение и темп уже выбраны, поэтому точечная правка соберёт тот же план */
+    const ms = s2MetaStr(cfg), P = r.plan;
     r.notes.forEach(n => { n.moodColor = STYLE_COLORS.softfall; n.origin = 'ai'; n.sf = ms; });
     melody = (cont ? melody.concat(r.notes) : r.notes).sort((a, b) => a.startTimeOffsetSeconds - b.startTimeOffsetSeconds);
     lastEndingNoteRefs = [];
-    $('tempoSlider').value = bpm; $('bpmValue').textContent = bpm; $('tempoSlider').dispatchEvent(new Event('input'));
-    $('chordBadge').textContent = r.info.chords.slice(0, 4).map(c => sfChordLabel(tonic, c)).join(' - ');
-    hist.push({ mode, tonic, sig: best.sig }); if (!ctlSeeded()) { try { localStorage.setItem(SF_HIST, JSON.stringify(hist.slice(-40))); } catch (_) {} }
+    $('tempoSlider').value = cfg.bpm; $('bpmValue').textContent = cfg.bpm; $('tempoSlider').dispatchEvent(new Event('input'));
+    $('chordBadge').textContent = P.harm.A.slice(0, 4).map(c => s2ChLabel(cfg.tonic, c)).join(' - ');
+    hist.push({ mode: cfg.mode, tonic: cfg.tonic, fp: r.fp }); if (!ctlSeeded()) { try { localStorage.setItem(SF_HIST, JSON.stringify(hist.slice(-30))); } catch (_) {} }
     markDirty(); updateMelodyDisplay(); renderAnalysis();
-    const len = r.dur;
-    aiThoughts([...r.thoughts, `Готово: ${r.notes.length} нот, ${Math.floor(len / 60)}:${String(Math.floor(len % 60)).padStart(2, '0')}. Нажмите «Играть». Следующий раз будет другая мелодия.`]);
-    setStatus(`Готово: «Мягкое падение», ${bpm} BPM${mix.length ? ', смешано с: ' + mix.map(m => moodProfiles[m].label).join(' + ') : ''}. Нажмите «Играть».`);
+    const names = r.used.map(i => (typeof INST_DISPLAY !== 'undefined' && INST_DISPLAY[i]) || (INSTRUMENT_LIBRARY[i] && INSTRUMENT_LIBRARY[i].name) || i);
+    const q = s2Measure(r.notes, t0);
+    aiThoughts([
+        `Сцена: «${S2_CHAR[P.ch].ru}», настроение — ${P.emo.ru}. ${GM_MODE_RU_SF[cfg.mode] || cfg.mode}, ${SF_NAMES[cfg.tonic]}, ${cfg.bpm} BPM, ${P.meterName}.`,
+        `Путь: ${P.secs.map(s => S2_LABEL[s.k][0]).join(' → ')}.`,
+        `Оркестр подобран под сцену: ${names.join(', ')}.`,
+        `Проверка по нотам: полутоновых столкновений с мелодией — ${q.clash}, мелодия молчит ${Math.round(q.quiet * 100)}% времени.`,
+        `Готово: ${r.notes.length} нот, ${Math.floor(r.dur / 60)}:${String(Math.floor(r.dur % 60)).padStart(2, '0')}. Нажмите «Играть».`
+    ]);
+    setStatus(`Готово: «Мягкое падение», ${cfg.bpm} BPM${mix.length ? ', смешано с: ' + mix.map(m => moodProfiles[m].label).join(' + ') : ''}. Нажмите «Играть».`);
+}
+/* настоящие аккорды темы для панели анализа */
+function s2Chords() {
+    const n = melody.filter(x => x.sf).pop(), m = n && s2MetaParse(n.sf); if (!m) return '';
+    return s2Plan(m).harm.A.map(c => s2ChLabel(m.tonic, c)).join(' - ');
+}
+/* строки анализа только для треков нового «Мягкого падения» */
+function s2AnalysisRows() {
+    const n = melody.filter(x => x.sf).pop(); if (!n) return '';
+    const m = s2MetaParse(n.sf); if (!m) return '';
+    const q = s2Measure(melody.filter(x => x.sf === n.sf), m.t0);
+    const row = (a, b) => `<div class="analysis-row"><span>${a}</span><b>${b}</b></div>`;
+    return row('Характер', `${S2_CHAR[m.ch].ru}, ${(S2_EMO[m.emo] || {}).ru || ''}`) + row('Пауз в мелодии', Math.round(q.quiet * 100) + '%') + row('Диапазон мелодии', q.range + ' полутонов') + row('Столкновения с мелодией', q.clash);
 }
 /* точечная правка: мелодия и слои пересобираются из зёрен, лад, темп, части и смесь сохраняются */
 function softfallEditLayers(notes, elements, intensity, locks, sectionKeys, filterOn) {
     let result = notes.slice(), changed = false;
     [...new Set(notes.filter(n => n.sf).map(n => n.sf))].forEach(ms => {
-        const meta = sfMetaParse(ms); if (!meta) return;
+        const meta = s2MetaParse(ms) || sfMetaParse(ms); if (!meta) return;
         const jobs = [['melody', 'melody', 'melody'], ['bass', 'bass', 'bass'], ['drums', 'drums', 'drums'], ['chords', 'harmony', 'chords'], ['atmosphere', 'decoration', 'effects']];
         const want = jobs.filter(([k, , lk]) => elements.has(k) && !locks.has(lk) && Math.random() <= intensity);
         if (!want.length) return;
-        const melEdit = want.some(j => j[0] === 'melody'), nm = { ...meta, seedMel: melEdit ? RI(1, 2147483646) : meta.seedMel, seedArr: RI(1, 2147483646) };
-        const fresh = sfBuild(nm), ns = sfMetaStr(nm), layers = new Set(want.map(j => j[1]));
+        const v2 = meta.v === 2, melEdit = want.some(j => j[0] === 'melody'), nm = { ...meta, seedMel: melEdit ? RI(1, 2147483646) : meta.seedMel, seedArr: !v2 || want.some(j => j[0] !== 'melody') ? RI(1, 2147483646) : meta.seedArr };
+        const fresh = v2 ? s2Build(nm) : sfBuild(nm), ns = v2 ? s2MetaStr(nm) : sfMetaStr(nm), layers = new Set(want.map(j => j[1]));
         if (melEdit && !locks.has('effects')) layers.add('decoration');
         const inSec = n => !filterOn || (n.section && sectionKeys.includes(n.section));
         result = result.filter(n => !(n.sf === ms && layers.has(n.layer) && inSec(n)));
@@ -6345,7 +6790,7 @@ function softfallEditLayers(notes, elements, intensity, locks, sectionKeys, filt
 
 const specialKind = () => currentStyles.includes('phonk') ? 'phonk' : currentStyles.includes('rock') ? 'rock' : currentStyles.includes('softfall') ? 'softfall' : currentStyles.includes('hook') ? 'hook' : currentStyles.includes('haze') ? 'haze' : currentStyles.includes('far') ? 'far' : currentStyles.includes('jazz') ? 'jazz' : null;
 const specialContext = () => specialKind() || (!moodChosen ? (melody.some(n => n.phonk) ? 'phonk' : melody.some(n => n.rock) ? 'rock' : melody.some(n => n.sf) ? 'softfall' : melody.some(n => n.hook) ? 'hook' : melody.some(n => n.haze) ? 'haze' : melody.some(n => n.far) ? 'far' : melody.some(n => n.jz) ? 'jazz' : null) : null);
-async function composeSpecial(cont, kind) { const before = new Set(melody), k = kind || specialKind(); await (k === 'jazz' ? composeJazz(cont) : k === 'phonk' ? composePhonk(cont) : k === 'softfall' ? composeSoftFall(cont) : k === 'hook' ? composeHook(cont) : k === 'haze' ? composeHaze(cont) : k === 'far' ? composeFar(cont) : composeRock(cont)); if (k !== 'jazz') gnDevelop(before); }
+async function composeSpecial(cont, kind) { const before = new Set(melody), k = kind || specialKind(); await (k === 'jazz' ? composeJazz(cont) : k === 'phonk' ? composePhonk(cont) : k === 'softfall' ? composeSoftFall(cont) : k === 'hook' ? composeHook(cont) : k === 'haze' ? composeHaze(cont) : k === 'far' ? composeFar(cont) : composeRock(cont)); if (k !== 'jazz' && k !== 'softfall') gnDevelop(before); }
 const rockContext = () => !!specialContext();
 
 /* ======================================================
@@ -6415,7 +6860,8 @@ const RANGE = {
   upright_bass: [28, 55], double_bass: [28, 55],
   trumpet: [58, 82], muted_trumpet: [58, 80], trombone: [40, 72], saxophone: [56, 84], tenor_sax: [46, 78], baritone_sax: [38, 70], clarinet: [53, 86],
   flute: [60, 93], vibraphone: [53, 89], violin: [55, 93], viola: [48, 81], cello: [36, 76], string_ensemble: [36, 88], accordion: [53, 86],
-  jazz_guitar: [40, 79], electric_clean: [40, 79], harp: [36, 96], french_horn: [41, 77], drawbar_organ: [36, 84]
+  jazz_guitar: [40, 79], electric_clean: [40, 79], harp: [36, 96], french_horn: [41, 77], drawbar_organ: [36, 84],
+  soprano_sax: [56, 87], brass_section: [52, 82], harmonica: [60, 96], bassoon: [34, 75], jazz_organ: [36, 96], fretless_bass: [28, 62]
 };
 const rangeOf = id => RANGE[id] || [48, 84];
 /* ближайшее к m значение с тем же pc внутри [lo,hi] */
@@ -6729,7 +7175,7 @@ const PROFILES = {
   vintage: { label: 'Vintage Cinematic', ru: 'Винтажный кинематографический', bpm: [66, 108], swing: [0.57, 0.66], waltzP: 0.1, minorP: 0.42, adv: 0.5, rich: 0.75,
     feel: 'swing', bass: { walk: 0.5, two: 0.5 }, drums: ['brush', 'brush', 'ride'], comp: ['ballad', 'redgarland', 'quarters'],
     mel: { dens: 0.42, sync: 0.35, leap: 0.22, blue: 0.1, chrom: 0.2, rest: 0.28, lyric: 0.85, climaxUp: 7, breath: 1 },
-    ens: { lead: ['muted_trumpet', 'trumpet', 'saxophone', 'clarinet'], answer: ['tenor_sax', 'clarinet', 'saxophone', 'vibraphone'], comp: ['realpiano', 'realpiano', 'electric_piano_1'], bass: ['upright_bass'],
+    ens: { lead: ['muted_trumpet', 'trumpet', 'saxophone', 'clarinet'], answer: ['tenor_sax', 'clarinet', 'soprano_sax', 'saxophone', 'vibraphone'], comp: ['realpiano', 'realpiano', 'electric_piano_1'], bass: ['upright_bass'],
            pad: ['string_ensemble', 'cello', 'viola'], deco: ['vibraphone', 'harp', 'jazz_guitar'], extra: ['string_ensemble'] },
     strings: 0.5, forms: ['cine'], dyn: { base: 0.48, span: 0.34 }, mix: { slap: true, lp: 8800, lead: 'space', pad: 'space', comp: 'short', warm: 1, rub: 0.012 } },
   italian: { label: 'Italian Cinematic', ru: 'Итальянский кинематографический', bpm: [84, 122], swing: [0.5, 0.54], waltzP: 0.78, minorP: 0.86, adv: 0.45, rich: 0.55,
@@ -6742,7 +7188,7 @@ const PROFILES = {
     feel: 'swing', bass: { walk: 1 }, drums: ['ride'], comp: ['charleston', 'quarters', 'redgarland'],
     mel: { dens: 0.6, sync: 0.55, leap: 0.3, blue: 0.1, chrom: 0.24, rest: 0.18, lyric: 0.5, climaxUp: 5, breath: 1.0 },
     ens: { lead: ['trumpet', 'saxophone', 'clarinet'], answer: ['tenor_sax', 'saxophone', 'clarinet', 'trombone'], comp: ['realpiano'], bass: ['upright_bass'],
-           pad: ['trombone', 'saxophone'], deco: ['clarinet', 'jazz_guitar', 'vibraphone'], guitar: ['jazz_guitar', 'electric_clean'], punch: ['trumpet', 'trombone'] },
+           pad: ['trombone', 'saxophone'], deco: ['clarinet', 'jazz_guitar', 'vibraphone'], guitar: ['jazz_guitar', 'electric_clean'], punch: ['trumpet', 'trombone'], punchAlt: true },
     strings: 0, forms: ['swing'], dyn: { base: 0.56, span: 0.3 }, mix: { lp: 12000, lead: 'short', pad: 'short', comp: 'short', warm: 0.8, rub: 0.004 } },
   bigband: { label: 'Big Band', ru: 'Биг-бэнд', bpm: [112, 176], swing: [0.6, 0.67], waltzP: 0, minorP: 0.18, adv: 0.45, rich: 0.55,
     feel: 'swing', bass: { walk: 1 }, drums: ['bigband'], comp: ['charleston', 'quarters'],
@@ -6753,37 +7199,37 @@ const PROFILES = {
   noir: { label: 'Noir Jazz', ru: 'Нуар', bpm: [52, 88], swing: [0.58, 0.66], waltzP: 0.06, minorP: 1, adv: 0.7, rich: 0.95,
     feel: 'swing', bass: { walk: 0.3, pedal: 0.35, two: 0.35 }, drums: ['brush', 'brushslow'], comp: ['rhodes', 'sparse'],
     mel: { dens: 0.3, sync: 0.28, leap: 0.22, blue: 0.22, chrom: 0.3, rest: 0.4, lyric: 0.75, climaxUp: 5, breath: 1.4 },
-    ens: { lead: ['tenor_sax', 'muted_trumpet', 'saxophone'], answer: ['muted_trumpet', 'vibraphone', 'clarinet', 'tenor_sax'], comp: ['electric_piano_1', 'electric_piano_2', 'realpiano'], bass: ['upright_bass'],
+    ens: { lead: ['tenor_sax', 'muted_trumpet', 'saxophone'], answer: ['muted_trumpet', 'bassoon', 'vibraphone', 'clarinet', 'tenor_sax'], comp: ['electric_piano_1', 'electric_piano_2', 'realpiano'], bass: ['upright_bass'],
            pad: ['string_ensemble', 'cello'], deco: ['vibraphone', 'jazz_guitar'], extra: ['string_ensemble'] },
     strings: 0.55, forms: ['noir'], dyn: { base: 0.42, span: 0.3 }, mix: { slap: true, lp: 7600, lead: 'space', pad: 'cathedral', comp: 'space', warm: 1.15, rub: 0.02 } },
   romantic: { label: 'Romantic Jazz', ru: 'Романтический', bpm: [54, 84], swing: [0.54, 0.62], waltzP: 0.28, minorP: 0.3, adv: 0.42, rich: 0.9,
     feel: 'ballad', bass: { two: 0.7, walk: 0.3 }, drums: ['brushslow', 'brush'], comp: ['ballad', 'arpwaltz'],
     mel: { dens: 0.32, sync: 0.18, leap: 0.26, blue: 0.05, chrom: 0.14, rest: 0.26, lyric: 1, climaxUp: 8, breath: 1.1 },
-    ens: { lead: ['saxophone', 'tenor_sax', 'clarinet', 'violin', 'flute'], answer: ['violin', 'clarinet', 'flute', 'realpiano'], comp: ['realpiano', 'electric_piano_1'], bass: ['upright_bass'],
+    ens: { lead: ['saxophone', 'soprano_sax', 'tenor_sax', 'clarinet', 'violin', 'flute'], answer: ['violin', 'clarinet', 'flute', 'realpiano'], comp: ['realpiano', 'electric_piano_1'], bass: ['upright_bass'],
            pad: ['string_ensemble', 'viola', 'cello'], deco: ['harp', 'vibraphone', 'jazz_guitar'], extra: ['string_ensemble'] },
     strings: 0.8, forms: ['cine', 'cineLong'], dyn: { base: 0.44, span: 0.32 }, mix: { lp: 9800, lead: 'space', pad: 'space', comp: 'space', warm: 1, rub: 0.025 } },
   lounge: { label: 'Lounge / Cocktail', ru: 'Лаунж', bpm: [68, 108], swing: [0.52, 0.6], waltzP: 0.08, minorP: 0.2, adv: 0.38, rich: 0.95,
     feel: 'lounge', bass: { two: 0.5, walk: 0.3, bossa: 0.2 }, drums: ['brushslow', 'bossa', 'loungebrush'], comp: ['sparse', 'ballad', 'rhodes'],
     mel: { dens: 0.3, sync: 0.3, leap: 0.18, blue: 0.04, chrom: 0.12, rest: 0.34, lyric: 0.8, climaxUp: 3, breath: 1.3 },
-    ens: { lead: ['vibraphone', 'muted_trumpet', 'flute', 'jazz_guitar', 'electric_piano_2'], answer: ['flute', 'vibraphone', 'clarinet', 'saxophone'], comp: ['electric_piano_1', 'realpiano', 'electric_piano_2'], bass: ['upright_bass'],
+    ens: { lead: ['vibraphone', 'muted_trumpet', 'flute', 'jazz_guitar', 'electric_piano_2'], answer: ['flute', 'vibraphone', 'clarinet', 'saxophone'], comp: ['electric_piano_1', 'realpiano', 'jazz_organ', 'electric_piano_2'], bass: ['upright_bass', 'fretless_bass'],
            pad: ['string_ensemble', 'viola'], deco: ['vibraphone', 'harp', 'jazz_guitar'], extra: [] },
     strings: 0.25, forms: ['lounge'], dyn: { base: 0.38, span: 0.2 }, mix: { lp: 8400, lead: 'space', pad: 'space', comp: 'short', warm: 1.1, rub: 0.008 } },
   blues: { label: 'Blues Jazz', ru: 'Блюз-джаз', bpm: [78, 142], swing: [0.6, 0.68], waltzP: 0, minorP: 0.35, adv: 0.3, rich: 0.35,
     feel: 'shuffle', bass: { walk: 1 }, drums: ['shuffle', 'brush'], comp: ['redgarland', 'charleston', 'quarters'],
     mel: { dens: 0.4, sync: 0.45, leap: 0.2, blue: 0.4, chrom: 0.18, rest: 0.34, lyric: 0.6, climaxUp: 5, breath: 1 },
-    ens: { lead: ['tenor_sax', 'trumpet', 'saxophone'], answer: ['trumpet', 'trombone', 'clarinet', 'tenor_sax'], comp: ['realpiano', 'drawbar_organ'], bass: ['upright_bass'],
-           pad: ['drawbar_organ', 'trombone'], deco: ['jazz_guitar', 'clarinet'], guitar: ['jazz_guitar', 'electric_clean'], punch: ['trumpet', 'trombone'] },
+    ens: { lead: ['tenor_sax', 'trumpet', 'harmonica', 'saxophone'], answer: ['trumpet', 'harmonica', 'trombone', 'clarinet', 'tenor_sax'], comp: ['realpiano', 'jazz_organ'], bass: ['upright_bass'],
+           pad: ['jazz_organ', 'trombone'], deco: ['jazz_guitar', 'clarinet'], guitar: ['jazz_guitar', 'electric_clean'], punch: ['trumpet', 'trombone'], punchAlt: true },
     strings: 0, forms: ['blues'], dyn: { base: 0.5, span: 0.3 }, mix: { lp: 10000, lead: 'short', pad: 'short', comp: 'short', warm: 1, rub: 0.006 } },
   bebop: { label: 'Bebop', ru: 'Бибоп', bpm: [158, 208], swing: [0.56, 0.62], waltzP: 0, minorP: 0.3, adv: 0.85, rich: 0.5,
     feel: 'swing', bass: { walk: 1 }, drums: ['ride'], comp: ['redgarland', 'sparse'],
     mel: { dens: 0.88, sync: 0.5, leap: 0.3, blue: 0.1, chrom: 0.5, rest: 0.12, lyric: 0.2, climaxUp: 5, breath: 0.4 },
     ens: { lead: ['saxophone', 'trumpet'], answer: ['trumpet', 'saxophone', 'tenor_sax'], comp: ['realpiano'], bass: ['upright_bass'],
-           pad: ['trombone'], deco: ['vibraphone', 'jazz_guitar'], guitar: ['jazz_guitar'], punch: ['trumpet'] },
+           pad: ['trombone'], deco: ['vibraphone', 'jazz_guitar'], guitar: ['jazz_guitar'], punch: ['trumpet'], punchAlt: true },
     strings: 0, forms: ['bebop'], dyn: { base: 0.54, span: 0.28 }, mix: { lp: 12500, lead: 'short', pad: 'short', comp: 'short', warm: 0.7, rub: 0.002 } },
   cool: { label: 'Cool Jazz', ru: 'Кул-джаз', bpm: [74, 128], swing: [0.54, 0.62], waltzP: 0.12, minorP: 0.55, adv: 0.6, rich: 0.9,
     feel: 'swing', bass: { walk: 0.55, pedal: 0.25, two: 0.2 }, drums: ['brush', 'brushslow', 'bossa'], comp: ['sparse', 'redgarland', 'ballad'],
     mel: { dens: 0.3, sync: 0.3, leap: 0.3, blue: 0.08, chrom: 0.2, rest: 0.42, lyric: 0.65, climaxUp: 4, breath: 1.4 },
-    ens: { lead: ['muted_trumpet', 'flute', 'saxophone', 'vibraphone'], answer: ['saxophone', 'vibraphone', 'clarinet', 'flute'], comp: ['realpiano', 'electric_piano_1'], bass: ['upright_bass'],
+    ens: { lead: ['muted_trumpet', 'soprano_sax', 'flute', 'saxophone', 'vibraphone'], answer: ['saxophone', 'bassoon', 'vibraphone', 'clarinet', 'flute'], comp: ['realpiano', 'electric_piano_1'], bass: ['upright_bass', 'fretless_bass'],
            pad: ['french_horn', 'string_ensemble', 'viola'], deco: ['vibraphone', 'jazz_guitar'], extra: [] },
     strings: 0.2, forms: ['cool'], dyn: { base: 0.42, span: 0.22 }, mix: { lp: 9200, lead: 'space', pad: 'space', comp: 'short', warm: 1, rub: 0.012 } }
 };
@@ -7320,7 +7766,7 @@ const FORM_ADD = {   // что добавляем сверх основы, по 
   bebop: ['solo', 'A3', 'solo', 'A2', 'solo'],
   cool: ['A2', 'solo', 'B', 'A3', 'dev', 'solo']
 };
-const TRIM = { trumpet: 0.82, muted_trumpet: 0.95, trombone: 0.78, saxophone: 0.9, tenor_sax: 0.9, baritone_sax: 0.85, clarinet: 0.95, flute: 1, vibraphone: 1, violin: 0.85, viola: 0.9, cello: 0.9, string_ensemble: 0.7, accordion: 0.8, upright_bass: 1, double_bass: 0.95, realpiano: 1, electric_piano_1: 0.95, electric_piano_2: 0.95, jazz_guitar: 0.9, electric_clean: 0.9, harp: 0.9, french_horn: 0.85, drawbar_organ: 0.7 };
+const TRIM = { trumpet: 0.82, muted_trumpet: 0.95, trombone: 0.78, saxophone: 0.9, tenor_sax: 0.9, baritone_sax: 0.85, clarinet: 0.95, flute: 1, vibraphone: 1, violin: 0.85, viola: 0.9, cello: 0.9, string_ensemble: 0.7, accordion: 0.8, upright_bass: 1, double_bass: 0.95, realpiano: 1, electric_piano_1: 0.95, electric_piano_2: 0.95, jazz_guitar: 0.9, electric_clean: 0.9, harp: 0.9, french_horn: 0.85, drawbar_organ: 0.7, soprano_sax: 0.9, brass_section: 0.75, harmonica: 0.85, bassoon: 0.9, jazz_organ: 0.7, fretless_bass: 1 };
 const ROLE = {   // K — баланс; pan — панорама; micro — лежание на доле (в долях); echo — ключ из P.mix
   lead: { K: 1.2, pan: 0.05, micro: 0.014, echo: 'lead' }, answer: { K: 1.05, pan: 0.3, micro: 0.012, echo: 'lead' }, comp: { K: 0.82, pan: -0.3, micro: 0, jit: 0.012, echo: 'comp' },
   pad: { K: 0.5, pan: 0.0, micro: 0.02, echo: 'pad' }, bass: { K: 1.02, pan: 0, micro: -0.012, echo: null }, deco: { K: 0.7, pan: 0.5, micro: 0.01, echo: 'lead' },
@@ -7353,10 +7799,13 @@ function buildRoster(P, hooks, perm, mobile, epic) {
     if (!mobile) R_.sax.push(hooks.inst('harmony', ['baritone_sax', 'tenor_sax']));
     R_.tpt = [0, 1, 2, mobile ? 2 : 3].map(() => hooks.inst('harmony', ['trumpet']));
     R_.tbn = (mobile ? [0, 1] : [0, 1, 2]).map(() => hooks.inst('harmony', ['trombone']));
-  } else if (P.ens.punch) { R_.punchT = hooks.inst('harmony', [P.ens.punch[0]]); R_.punchB = hooks.inst('harmony', [P.ens.punch[1] || P.ens.punch[0]]); }
+  } else if (P.ens.punch) {
+    const alt = P.ens.punchAlt && chance(0.45);   // живая «брасс-секция» одним сэмплом: реплики целого состава
+    R_.punchT = hooks.inst('harmony', alt ? ['brass_section', P.ens.punch[0]] : [P.ens.punch[0]]); R_.punchB = hooks.inst('harmony', alt ? ['brass_section', P.ens.punch[1] || P.ens.punch[0]] : [P.ens.punch[1] || P.ens.punch[0]]);
+  }
   return R_;
 }
-const SAMPLED = new Set(['saxophone', 'tenor_sax', 'baritone_sax', 'trumpet', 'muted_trumpet', 'trombone', 'clarinet', 'flute', 'violin', 'viola', 'cello', 'string_ensemble', 'accordion', 'vibraphone', 'upright_bass', 'double_bass', 'realpiano', 'electric_piano_1', 'electric_piano_2', 'jazz_guitar', 'electric_clean', 'harp', 'french_horn', 'drawbar_organ', 'warm_grand']);
+const SAMPLED = new Set(['saxophone', 'tenor_sax', 'baritone_sax', 'trumpet', 'muted_trumpet', 'trombone', 'clarinet', 'flute', 'violin', 'viola', 'cello', 'string_ensemble', 'accordion', 'vibraphone', 'upright_bass', 'double_bass', 'realpiano', 'electric_piano_1', 'electric_piano_2', 'jazz_guitar', 'electric_clean', 'harp', 'french_horn', 'drawbar_organ', 'warm_grand', 'soprano_sax', 'brass_section', 'harmonica', 'bassoon', 'jazz_organ', 'fretless_bass']);
 function rosterBudget(r, max) {
   const used = () => { const s = new Set(); Object.values(r).forEach(v => { if (Array.isArray(v)) v.forEach(x => x && SAMPLED.has(x) && s.add(x)); else if (typeof v === 'string' && SAMPLED.has(v)) s.add(v); }); return s; };
   const drop = ['deco', 'guitar', 'pad', 'answer'];
@@ -7430,7 +7879,7 @@ function sectionChords(ctx, sec, base, bridge) {
 }
 
 /* ---------- мелодические партии ---------- */
-const CENTER = { realpiano: 72, warm_grand: 72, electric_piano_1: 70, electric_piano_2: 70, violin: 77, viola: 66, cello: 58, clarinet: 71, flute: 79, vibraphone: 73, accordion: 70, trumpet: 71, muted_trumpet: 70, saxophone: 70, tenor_sax: 63, baritone_sax: 52, trombone: 58, jazz_guitar: 66, harp: 72, french_horn: 62 };
+const CENTER = { realpiano: 72, warm_grand: 72, electric_piano_1: 70, electric_piano_2: 70, violin: 77, viola: 66, cello: 58, clarinet: 71, flute: 79, vibraphone: 73, accordion: 70, trumpet: 71, muted_trumpet: 70, saxophone: 70, tenor_sax: 63, baritone_sax: 52, trombone: 58, jazz_guitar: 66, harp: 72, french_horn: 62, soprano_sax: 76, harmonica: 74, bassoon: 50, jazz_organ: 69, brass_section: 68 };
 function leadWindow(inst, up) { const r = rangeOf(inst); const lo = r[0] + 3, hi = r[1] - 4; const c = clamp(CENTER[inst] || (lo + (hi - lo) * 0.5), lo + 3, hi - 3); return { lo, hi, center: c + (up ? 4 : 0) }; }
 function realizeTheme(ctx, sec, o) {
   const th = ctx.theme, P = ctx.P, notes = []; const W0 = o.win; const W = o.up ? W0 : { lo: Math.max(W0.lo, W0.center - 13), hi: Math.min(W0.hi, W0.center + 10), center: W0.center }; let cur = o.anchor !== undefined ? o.anchor : Math.round(W.center);
@@ -7873,7 +8322,7 @@ function analyze(T) {
   M.maxVoices = mx; M.meanVoices = area / Math.max(1, T.fin.totalSec); sample.sort((a, b) => a - b); M.p95Voices = sample[Math.floor(sample.length * 0.95)] || 0;
   M.noteCount = ev.length; M.cap = P.ens.section ? 24 : (ctx.mobile ? 14 : 16);
   /* --- инструменты --- */
-  const allowed = new Set(); Object.values(P.ens).forEach(v => Array.isArray(v) && v.forEach(x => allowed.add(x))); ['saxophone', 'tenor_sax', 'baritone_sax', 'trumpet', 'trombone', 'cello', 'string_ensemble', 'drawbar_organ'].forEach(x => { if (P.ens.section || P.ens.punch || P.strings > 0) allowed.add(x); });
+  const allowed = new Set(); Object.values(P.ens).forEach(v => Array.isArray(v) && v.forEach(x => allowed.add(x))); ['saxophone', 'tenor_sax', 'baritone_sax', 'trumpet', 'trombone', 'cello', 'string_ensemble', 'drawbar_organ', 'brass_section'].forEach(x => { if (P.ens.section || P.ens.punch || P.strings > 0) allowed.add(x); });
   const used = ev.filter(e => e.layer !== 'drums'); const fit = used.filter(e => allowed.has(e.inst)).length / Math.max(1, used.length);
   M.instFit = fit; M.instKinds = new Set(used.map(e => e.inst)).size;
   M.stringsInNonString = !P.strings && used.some(e => /string_ensemble|violin|viola|cello/.test(e.inst) && !ctx.o.hooks.userForced);
@@ -8280,10 +8729,10 @@ const INSTRUMENT_MAPPING = {
         drums:      ['phonk_kick', 'phonk_clap', 'hi_hat_closed']
     },
     rock: {
-        bass:       ['rock_bass', 'synth_bass', 'double_bass'],
-        harmony:    ['rock_rhythm_guitar', 'rock_mute_guitar', 'distortion_guitar', 'electric_clean'],
-        melody:     ['rock_lead_guitar', 'distortion_guitar', 'electric_clean'],
-        decoration: ['rock_lead_guitar', 'electric_clean', 'rock_organ'],
+        bass:       ['rock_bass', 'rock_pick_bass', 'rock_finger_bass', 'electric_bass_pick', 'synth_bass', 'double_bass'],
+        harmony:    ['rock_rhythm_guitar', 'rock_mute_guitar', 'rock_crunch_guitar', 'distortion_guitar', 'overdriven_guitar', 'electric_clean'],
+        melody:     ['rock_lead_guitar', 'rock_overdrive_lead', 'distortion_guitar', 'electric_clean'],
+        decoration: ['rock_lead_guitar', 'rock_clean_guitar', 'electric_clean', 'rock_organ'],
         drums:      ['kick_acoustic', 'snare', 'hi_hat_closed']
     },
     happy: {
@@ -9402,7 +9851,8 @@ function scheduleNoteOnBus(ctx, bus, note, startAt, timeline) {
        осцилляторов/буферов — это сэмпл-точный момент, без гадания на
        глаз, когда нота правда закончила звучать. */
     let air = null;
-    const airAmount = isAtmo(inst) ? ATMO[inst].air : realAir(inst);
+    const airAmount = note.hall > 0 ? 0 : isAtmo(inst) ? ATMO[inst].air : realAir(inst);
+    if (note.hall > 0) { air = ctx.createGain(); air.gain.value = note.hall; output.connect(air); air.connect(hallInput(ctx, bus)); }
     if (airAmount > 0) {
         air = ctx.createGain(); air.gain.value = airAmount;
         output.connect(air); air.connect(atmoAirInput(ctx, bus));
@@ -11076,12 +11526,13 @@ function renderAnalysis() {
         <div class="analysis-row"><span>Темп</span><b>${a.bpm} BPM</b></div>
         <div class="analysis-row"><span>Длительность</span><b>${mm(a.duration)}</b></div>
         <div class="analysis-row"><span>Настроение</span><b>${a.styleLabels}</b></div>
-        <div class="analysis-row"><span>Аккорды</span><b>${a.chordProgression}</b></div>
+        <div class="analysis-row"><span>Аккорды</span><b>${s2Chords() || a.chordProgression}</b></div>
         <div class="analysis-row"><span>Структура</span><b>${a.sectionsOrder.join(' → ')}</b></div>
         <div class="analysis-row"><span>Инструменты</span><b>${instList}</b></div>
         <div class="analysis-row"><span>Энергия / драма</span><b>${Math.round(a.energy*100)}% / ${Math.round(a.drama*100)}%</b></div>
         <div class="analysis-row"><span>Всего нот</span><b>${a.noteCount}</b></div>
         ${a.jz ? jazzAnalysisRows(a.jz) : ''}
+        ${s2AnalysisRows()}
         <div style="font-size:10px;color:var(--text-light);margin-top:6px;">${layerList}</div>
     `;
 }
@@ -11151,7 +11602,7 @@ function applyTargetedEdit(elements, intensity, locks, opts) {
         profile = { ...profile, chordProgression: prog, bpmBase: hm.bpm };
         COMP.reset(profile); COMP.key = { tonic: hm.tonic, minor: sc.includes(3), mode: hm.mode, scale: hazeKeyScale(hm) };
     }
-    const sfN = targetMelody.find(n => n.sf), isSf = !targetMelody.some(n => n.phonk) && !hm && !!sfN && !!sfMetaParse(sfN.sf);
+    const sfN = targetMelody.find(n => n.sf), isSf = !targetMelody.some(n => n.phonk) && !hm && !!sfN && !!(s2MetaParse(sfN.sf) || sfMetaParse(sfN.sf));
     const isPhonk = targetMelody.some(n => n.phonk), isHaze = !isPhonk && !!hm, isJazz = !isPhonk && !hm && !isSf && !!jazzEditData(targetMelody), isOwn = isPhonk || isHaze || isSf || isJazz;
     const blocks = isOwn ? [] : reconstructTimeline(profile, bpm);
     /* V2.0: кривая энергии считает прогресс от общей длительности трека —
